@@ -99,7 +99,7 @@ def topic(key, value):
 
 def location(key, value):
     string(key, value)
-    market = key in ('plugins.market.index_urls', 'market_index_url')
+    market = key in ('plugins.market.index_urls', 'market_index_url', 'market_index_urls')
     if value == '' and not market:
         return
     if any(c in value for c in '\0\r\n'):
@@ -834,6 +834,24 @@ class UpdateCheck:
             return result
 
 
+def probe_error(exc):
+    """Short code for why a probe failed: timeout, dns, refused, reset, tls or network (anything else)."""
+    reason = exc.reason if isinstance(exc, urllib.error.URLError) else exc
+    if isinstance(reason, (socket.timeout, TimeoutError)):
+        return 'timeout'
+    if isinstance(reason, socket.gaierror):
+        return 'dns'
+    if isinstance(reason, ConnectionRefusedError):
+        return 'refused'
+    if isinstance(reason, (ConnectionResetError, ConnectionAbortedError)):
+        return 'reset'
+    if isinstance(reason, ssl.SSLError):
+        return 'tls'
+    if isinstance(reason, str) and 'timed out' in reason:
+        return 'timeout'
+    return 'network'
+
+
 def network_probe(target, url, proxy):
     result = dict(target=target, url=url, ok=False, ms=0, status=None, error=None)
     if target == 'market' and not url.startswith(('https://', 'http://')):
@@ -853,10 +871,18 @@ def network_probe(target, url, proxy):
     except urllib.error.HTTPError as exc:
         result.update(status=exc.code, error=f'http_{exc.code}')
         exc.close()
-    except (OSError, http.client.HTTPException, ValueError):
-        result['error'] = 'network'
+    except (OSError, http.client.HTTPException, ValueError) as exc:
+        result['error'] = probe_error(exc)
     result['ms'] = round(1000 * (time.monotonic() - start))
     return result
+
+
+def market_summary(attempts):
+    """One result for the plugin market out of the probes of its indexes (in configured order). Like the market
+    itself, the first index that answers wins and its URL is shown; when none does, the first index's failure is
+    shown. `attempts` lists every index with its own ms, status and error."""
+    chosen = next((a for a in attempts if a['ok']), attempts[0])
+    return dict(chosen, attempts=[{k: a[k] for k in ('url', 'ok', 'ms', 'status', 'error')} for a in attempts])
 
 
 def require_json(request: Request):
@@ -943,12 +969,26 @@ def register_settings_routes(app, cfg, plugins=None):
                 location(key, body[key])
         indexes = lookup(cfg, 'plugins.market.index_urls') or DEFAULT_INDEX_URLS
         pip_proxy = lookup(cfg, 'plugins.pip.proxy') or ''
-        targets = [('market', body.get('market_index_url', indexes[0]), body.get('proxy', market_proxy)),
-                   ('pip', body.get('pip_index_url', lookup(cfg, 'plugins.pip.index_url')) or PYPI,
-                    body.get('pip_proxy', body.get('proxy', pip_proxy))),
-                   ('github', GITHUB, body.get('proxy', market_proxy))]
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        if 'market_index_urls' in body:         # every index of the form, in order
+            urls = body['market_index_urls']
+            if not isinstance(urls, list) or not 1 <= len(urls) <= 8:
+                raise invalid('market_index_urls', 'type')
+            for url in urls:
+                location('market_index_urls', url)
+            market_urls = list(urls)
+        elif 'market_index_url' in body:
+            market_urls = [body['market_index_url']]
+        else:
+            market_urls = list(indexes)
+        targets = [('market', url, body.get('proxy', market_proxy)) for url in market_urls] + [
+            ('pip', body.get('pip_index_url', lookup(cfg, 'plugins.pip.index_url')) or PYPI,
+             body.get('pip_proxy', body.get('proxy', pip_proxy))),
+            ('github', GITHUB, body.get('proxy', market_proxy))]
+        # All probes run at once (the slowest bounds the wait); the market result is then picked in index order.
+        with ThreadPoolExecutor(max_workers=len(targets)) as pool:
             probes = [pool.submit(network_probe, *target) for target in targets]
-            return {'results': [probe.result() for probe in probes]}
+            done = [probe.result() for probe in probes]
+        count = len(market_urls)
+        return {'results': [market_summary(done[:count]), *done[count:]]}
 
     app.include_router(router)

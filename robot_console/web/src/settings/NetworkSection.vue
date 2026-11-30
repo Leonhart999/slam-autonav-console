@@ -35,7 +35,7 @@ async function test() {
       proxy: str('plugins.market.proxy') || str('plugins.pip.proxy'),
       pip_proxy: str('plugins.pip.proxy'),
       pip_index_url: str('plugins.pip.index_url'),
-      ...(urls[0] ? { market_index_url: String(urls[0]) } : {}),
+      ...(urls.length ? { market_index_urls: urls.map(String) } : {}),
     })
     results.value = r.results
   } catch (e) {
@@ -43,6 +43,29 @@ async function test() {
   } finally {
     testing.value = false
   }
+}
+
+const KNOWN_ERRORS = ['timeout', 'dns', 'refused', 'reset', 'tls', 'network', 'missing']
+function why(e: string | null) {
+  if (e && e.startsWith('http_')) return t(m('test.http'), { code: e.slice(5) })
+  return t(m(`test.err.${e && KNOWN_ERRORS.includes(e) ? e : 'network'}`))
+}
+function hostOf(url: string) {
+  try { return new URL(url).host } catch { return url }
+}
+// One chip per target: success shows the time (and, for the market, the index that answered); failure shows why.
+function label(r: NetTestResult) {
+  const name = t(m(`test.${r.target}`))
+  if (r.ok) {
+    const via = r.target === 'market' ? ` · ${t(m('test.via'), { host: hostOf(r.url) })}` : ''
+    return `${name} ${t(m('test.ms'), { ms: r.ms ?? 0 })}${via}`
+  }
+  return `${name} ${r.ms ? t(m('test.failMs'), { why: why(r.error), ms: r.ms }) : t(m('test.failWhy'), { why: why(r.error) })}`
+}
+// Tooltip: every index that was tried, with its time or failure reason.
+function detail(r: NetTestResult) {
+  const rows = r.attempts?.length ? r.attempts : [r]
+  return rows.map((a) => `${a.ok ? '✓' : '✗'} ${a.url} — ${a.ok ? t(m('test.ms'), { ms: a.ms ?? 0 }) : why(a.error)}`).join('\n')
 }
 </script>
 
@@ -72,8 +95,8 @@ async function test() {
       <ConfigRow k="plugins.market.index_urls" :msg="m('marketIndex')" kind="list" stacked />
       <SettingRow :label="t(m('test.label'))" :sub="t(m('test.sub'))" :tip="t(m('test.tip'))">
         <div class="results">
-          <span v-for="r in results" :key="r.target" class="res" :class="r.ok ? 'ok' : 'bad'" :title="r.error ?? r.url">
-            {{ t(m(`test.${r.target}`)) }} {{ r.ok ? t(m('test.ms'), { ms: r.ms ?? 0 }) : t(m('test.fail')) }}
+          <span v-for="r in results" :key="r.target" class="res" :class="r.ok ? 'ok' : 'bad'" :title="detail(r)">
+            {{ label(r) }}
           </span>
         </div>
         <el-button :icon="Connection" :loading="testing" @click="test">{{ t(m('test.button')) }}</el-button>

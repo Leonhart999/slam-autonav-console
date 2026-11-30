@@ -433,7 +433,8 @@ class SettingsTests(unittest.TestCase):
         with mock.patch.object(settings, 'urlopen', side_effect=urllib.error.URLError('offline')) as opener:
             for url in (str(self.shipped), self.shipped.as_uri()):
                 results = self.success(self.client.post(API + '/network_test', json={'market_index_url': url}))['results']
-                self.assertEqual(results[0], dict(target='market', url=url, ok=True, ms=0, status=None, error=None))
+                self.assertEqual(results[0], dict(target='market', url=url, ok=True, ms=0, status=None, error=None,
+                                                  attempts=[dict(url=url, ok=True, ms=0, status=None, error=None)]))
                 self.assertEqual(results[1]['url'], 'https://pypi.org/simple/')
                 self.assertEqual(results[2]['error'], 'network')
             self.assertEqual(opener.call_count, 4)
@@ -441,6 +442,54 @@ class SettingsTests(unittest.TestCase):
             self.assertEqual(results[0]['url'], 'https://market.example/index')
             for call in opener.call_args_list:
                 self.assertEqual(call.args[1:], ('http://pip.proxy:1234', 8))
+
+    def test_network_test_market_uses_first_index_that_answers(self):
+        urls = ['https://raw.test/index.json', 'https://api.test/index.json']
+
+        def fetch(url, proxy, timeout):
+            if url == urls[0]:
+                raise urllib.error.URLError(settings.socket.gaierror(-2, 'Name or service not known'))
+            response = io.BytesIO()
+            response.status = 200
+            return response
+
+        with mock.patch.object(settings, 'urlopen', side_effect=fetch):
+            results = self.success(self.client.post(API + '/network_test', json={'market_index_urls': urls}))['results']
+        self.assertEqual([r['target'] for r in results], ['market', 'pip', 'github'])
+        self.assertEqual((results[0]['url'], results[0]['ok'], results[0]['error']), (urls[1], True, None))
+        self.assertEqual([(a['url'], a['ok'], a['error']) for a in results[0]['attempts']],
+                         [(urls[0], False, 'dns'), (urls[1], True, None)])
+
+        def refuse(url, proxy, timeout):
+            raise urllib.error.URLError(ConnectionRefusedError())
+
+        with mock.patch.object(settings, 'urlopen', side_effect=refuse):
+            results = self.success(self.client.post(API + '/network_test', json={'market_index_urls': urls}))['results']
+        # nothing answers: the first index and its reason are shown, with the time spent
+        self.assertEqual((results[0]['url'], results[0]['ok'], results[0]['error']), (urls[0], False, 'refused'))
+        self.assertIsInstance(results[0]['ms'], int)
+        self.assertEqual(len(results[0]['attempts']), 2)
+        for bad in ([], 'https://x.test', ['relative'], ['https://a.test'] * 9):
+            self.failure(self.client.post(API + '/network_test', json={'market_index_urls': bad}), 422,
+                         'setting_invalid', key='market_index_urls')
+
+    def test_probe_error_codes(self):
+        sk = settings.socket
+        cases = [
+            (urllib.error.URLError(sk.gaierror(-2, 'x')), 'dns'),
+            (urllib.error.URLError(ConnectionRefusedError()), 'refused'),
+            (urllib.error.URLError(TimeoutError()), 'timeout'),
+            (sk.timeout('timed out'), 'timeout'),
+            (urllib.error.URLError('timed out'), 'timeout'),
+            (ConnectionResetError(), 'reset'),
+            (urllib.error.URLError(settings.ssl.SSLError('bad certificate')), 'tls'),
+            (OSError('unreachable'), 'network'),
+        ]
+        for exc, code in cases:
+            with mock.patch.object(settings, 'urlopen', side_effect=exc):
+                result = settings.network_probe('github', settings.GITHUB, '')
+            self.assertEqual((result['ok'], result['error']), (False, code), exc)
+            self.assertIsInstance(result['ms'], int)
 
     # ---- guards for the review findings of round 1
 

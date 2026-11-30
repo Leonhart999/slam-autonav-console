@@ -53,7 +53,10 @@ export interface UpdateInfo {
   checked_at: number | string | null
   error: string | null
 }
-export interface NetTestResult { target: 'market' | 'pip' | 'github'; url: string; ok: boolean; ms: number | null; status: number | null; error: string | null }
+export interface NetTestAttempt { url: string; ok: boolean; ms: number | null; status: number | null; error: string | null }
+// `error` is timeout | dns | refused | reset | tls | network | missing | http_<status>. For the market, url/ms/ok are those of the
+// first index that answered (or of the first index when none did); `attempts` lists every index in configured order.
+export interface NetTestResult extends NetTestAttempt { target: 'market' | 'pip' | 'github'; attempts?: NetTestAttempt[] }
 export interface SettingsExport { format: 'robot_console.settings'; version: 1; exported_at: string; console_yaml: string }
 
 const validPayload = (v: unknown): v is SettingsPayload => isRecord(v) && isRecord(v.fields)
@@ -81,7 +84,7 @@ export const settingsApi = {
     request<UpdateInfo>('GET', `/api/settings/update?force=${force}`, undefined, {
       signal, validate: (v): v is UpdateInfo => isRecord(v) && typeof v.current === 'string' && typeof v.newer === 'boolean',
     }),
-  networkTest: (body: { proxy?: string; pip_proxy?: string; pip_index_url?: string; market_index_url?: string }) =>
+  networkTest: (body: { proxy?: string; pip_proxy?: string; pip_index_url?: string; market_index_url?: string; market_index_urls?: string[] }) =>
     request<{ results: NetTestResult[] }>('POST', '/api/settings/network_test', body, {
       timeout: 30000, validate: (v): v is { results: NetTestResult[] } => isRecord(v) && Array.isArray(v.results),
     }),
