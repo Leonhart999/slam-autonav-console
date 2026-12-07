@@ -163,7 +163,9 @@ fast_lio_patch_ok() {
     local dir="$1"
     grep -q 'bool   imu_en = true;' "$dir/src/laserMapping.cpp" 2>/dev/null \
         && grep -q 'ground_constraint.enable' "$dir/src/laserMapping.cpp" 2>/dev/null \
-        && grep -q 'create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::QoS(20).reliable()' "$dir/src/laserMapping.cpp" 2>/dev/null \n        && grep -Fq 'if (!pcd_save_en || pcl_wait_pub->empty())' "$dir/src/laserMapping.cpp" 2>/dev/null \n        && grep -Fq 'res->success = writer.writeBinary(map_file_path, *pcl_wait_pub) == 0;' "$dir/src/laserMapping.cpp" 2>/dev/null
+        && grep -q 'create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::QoS(20).reliable()' "$dir/src/laserMapping.cpp" 2>/dev/null \
+        && grep -Fq 'if (!pcd_save_en || pcl_wait_pub->empty())' "$dir/src/laserMapping.cpp" 2>/dev/null \
+        && grep -Fq 'res->success = writer.writeBinary(map_file_path, *pcl_wait_pub) == 0;' "$dir/src/laserMapping.cpp" 2>/dev/null
 }
 if [ -f "$SRC/FAST_LIO/package.xml" ]; then
     if fast_lio_patch_ok "$SRC/FAST_LIO"; then
