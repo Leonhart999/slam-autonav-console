@@ -42,7 +42,8 @@ watch(() => props.nameBase, () => (placeholder.value = suggestName())) // 换场
 const nameInvalid = computed(() => mapName.value !== '' && !NAME_RE.test(mapName.value))
 // SLAM 在发里程计、地图非空就能保存（后端会检查 /map_save 服务或 GLIM 进程在不在）
 const slamLive = computed(() => (props.ms?.publishers?.odom ?? 0) > 0 && (props.ms?.voxels ?? 0) > 0)
-const canSave = computed(() => store.connected && slamLive.value && !saving.value && !nameInvalid.value)
+const sourceReady = computed(() => slamLive.value || (props.ms?.save_mode === 'dump' && props.ms.dump_ready))
+const canSave = computed(() => store.connected && sourceReady.value && !saving.value && !nameInvalid.value)
 async function saveMap() {
   if (!canSave.value) return
   const name = mapName.value || placeholder.value
@@ -77,7 +78,7 @@ const previewUrl = computed(() =>
 </script>
 
 <template>
-  <section class="step" :class="{ current, locked: !slamLive && !saving }">
+  <section class="step" :class="{ current, locked: !sourceReady && !saving }">
     <header class="step-head">
       <span class="no mono">4</span>
       <span class="title">{{ t('mapping.steps.save') }}</span>
@@ -89,10 +90,12 @@ const previewUrl = computed(() =>
       v-model.trim="mapName" class="name-input" :placeholder="placeholder" :disabled="saving" maxlength="64"
       :aria-label="t('mapping.save.name')" @keydown.enter="saveMap"
     >
-      <template #prefix><span class="name-prefix mono">{{ store.paths.maps }}/</span></template>
+      <template #prefix>
+        <span class="name-prefix mono" :title="`${store.paths.maps}/`">{{ store.paths.maps }}/</span>
+      </template>
     </el-input>
     <p class="note" :class="{ bad: nameInvalid }">
-      {{ nameInvalid ? t('mapping.save.nameRule') : slamLive ? t('mapping.save.hint') : t('mapping.save.needSlam') }}
+      {{ nameInvalid ? t('mapping.save.nameRule') : sourceReady ? t('mapping.save.hint') : t('mapping.save.needSlam') }}
     </p>
     <p v-if="ms?.save_mode === 'dump' && slamLive && !saving" class="note">{{ t('mapping.save.dumpHint') }}</p>
     <p v-if="warn && !saving" class="note bad">{{ warn }}</p>
@@ -119,6 +122,9 @@ const previewUrl = computed(() =>
         <span v-if="job.result.figures_error" class="bad">{{ t('mapping.save.figuresFailed', { reason: job.result.figures_error }) }}</span>
         <span v-if="job.result.project_error" class="bad">
           {{ t('mapping.save.projectFailed', { reason: job.result.project_error }) }}
+        </span>
+        <span v-if="job.result.run_error" class="bad">
+          {{ t('mapping.save.runLinkFailed', { run: job.result.run, reason: job.result.run_error }) }}
         </span>
       </div>
     </div>

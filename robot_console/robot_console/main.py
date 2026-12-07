@@ -106,6 +106,12 @@ def main():
         stack = procs.get(name)
         return stack is not None and stack.proc is not None and stack.proc.poll() is None
     mapping.is_running = slam_running
+
+    def slam_generation(name):
+        stack = procs.get(name)
+        return stack.generation if stack is not None else None
+
+    mapping.generation = slam_generation
     node.create_timer(0.5, mapping.finish_if_stopped)
     cleaned = procs.cleanup_orphans()
     if cleaned:
@@ -184,7 +190,7 @@ def main():
             prepare(reason)
         else:
             procs.close()
-            library.wait_idle(timeout=25)
+            library.wait_idle(timeout=None)
         plugins.shutdown()            # plugins stop their own threads before the console's processes go
         tasks = getattr(app.state, 'console_tasks', None)
         if tasks is not None:

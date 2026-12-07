@@ -23,6 +23,13 @@ command -v ign > /dev/null && ok "Gazebo (ign) $(ign gazebo --versions 2>/dev/nu
 [ -f "$CONSOLE_DIR/web/dist/index.html" ] && ok "web frontend built" || bad "web/dist/index.html missing"
 [ -f "$SIM_DIR/models/fuel/Warehouse/model.sdf" ] && ok "Gazebo Fuel models (warehouse world)"     || bad "Gazebo Fuel models missing: bash $SIM_DIR/tools/fetch_fuel_models.sh"
 [ -d "$WS/src/FAST_LIO/Log" ] && ok "FAST_LIO/Log exists" || bad "FAST_LIO/Log missing (FAST-LIO crashes on shutdown without it)"
+if grep -q 'bool   imu_en = true;' "$WS/src/FAST_LIO/src/laserMapping.cpp" 2>/dev/null \
+   && grep -q 'ground_constraint.enable' "$WS/src/FAST_LIO/src/laserMapping.cpp" 2>/dev/null \
+   && grep -q 'create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::QoS(20).reliable()' "$WS/src/FAST_LIO/src/laserMapping.cpp" 2>/dev/null \n        && grep -Fq 'if (!pcd_save_en || pcl_wait_pub->empty())' "$WS/src/FAST_LIO/src/laserMapping.cpp" 2>/dev/null \n        && grep -Fq 'res->success = writer.writeBinary(map_file_path, *pcl_wait_pub) == 0;' "$WS/src/FAST_LIO/src/laserMapping.cpp" 2>/dev/null; then
+    ok "FAST_LIO thesis patch markers"
+else
+    bad "FAST_LIO thesis patch markers missing"
+fi
 grep -q "map_file_path: \"$HOME/results/" "$SIM_DIR/config/fastlio_sim_vlp16.yaml" \
     && ok "FAST-LIO map_file_path under $HOME/results" || bad "map_file_path in sim_robot/config/fastlio_sim_vlp16.yaml does not point to $HOME/results"
 

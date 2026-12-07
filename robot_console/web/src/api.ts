@@ -1,6 +1,6 @@
 // REST 接口封装。后端出错时返回 {code, params}，这里包装成 ApiError；
 // 显示给用户的文字用 messages.ts 里的 errorText() 按当前语言生成
-import type { MapSceneInfo, MappingPreset, NavMap, NavMission, NavSolid, NavStatus, PickedPose, StackInfo } from './types'
+import type { MapSceneInfo, MappingPreset, NavMap, NavMission, NavSolid, NavStatus, NavTarget, PickedPose, StackInfo } from './types'
 import type { BagInfo, PlaybackStatus, BagTrash, PlaybackStorage, SensorProbe, SensorProfileForm } from './mapping/stream'
 import type { SlamConfigInfo } from './mapping/slamConfig'
 
@@ -53,6 +53,10 @@ function upload<T>(
     onProgress({ loaded: 0, total: null, sent: false })
     xhr.send(data)
   })
+}
+
+function targetQuery(target: NavTarget) {
+  return new URLSearchParams({ expected_map: target.map, expected_instance: target.instance }).toString()
 }
 
 export const api = {
@@ -114,12 +118,13 @@ export const api = {
       (localizer ? `&localizer=${encodeURIComponent(localizer)}` : '')),
   navigationVariants: () => request<{ variants: string[]; default: string }>('GET', '/api/navigation/variants'),
   stopNavigation: () => request<StackInfo>('POST', '/api/navigation/stop'),
-  setInitialPose: (p: { x: number; y: number; yaw: number }) =>
-    request<unknown>('POST', `/api/navigation/initial_pose?x=${p.x}&y=${p.y}&yaw=${p.yaw}`),
-  sendGoal: (p: { x: number; y: number; yaw: number }) =>
-    request<NavMission>('POST', `/api/navigation/goal?x=${p.x}&y=${p.y}&yaw=${p.yaw}`),
+  setInitialPose: (p: PickedPose, target: NavTarget) =>
+    request<unknown>('POST', `/api/navigation/initial_pose?x=${p.x}&y=${p.y}&yaw=${p.yaw}&${targetQuery(target)}`),
+  sendGoal: (p: PickedPose, target: NavTarget) =>
+    request<NavMission>('POST', `/api/navigation/goal?x=${p.x}&y=${p.y}&yaw=${p.yaw}&${targetQuery(target)}`),
   /** Goals one after another, each with its own result; recorded in ~/runs/nav_<time>/ */
-  startMission: (goals: PickedPose[]) => request<NavMission>('POST', '/api/navigation/mission', { goals }),
+  startMission: (goals: PickedPose[], target: NavTarget) =>
+    request<NavMission>('POST', `/api/navigation/mission?${targetQuery(target)}`, { goals }),
   loadGoals: (map: string) =>
     request<{ goals: PickedPose[]; saved: string | null }>('GET', `/api/navigation/maps/${encodeURIComponent(map)}/goals`),
   saveGoals: (map: string, goals: PickedPose[]) =>

@@ -176,7 +176,8 @@ class MappingData:
         self.recorder = RunRecorder(cfg.get('runs_dir', '~/runs'), self._log, background=True)
         self.run_info = lambda: {}
         self.is_running = lambda name: True   # main binds this to the selected stack's lifecycle
-        self._run_slam = {}                 # run id -> (SLAM stack name, wall time first seen)
+        self.generation = lambda name: None  # exact start identifier, stable even after the stack exits
+        self._run_slam = {}                  # run id -> (SLAM stack name, process start identifier)
         self._clear()
         self._pubs = {'scan': 0, 'odom': 0}  # 各话题的发布者数量，见 _count_publishers
 
@@ -241,14 +242,14 @@ class MappingData:
         """Remember which SLAM produced each run record (caller holds the lock)."""
         rid = self.recorder.run_id
         if rid and rid not in self._run_slam:
-            self._run_slam[rid] = (self.stacks['slam'], time.time())
+            self._run_slam[rid] = (self.stacks['slam'], self.generation(self.stacks['slam']))
 
-    def runs_of(self, slam, since):
-        """Run ids recorded from `slam` since the wall-clock time `since` (process start)."""
+    def runs_of(self, slam, generation):
+        """Run ids recorded by one exact SLAM process generation."""
         with self._lock:
             self._note_run()
-            runs = [r for r, (s, t) in self._run_slam.items() if s == slam and t >= since - 5.0]
-        self.recorder.flush()  # GLIM's stop hook reads the trajectory files immediately afterwards
+            runs = [r for r, (s, g) in self._run_slam.items() if s == slam and g == generation]
+        self.recorder.flush()
         return runs
 
     def replace_estimate(self, run_id, lines, source, extra=None):
@@ -264,6 +265,7 @@ class MappingData:
             self.recorder.end(**self._summary())
         self._finished = False
         self._last_run = None
+        self._source_info = None
         self._slot = None
         self.epoch += 1
         self._keys = set()                  # 已有体素的编号
@@ -341,6 +343,25 @@ class MappingData:
         with self._lock:
             return self._t_last
 
+    def save_source(self):
+        """Pin the source before a save stops GLIM or a later run replaces the display."""
+        with self._lock:
+            slam = self.stacks['slam']
+            run = self._last_run if self._finished else self.recorder.commit()
+            self._note_run()
+            self.recorder.update(force=True, **self._summary())
+            return {'slam': slam, 'generation': self.generation(slam), 'run': run,
+                    'profile': dict(self.profile), 'info': dict(self._source_info if self._source_info is not None
+                                                              else self.run_info()),
+                    'voxel': self.voxel, **self._summary(),
+                    'preview': None if self.profile['save_mode'] == 'dump' else self._map.data[:self._map.n].copy()}
+
+    def export_source(self, directory, run):
+        if run is not None:
+            with self._lock:
+                copied = self.recorder.export(directory, run)
+            copied.result()
+
     def export_run(self, directory):
         """Queue a consistent snapshot, then wait outside the mapping lock."""
         with self._lock:
@@ -355,10 +376,10 @@ class MappingData:
         copied.result()
         return run
 
-    def add_map_to_run(self, name):
-        """保存地图后，在当前运行记录里登记（运行记录的文件也被 ROS 回调写，所以要持有锁）。"""
+    def add_map_to_run(self, name, run_id=None):
+        """Register a map against its captured source, even if another run has begun."""
         with self._lock:
-            result = self.recorder.add_map(name, self._last_run if self._finished else None)
+            result = self.recorder.add_map(name, run_id or (self._last_run if self._finished else None))
         if hasattr(result, 'result'):
             result.result()
 
@@ -461,7 +482,8 @@ class MappingData:
             if self._t0 is None:
                 self._t0 = t
                 p_ = self.profile
-                self.recorder.begin({**self.run_info(), 'slam': self.stacks['slam'],
+                self._source_info = self.run_info()
+                self.recorder.begin({**self._source_info, 'slam': self.stacks['slam'],
                                      'algorithm': p_['algorithm'], 'frame': p_['frame']})
                 if not self.recorder.accepts_gt:
                     self._gt_buf.clear()    # a playback without ground truth: ignore a simulation's /ground_truth

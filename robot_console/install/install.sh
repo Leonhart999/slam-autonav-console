@@ -159,8 +159,18 @@ fi
 
 # ---------------------------------------------------------------------------------------------------------------
 step "Third-party ROS packages in $SRC"
+fast_lio_patch_ok() {
+    local dir="$1"
+    grep -q 'bool   imu_en = true;' "$dir/src/laserMapping.cpp" 2>/dev/null \
+        && grep -q 'ground_constraint.enable' "$dir/src/laserMapping.cpp" 2>/dev/null \
+        && grep -q 'create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::QoS(20).reliable()' "$dir/src/laserMapping.cpp" 2>/dev/null \n        && grep -Fq 'if (!pcd_save_en || pcl_wait_pub->empty())' "$dir/src/laserMapping.cpp" 2>/dev/null \n        && grep -Fq 'res->success = writer.writeBinary(map_file_path, *pcl_wait_pub) == 0;' "$dir/src/laserMapping.cpp" 2>/dev/null
+}
 if [ -f "$SRC/FAST_LIO/package.xml" ]; then
-    info "FAST_LIO present (keeping it)"
+    if fast_lio_patch_ok "$SRC/FAST_LIO"; then
+        info "FAST_LIO present with thesis patch (keeping it)"
+    else
+        die "FAST_LIO exists but the pinned thesis patch is not applied. Remove $SRC/FAST_LIO and rerun this installer, or apply $HERE/patches/fast_lio-thesis.patch to the exact FASTLIO_SHA source."
+    fi
 else
     info "FAST_LIO $FASTLIO_SHA + thesis patch"
     tmp="$SRC/FAST_LIO.tmp"; rm -rf "$tmp"
@@ -168,6 +178,7 @@ else
     rm -rf "$tmp/doc" "$tmp/include/ikd-Tree"
     github_src "$IKDTREE_REPO" "$IKDTREE_SHA" "$tmp/include/ikd-Tree"
     (cd "$tmp" && git apply --whitespace=nowarn "$HERE/patches/fast_lio-thesis.patch")
+    fast_lio_patch_ok "$tmp" || die "FAST_LIO patch verification failed after applying $HERE/patches/fast_lio-thesis.patch"
     mkdir -p "$tmp/Log" "$tmp/PCD"    # FAST-LIO crashes on shutdown if Log/ is missing
     mv "$tmp" "$SRC/FAST_LIO"
 fi

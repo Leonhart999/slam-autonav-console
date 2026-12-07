@@ -193,7 +193,7 @@ class ConsoleRestartTests(unittest.TestCase):
 
         # prepare_shutdown waits for library.wait_idle and leaves all stacks stopped when followed by stop_all.
         self.app.state.prepare_shutdown('restart')
-        self.assertEqual(self.library.waited, [25])
+        self.assertEqual(self.library.waited, [None])
         self.procs.stop_all()
         self.assertEqual([s['name'] for s in self.procs.status() if s['state'] == 'running'], [])
 

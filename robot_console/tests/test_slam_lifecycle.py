@@ -93,6 +93,21 @@ class SlamLifecycleTests(unittest.TestCase):
         self.assertEqual(self.data.status()['voxels'], 0)
         self.assertIsNotNone(json.loads(self.files(rid)['run.json'])['ended'])
 
+    def test_run_lookup_does_not_include_a_recent_previous_generation(self):
+        generation = 1
+        self.data.generation = lambda _: generation
+        slam = self.data.stacks['slam']
+        first = self.begin()
+        self.running = False
+        self.data.finish_if_stopped()
+        generation = 2
+        self.data.reset()
+        self.running = True
+        second = self.begin()
+        self.assertNotEqual(first, second)
+        self.assertEqual(self.data.runs_of(slam, 1), [first])
+        self.assertEqual(self.data.runs_of(slam, 2), [second])
+
     def test_final_glim_trajectory_survives_finish_export_and_map_registration(self):
         rid = self.begin()
         online = self.files(rid)['est.tum']

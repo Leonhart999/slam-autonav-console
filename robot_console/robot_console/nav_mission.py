@@ -3,7 +3,7 @@ and metrics (same definitions as lidar_nav/nav_goals.py), plus a run record for 
 
 Per goal:
   result       succeeded / aborted / canceled / rejected / timeout
-  time         seconds (simulated when /clock is fresh) from sending the goal to Nav2's result
+  time         seconds from dispatch to result, using the clock selected at mission start
   path         distance driven, accumulated from ground truth (from map -> base_link without ground truth)
   goal_error   ground-truth position SETTLE s after the result vs the goal (m), and the yaw error (deg)
   loc_error    localization estimate (map -> base_link, AMCL + odometry) vs ground truth at the same moment
@@ -43,6 +43,10 @@ MAX_GOALS = 200
 GOAL_COLUMNS = ['index', 'x', 'y', 'yaw', 'result', 'time_s', 'path_m', 'goal_error_m', 'goal_yaw_error_deg',
                 'loc_error_m', 'recoveries', 'min_clearance_m', 'speed_scale']
 RUN_ID_RE = re.compile(r'[A-Za-z0-9_-]{1,80}')
+
+
+class NavMissionEstopError(RuntimeError):
+    """A navigation start was rejected while the physical stop gate was active."""
 
 
 def _wrap(a):
@@ -154,13 +158,18 @@ def map_origin(meta, runs_dir, sim_cmd):
 
 class NavMission:
 
-    def __init__(self, node, navdata, cfg):
+    def __init__(self, node, navdata, cfg, *, batch_aborted=lambda: False):
         """cfg: navigation section of console.yaml plus runs_dir and gt_topic from the mapping section."""
         self.node, self.nav = node, navdata
         self.runs_dir = Path(cfg.get('runs_dir') or '~/runs').expanduser()
         self.timeout = float(cfg.get('goal_timeout', 240.0))
         self.gt_topic = cfg.get('gt_topic') or None
         self.lock = threading.RLock()
+        self._dispatch_lock = threading.Lock()  # Never held across archive I/O.
+        self._estop = None  # (fenced token, sim time, wall time)
+        self._stop_epoch = 0
+        self._stop_requests = set()  # One ticket per caller, even when fencing the same mission.
+        self._batch_aborted = batch_aborted
         self.m = None                  # current or last mission
         self.token = 0
         self.origin = None             # world pose of the map frame for the running mission
@@ -168,6 +177,7 @@ class NavMission:
         self.last_gt_world = None      # (wall_t, x, y, z, qx, qy, qz, qw) latest world pose
         self.files = {}
         self.ticks = 0
+        self._last_sim = None
         gt_qos = QoSProfile(depth=50, history=HistoryPolicy.KEEP_LAST, reliability=ReliabilityPolicy.BEST_EFFORT)
         amcl_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                               durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -177,22 +187,36 @@ class NavMission:
         node.create_timer(TICK, self._tick)
 
     def _now(self):
-        t = self.node.sim_now()
-        return time.time() if t is None else t
+        # Keep the mission's clock domain. A stale /clock freezes elapsed time.
+        if self._last_sim is None:
+            return time.time()  # Same epoch as wall-stamped AMCL samples.
+        sample = self.node.sim_now()
+        if sample is not None:
+            self._last_sim = max(self._last_sim, sample)
+        return self._last_sim
 
     def _running(self):
-        return self.m is not None and self.m['state'] == 'running'
+        return (self.m is not None and self.m['state'] == 'running'
+                and (self._estop is None or self._estop[0] != self.m['token']))
 
     # ---------------- Start / cancel / stop ----------------
 
-    def start(self, goals, ctx, speed):
+    def start(self, goals, ctx, speed, *, epoch=None):
         """goals: [(x, y, yaw)] in the map frame (already validated). ctx: run.json fields from the server,
         including 'origin' / 'origin_source'. speed(): current speed multiplier."""
+        epoch = self.admit(epoch)
         with self.lock:
-            if self._running():
+            with self._dispatch_lock:
+                self._check_admission(epoch)
+                if ctx.get('batch') and self._batch_aborted():
+                    raise NavMissionEstopError('batch was stopped')
+                self.token += 1
+                token = self.token
+            if self.m and self.m['state'] == 'running':
+                self.nav.cancel_goal()
                 self._finish('preempted')
-            self.token += 1
-            token = self.token
+            self._last_sim = self.node.sim_now()
+            t0 = self._last_sim if self._last_sim is not None else time.time()
             stamp = time.strftime('%Y%m%d_%H%M%S')
             run_id, n = f'nav_{stamp}', 2
             while (self.runs_dir / run_id).exists():
@@ -203,13 +227,13 @@ class NavMission:
             self.gt.clear()
             self.m = {
                 'token': token, 'id': run_id, 'dir': folder, 'state': 'running', 'index': 0, 'cancel': False,
-                't0': self._now(), 'speed': speed,
+                't0': t0, 'speed': speed,
                 'goals': [{'index': i + 1, 'x': x, 'y': y, 'yaw': yaw, 'result': None, 'state': 'waiting'}
                           for i, (x, y, yaw) in enumerate(goals)],
                 'amcl': {'n': 0, 'sum': 0.0, 'sq': 0.0, 'max': 0.0},
                 'info': {'id': run_id, 'type': 'navigation', 'started': time.strftime('%Y-%m-%d %H:%M:%S'),
                          'ended': None, 'state': 'running',
-                         'clock': 'sim' if self.node.sim_now() is not None else 'wall',
+                         'clock': 'sim' if self._last_sim is not None else 'wall',
                          'goal_timeout': self.timeout, 'settle': SETTLE,
                          **{k: v for k, v in ctx.items() if k not in ('origin', 'origin_source')},
                          'ground_truth': ({'topic': self.gt_topic, 'origin': [round(v, 4) for v in self.origin],
@@ -219,17 +243,77 @@ class NavMission:
                                    'path.png': 'path over the map', 'amcl_error.png': 'AMCL error over time'}},
             }
             self.files = {}
-            for key, header in (('amcl', ['t', 'goal', 'amcl_x', 'amcl_y', 'amcl_yaw', 'gt_x', 'gt_y', 'gt_yaw',
-                                          'error_xy', 'error_yaw_deg']),
-                                ('track', ['t', 'goal', 'gt_x', 'gt_y', 'gt_yaw', 'est_x', 'est_y', 'est_yaw',
-                                           'clearance'])):
-                f = open(folder / f'{key}.csv', 'w', newline='', encoding='utf-8')
-                w = csv.writer(f)
-                w.writerow(header)
-                self.files[key] = (f, w)
-            self._write()
+            try:
+                for key, header in (('amcl', ['t', 'goal', 'amcl_x', 'amcl_y', 'amcl_yaw', 'gt_x', 'gt_y', 'gt_yaw',
+                                              'error_xy', 'error_yaw_deg']),
+                                    ('track', ['t', 'goal', 'gt_x', 'gt_y', 'gt_yaw', 'est_x', 'est_y', 'est_yaw',
+                                               'clearance'])):
+                    f = open(folder / f'{key}.csv', 'w', newline='', encoding='utf-8')
+                    w = csv.writer(f)
+                    self.files[key] = (f, w)
+                    w.writerow(header)
+                self._write()
+            except OSError:
+                self.m['state'] = self.m['info']['state'] = 'failed'
+                try:
+                    self._close_files()
+                except OSError as exc:
+                    self.node.get_logger().warn(f'Could not close the navigation files: {exc}')
+                raise
         self._send(token, 0)
+        self.admit(epoch)  # A stop during setup must not look like an accepted command.
         return self.status()
+
+    def _check_admission(self, epoch):
+        if self._stop_requests or (epoch is not None and epoch != self._stop_epoch):
+            raise NavMissionEstopError('navigation command interrupted by emergency stop')
+
+    def admit(self, epoch=None):
+        """Check before waiting for setup/locks, then revalidate at admission."""
+        with self._dispatch_lock:
+            self._check_admission(epoch)
+            return self._stop_epoch
+
+    def request_estop(self):
+        """Close admission and fence callbacks without acquiring the archive lock."""
+        with self._dispatch_lock:
+            self._stop_epoch += 1
+            ticket = self._stop_epoch
+            if not self._stop_requests:
+                self._estop = (self.token, self.node.sim_now() if self.token else None, time.time())
+            self._stop_requests.add(ticket)
+            return ticket
+
+    def finish_estop(self, ticket):
+        try:
+            with self.lock:
+                with self._dispatch_lock:
+                    if ticket not in self._stop_requests:
+                        return False
+                    token, sim, wall = self._estop
+                if not self.m or self.m['token'] != token or self.m['state'] != 'running':
+                    return False
+                g = self.m['goals'][self.m['index']]
+                if g['state'] == 'active':
+                    end = wall if self._last_sim is None else max(sim if sim is not None else self._last_sim, self._last_sim)
+                    g['time_s'] = _round(max(0, end - g['_t0']), 2)
+                self._finish('canceled')
+                return True
+        finally:
+            with self._dispatch_lock:
+                self._stop_requests.discard(ticket)
+
+    def estop(self):
+        ticket = self.request_estop()
+        try:
+            self.nav.cancel_goal()
+        except Exception:
+            try:
+                self.finish_estop(ticket)
+            except Exception as exc:
+                self.node.get_logger().warn(f'Could not finalize the navigation run: {exc}')
+            raise
+        return self.finish_estop(ticket)
 
     def cancel(self):
         """Stop the mission after cancelling the current goal. False when no mission runs."""
@@ -237,8 +321,12 @@ class NavMission:
             if not self._running():
                 return False
             self.m['cancel'] = True
-        self.nav.cancel_goal()
-        return True
+            goal = self.m['goals'][self.m['index']]
+            if goal['state'] in ('waiting', 'done'):
+                self._finish('canceled')
+            else:
+                self.nav.cancel_goal()
+            return True
 
     def stop(self, reason='stopped'):
         """Navigation stopped or restarted: close the record (pending callbacks are ignored)."""
@@ -252,15 +340,15 @@ class NavMission:
         return self._running() and self.m['token'] == token and self.m['index'] == index
 
     def _send(self, token, index):
-        with self.lock:
-            if not self._running() or self.m['token'] != token:
+        with self.lock, self._dispatch_lock:
+            if not self._running() or self.m['token'] != token or self.m['cancel']:
                 return
             self.m['index'] = index
             g = self.m['goals'][index]
             g.update(state='active', _t0=self._now(), _path=0.0, _last=None, _clear=math.inf, _timed_out=False,
                      speed_scale=self.m['speed']())
             x, y, yaw = g['x'], g['y'], g['yaw']
-        self.nav.send_goal(x, y, yaw, on_done=lambda state, info: self._done(token, index, state, info))
+            self.nav.send_goal(x, y, yaw, on_done=lambda state, info: self._done(token, index, state, info))
 
     def _done(self, token, index, state, info):
         with self.lock:
@@ -308,12 +396,21 @@ class NavMission:
                 g['path_m'] = _round(g.get('_path'), 2)
                 g['min_clearance_m'] = _round(g.get('_clear'))
         m['info'].update(state=state, ended=time.strftime('%Y-%m-%d %H:%M:%S'))
-        for f, _ in self.files.values():
-            f.close()
-        self.files = {}
+        self._close_files()
         self._write()
         folder = str(m['dir'])
         threading.Thread(target=self._figures, args=(folder,), daemon=True).start()
+
+    def _close_files(self):
+        files, self.files = self.files, {}
+        first_error = None
+        for stream, _ in files.values():
+            try:
+                stream.close()
+            except OSError as exc:
+                first_error = first_error or exc
+        if first_error:
+            raise first_error
 
     def _figures(self, folder):
         try:
@@ -381,7 +478,6 @@ class NavMission:
             gt = self.gt[-1] if self.gt else None
         est = self.nav.robot_pose()           # TF lookups outside the lock
         clear = self.nav.clearance()
-        timed_out = False
         with self.lock:
             if not self._running() or self.m['goals'][self.m['index']] is not g or g['state'] != 'active':
                 return
@@ -398,13 +494,12 @@ class NavMission:
             f, w = self.files['track']
             w.writerow(row)
             if now - g['_t0'] > self.timeout and not g['_timed_out']:
-                g['_timed_out'] = timed_out = True
+                g['_timed_out'] = True
+                self.nav.cancel_goal()  # Cannot cancel the successor between the identity check and dispatch.
             self.ticks += 1
             if self.ticks % 20 == 0:                    # flush about every 2 s
                 f.flush()
                 self.files['amcl'][0].flush()
-        if timed_out:
-            self.nav.cancel_goal()
 
     # ---------------- Record ----------------
 
@@ -437,17 +532,14 @@ class NavMission:
     def _write(self):
         m = self.m
         info = {**m['info'], 'summary': self._summary(), 'goals': [self._public(g) for g in m['goals']]}
-        try:
-            tmp = m['dir'] / 'run.json.tmp'
-            tmp.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding='utf-8')
-            os.replace(tmp, m['dir'] / 'run.json')
-            with open(m['dir'] / 'goals.csv', 'w', newline='', encoding='utf-8') as f:
-                w = csv.writer(f)
-                w.writerow(GOAL_COLUMNS)
-                for g in m['goals']:
-                    w.writerow(['' if g.get(k) is None else g.get(k) for k in GOAL_COLUMNS])
-        except OSError as e:
-            self.node.get_logger().warn(f'写导航记录失败：{e}')
+        tmp = m['dir'] / 'run.json.tmp'
+        tmp.write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding='utf-8')
+        os.replace(tmp, m['dir'] / 'run.json')
+        with open(m['dir'] / 'goals.csv', 'w', newline='', encoding='utf-8') as f:
+            w = csv.writer(f)
+            w.writerow(GOAL_COLUMNS)
+            for g in m['goals']:
+                w.writerow(['' if g.get(k) is None else g.get(k) for k in GOAL_COLUMNS])
 
     def status(self):
         with self.lock:
@@ -460,7 +552,7 @@ class NavMission:
                    'batch': m['info'].get('batch'),
                    'goals': [self._public(g) for g in m['goals']], 'summary': self._summary()}
             g = m['goals'][m['index']]
-            if m['state'] == 'running' and g['state'] == 'active':
+            if self._running() and g['state'] == 'active':
                 out['live'] = {'path_m': _round(g['_path'], 2), 'clearance_m': _round(g['_clear']),
                                'elapsed_s': _round(self._now() - g['_t0'], 1)}
             return out

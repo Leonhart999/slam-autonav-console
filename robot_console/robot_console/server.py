@@ -18,7 +18,7 @@ from fastapi.staticfiles import StaticFiles
 from .map_library import NAME_RE, SaveError
 from .nav_speed import write_console_params
 from .navigation import NavigationError
-from .nav_mission import MAX_GOALS, NavMission, map_origin
+from .nav_mission import MAX_GOALS, NavMission, NavMissionEstopError, map_origin
 from .playback import PlaybackError
 from .solid_models import asset_path as solid_asset_path
 from .process_manager import StackClosing, StackRunning
@@ -107,6 +107,8 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     batch_runners = [batch]
     register_run_trash_routes(app, cfg, mapping, type('AnyBatch', (), {'running': staticmethod(lambda: any(b.running() for b in batch_runners))})())
     register_map_edit_routes(app, cfg)
+    for sim_stack in playback.sim_stacks:
+        procs.set_exclusive((sim_stack, playback.stack))
     register_playback_routes(app, playback, procs)
     register_bag_file_routes(app, cfg, playback)
     sensor_profiles = register_sensor_profile_routes(app, cfg, playback)
@@ -249,25 +251,50 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         stack_or_404(name)
         return {'name': name, 'text': procs.log_tail(name, max(1, min(lines, 2000)))}
 
+    def physical_stop(reason, stop_stacks=None):
+        # A failure in any one stop mechanism must not skip any of the others.
+        # In particular, neither batch abort nor run finalization may delay zero velocity.
+        failures = []
+
+        def attempt(fn, *args):
+            try:
+                return fn(*args)
+            except Exception as exc:
+                failures.append(exc)
+
+        ticket = attempt(mission.request_estop)
+        attempt(teleop.lock)
+        attempt(navdata.cancel_goal)
+        cancelled = attempt(node.estop)
+        for runner in batch_runners:
+            with batch_admission:
+                attempt(runner.abort, reason)
+        stopped = attempt(stop_stacks) if stop_stacks else []
+        for name in stopped or ():
+            attempt(threading.Thread(target=procs.stop, args=(name,), daemon=True).start)
+        if ticket is not None:
+            try:
+                mission.finish_estop(ticket)
+            except OSError as exc:
+                failures.append(error(500, 'navigation_record_failed', reason=str(exc)))
+            except Exception as exc:
+                failures.append(exc)
+        if failures:
+            for secondary in failures[1:]:
+                node.get_logger().warn(f'Additional emergency stop failure: {secondary!r}')
+            raise failures[0]
+        return {'cancelled_actions': cancelled, 'stopped_stacks': stopped}
+
     @app.post('/api/estop')
     def estop():
-        for _b in batch_runners:
-            _b.abort('estop')          # a running batch stops starting new processes and cleans up
-        teleop.lock()                 # 急停后遥控锁定，网页上解除后才能再遥控
-        cancelled = node.estop()
-        stopped = procs.estop_names()
-        for n in stopped:
-            threading.Thread(target=procs.stop, args=(n,), daemon=True).start()
-        return {'cancelled_actions': cancelled, 'stopped_stacks': stopped}
+        return physical_stop('estop', procs.estop_names)
 
     @app.post('/api/interrupt')
     def interrupt_all():
         if restarting.is_set():
             raise error(409, 'console_restarting')
         running_stacks = [s['name'] for s in procs.status() if s['state'] in ('running', 'stopping')]
-        cancelled = stop_active_work('interrupt', close_procs=False)
-        for n in running_stacks:
-            threading.Thread(target=procs.stop, args=(n,), daemon=True).start()
+        cancelled = physical_stop('interrupt', lambda: running_stacks)['cancelled_actions']
         tasks = getattr(app.state, 'console_tasks', None)
         interrupted_tasks = tasks.interrupt_all() if tasks is not None else []
         cancelled_plugin_jobs = plugins.cancel_jobs() if plugins is not None and hasattr(plugins, 'cancel_jobs') else []
@@ -285,11 +312,16 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         with restart_lock:
             if restarting.is_set():
                 raise error(409, 'console_restarting')
+            save = library.status()
+            if save['state'] == 'running':
+                raise error(409, 'save_busy', name=save.get('name'))
             restarting.set()
         running_stacks = [s['name'] for s in procs.status() if s['state'] in ('running', 'stopping')]
-        cancelled = stop_active_work('restart')
-        # Trigger server exit right after this response is sent; cleanup and exec happen in main().
-        threading.Timer(0.15, on_restart).start()
+        try:
+            cancelled = stop_active_work('restart')
+        finally:
+            # Do not strand a closed console if navigation archival failed.
+            threading.Timer(0.15, on_restart).start()
         return {'restarting': True, 'boot_id': boot_id, 'cancelled_actions': cancelled,
                 'stopped_stacks': running_stacks}
 
@@ -304,7 +336,10 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     def save_map(name: str):
         # 保存在后台进行（存大地图要十几秒），进度在建图状态的 save 字段里
         try:
-            library.start_save(name)
+            with restart_lock:
+                if restarting.is_set():
+                    raise error(409, 'console_restarting')
+                library.start_save(name)
         except SaveError as e:
             raise error(409 if e.code in ('map_exists', 'save_busy') else 400, e.code, **e.params)
         return library.status()
@@ -324,7 +359,7 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
 
     nav_cfg = cfg.get('navigation') or {}
     nav_name = nav_cfg.get('stack', 'navigation')
-    nav_epoch = {'started_at': None}
+    nav_epoch = {'generation': None}
     register_map_scene_routes(app, cfg, nav_maps, scenes, presets, procs, nav_name)
 
     # ---- Speed multiplier (see nav_speed.py): Nav2 runs with a derived params file whose limits are the top
@@ -470,7 +505,7 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
             if origin:
                 args += [f'start_x:={origin[0]}', f'start_y:={origin[1]}', f'start_yaw:={origin[2]}']
         try:
-            info = procs.start(nav_name, args, sim.preset)
+            info = procs.start(nav_name, args, sim.preset, 'navigation')
         except StackClosing:
             raise error(409, 'console_restarting')
         except StackRunning:
@@ -500,8 +535,9 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     def navigation_stop():
         if nav_batch.running():
             raise error(409, 'batch_running', id=nav_batch.batch['id'])
+        result = stop_stack(nav_name)
         mission.stop()
-        return stop_stack(nav_name)
+        return result
 
     # ---- Simulation switch of the navigation page. There is only one Gazebo, shared with the mapping page;
     # starting it here uses the scene recorded in the map, so the robot spawns where the map origin is
@@ -546,6 +582,8 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     def navigation_sim_start(name: str):
         if nav_batch.running():
             raise error(409, 'batch_running', id=nav_batch.batch['id'])
+        if playback.player_active():
+            raise error(409, 'playback_running', name=playback.stack)
         preset = nav_sim_preset(name)
         if nav_sim_job['state'] != 'idle':
             raise error(409, 'navigation_sim_busy')
@@ -553,8 +591,10 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
             return start_nav_sim(preset)
         except StackClosing:
             raise error(409, 'console_restarting')
-        except StackRunning:
-            raise error(409, 'stack_running', name=sim_name)
+        except StackRunning as e:
+            if e.name == playback.stack:
+                raise error(409, 'playback_running', name=e.name)
+            raise error(409, 'stack_running', name=e.name)
         except OSError as e:
             raise error(500, 'start_failed', name=sim_name, reason=str(e))
 
@@ -568,6 +608,8 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     def navigation_sim_restart(name: str):
         if nav_batch.running():
             raise error(409, 'batch_running', id=nav_batch.batch['id'])
+        if playback.player_active():
+            raise error(409, 'playback_running', name=playback.stack)
         return launch_sim_job('restarting', nav_sim_preset(name))
 
     def inside(g, x, y):
@@ -578,11 +620,19 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         v = -dx * math.sin(oyaw) + dy * math.cos(oyaw)
         return 0 <= u <= g['width'] * g['resolution'] and 0 <= v <= g['height'] * g['resolution']
 
-    def checked_pose(x, y, yaw):
-        """Pose clicked on the map: navigation must be running and the point inside the active map."""
-        s = stack_or_404(nav_name)
+    def instance_id(s):
+        return f'{boot_id}:{s.generation}'
+
+    def check_target(s, expected_map, expected_instance):
+        # Legacy clients omit both preconditions and target the run active at dispatch.
         if s.state() != 'running':
             raise error(409, 'navigation_not_running')
+        if (expected_map is not None or expected_instance is not None) and (
+                expected_map != nav_map_name(s) or expected_instance != instance_id(s)):
+            raise error(409, 'navigation_target_changed')
+
+    def checked_pose(s, x, y, yaw):
+        """Validate the point against the map of the locked navigation instance."""
         if not all(math.isfinite(v) for v in (x, y, yaw)):
             raise error(400, 'navigation_pose_invalid')
         try:
@@ -594,16 +644,32 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         return x, y, math.atan2(math.sin(yaw), math.cos(yaw))
 
     @app.post('/api/navigation/initial_pose')
-    def navigation_initial_pose(x: float, y: float, yaw: float):
-        x, y, yaw = checked_pose(x, y, yaw)
-        if running_localizer(stack_or_404(nav_name)) == 'gt':
-            raise error(409, 'navigation_gt_no_initial_pose')
-        navdata.set_initial_pose(x, y, yaw)
-        return {'x': x, 'y': y, 'yaw': yaw}
+    def navigation_initial_pose(x: float, y: float, yaw: float, expected_map: str | None = None,
+                                expected_instance: str | None = None):
+        s = stack_or_404(nav_name)
+        with s.instance_lock:
+            check_target(s, expected_map, expected_instance)
+            x, y, yaw = checked_pose(s, x, y, yaw)
+            if running_localizer(s) == 'gt':
+                raise error(409, 'navigation_gt_no_initial_pose')
+            navdata.set_initial_pose(x, y, yaw)
+            return {'x': x, 'y': y, 'yaw': yaw}
 
     # ---- Missions (3b): every goal, single or a waypoint list, runs as a mission with a run record
     mission = NavMission(node, navdata, {**nav_cfg, 'runs_dir': cfg['mapping'].get('runs_dir', '~/runs'),
-                                         'gt_topic': cfg['mapping'].get('gt_topic')})
+                                         'gt_topic': cfg['mapping'].get('gt_topic')},
+                         batch_aborted=lambda: nav_batch.abort_evt.is_set())
+
+    def invalidate_before_nav_start(extra, _preset):
+        # The old process may have exited without a status poll. Retire pending
+        # executor sends, retries and later waypoints before a new Nav2 can exist.
+        if procs.get(nav_name).generation:
+            mission.stop()
+            navdata.reset(enabled=False)
+            nav_epoch['generation'] = None
+        return extra
+
+    procs.on_start(nav_name, invalidate_before_nav_start)
 
     def parse_goals(body, g):
         """[(x, y, yaw)] from {"goals": [{x, y, yaw}, ...]}, every point finite and inside grid g."""
@@ -640,16 +706,22 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     def sync_nav_epoch(s):
         """A new or stopped Nav2 run: drop scans/paths/TF/costmaps and close the mission of the earlier run."""
         active = s.state() in ('running', 'stopping')
-        if active and nav_epoch['started_at'] != s.started_at:
-            nav_epoch['started_at'] = s.started_at
+        if active and nav_epoch['generation'] != s.generation:
+            nav_epoch['generation'] = s.generation
             mission.stop()
             navdata.reset(enabled=True)
-        elif not active and nav_epoch['started_at'] is not None:
-            nav_epoch['started_at'] = None
+        elif not active and nav_epoch['generation'] is not None:
+            nav_epoch['generation'] = None
             mission.stop()
             navdata.reset(enabled=False)
 
-    def run_mission(goals):
+    def navigation_admission(epoch=None):
+        try:
+            return mission.admit(epoch)
+        except NavMissionEstopError:
+            raise error(409, 'navigation_estop')
+
+    def run_mission(goals, epoch):
         s = stack_or_404(nav_name)
         sync_nav_epoch(s)
         wp = procs.get(mapping.stacks.get('waypoints'))
@@ -670,29 +742,37 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
                'params_file': params_file, 'nav_cmd': ' '.join(s.run_cmd or s.cmd),
                'sim_cmd': ' '.join(sim_cmd() or []), 'origin': origin, 'origin_source': source}
         try:
-            return mission.start(goals, ctx, lambda: nav_speed['scale'])
+            return mission.start(goals, ctx, lambda: nav_speed['scale'], epoch=epoch)
+        except NavMissionEstopError:
+            raise error(409, 'navigation_estop')
         except OSError as e:
             raise error(500, 'navigation_record_failed', reason=str(e))
 
     @app.post('/api/navigation/goal')
-    def navigation_goal(x: float, y: float, yaw: float):
-        if nav_batch.running():
-            raise error(409, 'batch_running', id=nav_batch.batch['id'])
-        x, y, yaw = checked_pose(x, y, yaw)
-        return run_mission([(x, y, yaw)])
-
-    @app.post('/api/navigation/mission')
-    def navigation_mission(body: dict):
+    def navigation_goal(x: float, y: float, yaw: float, expected_map: str | None = None,
+                        expected_instance: str | None = None):
+        epoch = navigation_admission()
         if nav_batch.running():
             raise error(409, 'batch_running', id=nav_batch.batch['id'])
         s = stack_or_404(nav_name)
-        if s.state() != 'running':
-            raise error(409, 'navigation_not_running')
-        try:
-            g = nav_maps.assets(nav_map_name(s))['grid']
-        except NavigationError as e:
-            raise nav_error(e)
-        return run_mission(parse_goals(body, g))
+        with s.instance_lock:
+            check_target(s, expected_map, expected_instance)
+            x, y, yaw = checked_pose(s, x, y, yaw)
+            return run_mission([(x, y, yaw)], epoch)
+
+    @app.post('/api/navigation/mission')
+    def navigation_mission(body: dict, expected_map: str | None = None, expected_instance: str | None = None):
+        epoch = navigation_admission()
+        if nav_batch.running():
+            raise error(409, 'batch_running', id=nav_batch.batch['id'])
+        s = stack_or_404(nav_name)
+        with s.instance_lock:
+            check_target(s, expected_map, expected_instance)
+            try:
+                g = nav_maps.assets(nav_map_name(s))['grid']
+            except NavigationError as e:
+                raise nav_error(e)
+            return run_mission(parse_goals(body, g), epoch)
 
     # ---- Waypoint lists saved next to the map: ~/maps/<name>/goals.yaml. ROS parameter format, so
     # `ros2 run lidar_nav nav_goals --ros-args --params-file goals.yaml` runs the same list in batch experiments.
@@ -785,6 +865,10 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     @app.get('/api/navigation/status')
     def navigation_status():
         s = stack_or_404(nav_name)
+        with s.instance_lock:
+            return nav_snapshot(s)
+
+    def nav_snapshot(s):
         state = s.state()
         active = state in ('running', 'stopping')
         sync_nav_epoch(s)
@@ -800,6 +884,7 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         data['localizer'] = running_localizer(s) if active else None
         sim = procs.get(sim_name)
         return {'type': 'navigation', 'state': state, 'map': nav_map_name(s) if active else None,
+                'instance': instance_id(s) if active else None,
                 'sim_running': sim is not None and sim.state() == 'running',
                 'sim_preset': sim.preset if sim is not None else None,
                 'sim': {'state': sim.state() if sim else 'idle', 'origin': sim.origin if sim else None,
@@ -815,8 +900,10 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         return args
 
     def _nav_batch_set_active(variant, src, localizer):
-        nav_run.update(variant=variant, params_file=src, localizer=localizer)
-        sync_nav_epoch(stack_or_404(nav_name))
+        s = stack_or_404(nav_name)
+        with s.instance_lock:
+            nav_run.update(variant=variant, params_file=src, localizer=localizer)
+            sync_nav_epoch(s)
 
     def _nav_batch_other_busy():
         guards = sorted({
@@ -842,20 +929,28 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         'other_busy': _nav_batch_other_busy,
     })
     batch_runners.append(nav_batch)
+    batch_admission = threading.Lock()
+
+    def guarded_batch_start(start):
+        def launch(*args, **kwargs):
+            epoch = navigation_admission()
+            with batch_admission:
+                navigation_admission(epoch)
+                return start(*args, **kwargs)
+        return launch
+
+    # Batch handlers call runner.start. Serialize registration of their worker with
+    # abort, but only wait for this (potentially disk-bound) lock AFTER publishing zero.
+    for runner in batch_runners:
+        runner.start = guarded_batch_start(runner.start)
 
     shutdown_state = {'done': False}
     shutdown_lock = threading.Lock()
 
-    def stop_active_work(reason='estop', *, close_procs=True):
+    def stop_active_work(reason):
         """Stop navigation mission/goals, lock teleop, abort batches, and optionally reject new stacks."""
-        if close_procs:
-            procs.close()
-        teleop.lock()
-        mission.stop()
-        cancelled = node.estop()
-        for _b in batch_runners:
-            _b.abort(reason)
-        return cancelled
+        procs.close()
+        return physical_stop(reason)['cancelled_actions']
 
     def prepare_shutdown(reason='estop'):
         """Drain aborted batches, navigation sim jobs, and any active map save before stop_all()."""
@@ -863,7 +958,10 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
             if shutdown_state['done']:
                 return
             shutdown_state['done'] = True
-        stop_active_work(reason)
+        try:
+            stop_active_work(reason)
+        except Exception as exc:
+            node.get_logger().warn(f'Emergency stop during shutdown: {exc!r}')
         for _b in batch_runners:
             t = getattr(_b, 'thread', None)
             if t is not None and t.is_alive():
@@ -872,7 +970,7 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         if t is not None and t.is_alive():
             t.join(timeout=20)
         if hasattr(library, 'wait_idle'):
-            library.wait_idle(timeout=25)
+            library.wait_idle(timeout=None)
 
     app.state.prepare_shutdown = prepare_shutdown
 
@@ -888,6 +986,8 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         ms['waypoints'] = waypoint_progress()
         ms['teleop'] = teleop.status()
         ms['save'] = library.status()
+        if ms.get('save_mode') == 'dump':
+            ms['dump_ready'] = library.dump_ready(ms['slam'])
         ms['playback'] = playback.status()
         return ms
 

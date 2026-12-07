@@ -101,6 +101,10 @@ class Stack:
         self.page_only = bool(spec.get('page_only', False))   # started only by its page (e.g. bag playback)
         self.proc = None
         self.started_at = None      # 本机时间戳（秒）
+        self.generation = 0         # process instance within this console
+        # Commands tied to one instance hold this lock through validation and dispatch.
+        # Independent stacks need not wait for navigation telemetry or map I/O.
+        self.instance_lock = threading.RLock()
         self.exit_code = None
         self.log_path = None
         self.stopping = False
@@ -196,7 +200,7 @@ class ProcessManager:
 
     def start(self, name, extra_args=None, preset=None, origin=None):
         s = self._stacks[name]
-        with self._lock:
+        with s.instance_lock, self._lock:
             if self._closed:
                 raise StackClosing(name)
             if s.state() in ('running', 'stopping'):
@@ -220,6 +224,7 @@ class ProcessManager:
             s.preset = preset
             s.origin = origin
             s.started_at = time.time()
+            s.generation += 1
             s.exit_code = None
             s.stopping = False
             s.last_stop = None
@@ -229,11 +234,11 @@ class ProcessManager:
 
     # ---------------- 停止 ----------------
 
-    def stop(self, name):
-        """停止一个进程（阻塞，最长约 30 s）。网页服务器在单独的线程里调用它。"""
+    def stop(self, name, *, expected_generation=None):
+        """Stop a process; a delayed map save must never stop a newer instance."""
         s = self._stacks[name]
-        with self._lock:
-            if s.state() != 'running':
+        with s.instance_lock, self._lock:
+            if (expected_generation is not None and s.generation != expected_generation) or s.state() != 'running':
                 return s.info()
             s.stopping = True
         msgs = []

@@ -26,16 +26,31 @@ def add_map_file(directory, name):
     os.replace(path + '.tmp', path)
 
 
+def replace_estimate_file(directory, lines):
+    """Keep the canonical trajectory readable until the replacement is ready."""
+    est = os.path.join(directory, 'est.tum')
+    online = os.path.join(directory, 'est_online.tum')
+    tmp = est + '.tmp'
+    backup_tmp = online + '.tmp'
+    try:
+        with open(tmp, 'w', encoding='utf-8') as f:
+            f.writelines(lines)
+        if os.path.exists(est) and not os.path.exists(online):
+            shutil.copyfile(est, backup_tmp)
+            os.replace(backup_tmp, online)
+        os.replace(tmp, est)
+    finally:
+        for path in (tmp, backup_tmp):
+            try:
+                os.unlink(path)
+            except OSError:
+                pass
+
+
 def replace_est_files(directory, lines, fields):
     if not os.path.isdir(directory):
         return False
-    est = os.path.join(directory, 'est.tum')
-    online = os.path.join(directory, 'est_online.tum')
-    if os.path.exists(est) and not os.path.exists(online):
-        os.replace(est, online)
-    with open(est + '.tmp', 'w') as f:
-        f.writelines(lines)
-    os.replace(est + '.tmp', est)
+    replace_estimate_file(directory, lines)
     path = os.path.join(directory, 'run.json')
     with open(path, encoding='utf-8') as f:
         info = json.load(f)
@@ -116,7 +131,7 @@ class RecordIO:
         return QueuedFile(self, path)
 
     def metadata(self, directory, info):
-        self.submit(directory, self._metadata, directory, copy.deepcopy(info))
+        return self.submit(directory, self._metadata, directory, copy.deepcopy(info))
 
     def _metadata(self, directory, info):
         with self._lock:

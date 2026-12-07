@@ -265,7 +265,7 @@ class NavigationData:
             self.amcl = None                  # wait for AMCL to report the new estimate
 
     def send_goal(self, x, y, yaw, on_done=None):
-        """Send a NavigateToPose goal. A previous goal is replaced by Nav2 (it preempts it).
+        """Send a NavigateToPose goal. Explicitly cancel its predecessor, even if this goal never runs.
 
         on_done(state, goal) is called once when this goal ends (succeeded / aborted / canceled / rejected),
         from the executor thread, unless a newer goal or a reset replaced it first."""
@@ -274,6 +274,10 @@ class NavigationData:
         goal.pose.pose.position.x, goal.pose.pose.position.y = float(x), float(y)
         goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
         with self.lock:
+            # Nav2 cannot preempt A if B is canceled before B's dispatch.
+            old_handle = self.goal_handle if getattr(self, 'goal', None) and self.goal['state'] == 'active' else None
+            if old_handle is not None:
+                self.node.executor.create_task(old_handle.cancel_goal_async)
             self.goal_seq += 1
             seq, epoch = self.goal_seq, self.epoch
             self.goal = {'seq': seq, 'x': x, 'y': y, 'yaw': yaw, 'state': 'pending', 'feedback': None,
@@ -287,8 +291,11 @@ class NavigationData:
 
         def finish(state):
             with self.lock:
-                if not current():
+                if not current() or self.goal['finished'] is not None:
                     return
+                if state == 'rejected' and self.cancel_requested:
+                    state = 'canceled'  # The pending request never became an active goal.
+                self.goal_handle = None
                 self.goal.update(state=state, finished=time.monotonic())
                 info = dict(self.goal)
             if on_done is not None:
@@ -297,7 +304,7 @@ class NavigationData:
         def on_feedback(msg):
             fb = msg.feedback
             with self.lock:
-                if current():
+                if current() and self.goal['finished'] is None:
                     self.goal['feedback'] = {
                         'distance': round(fb.distance_remaining, 2),
                         'nav_time': round(fb.navigation_time.sec + fb.navigation_time.nanosec * 1e-9, 1),
@@ -305,7 +312,12 @@ class NavigationData:
                         'recoveries': fb.number_of_recoveries}
 
         def on_result(future):
-            status = future.result().status if future.result() is not None else None
+            try:
+                result = future.result()
+            except Exception as exc:
+                self.node.get_logger().warn(f'Navigation goal {seq} result unavailable: {exc!r}')
+                result = None
+            status = result.status if result is not None else None
             finish({GoalStatus.STATUS_SUCCEEDED: 'succeeded', GoalStatus.STATUS_CANCELED: 'canceled',
                     GoalStatus.STATUS_ABORTED: 'aborted'}.get(status, 'aborted'))
 
@@ -330,18 +342,29 @@ class NavigationData:
                 finish('rejected')
                 return
             with self.lock:
-                if not current():
-                    return
-                self.goal_handle = handle
-                cancel = self.cancel_requested
-                self.goal['state'] = 'canceling' if cancel else 'active'
-            handle.get_result_async().add_done_callback(on_result)
+                stale = not current()
+                cancel = stale or self.cancel_requested
+                if not stale:
+                    self.goal_handle = handle
+                    self.goal['state'] = 'canceling' if cancel else 'active'
             if cancel:
+                # A late acceptance still owns a live Nav2 goal; cancel this handle, not the new one.
                 handle.cancel_goal_async()
+            # Request even stale results so rclpy can release its feedback callback.
+            handle.get_result_async().add_done_callback(on_result)
 
         def send():
-            # Runs in the executor thread: rclpy action clients are not safe to drive from other threads
-            self.action.send_goal_async(goal, feedback_callback=on_feedback).add_done_callback(on_response)
+            # Runs in the executor thread: rclpy action clients are not safe to drive from other threads.
+            with self.lock:
+                if not current():
+                    return
+                canceled = self.cancel_requested
+                if not canceled:
+                    future = self.action.send_goal_async(goal, feedback_callback=on_feedback)
+            if canceled:
+                finish('canceled')
+            else:
+                future.add_done_callback(on_response)
 
         self.node.executor.create_task(send)
         return seq
@@ -372,6 +395,8 @@ class NavigationData:
 
     def reset(self, enabled=False):
         with self.lock:
+            if self.goal_handle is not None and self.goal['state'] == 'active':
+                self.node.executor.create_task(self.goal_handle.cancel_goal_async)
             self.epoch += 1
             self.enabled = enabled
             self.scan = None

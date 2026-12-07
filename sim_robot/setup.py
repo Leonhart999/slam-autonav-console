@@ -20,7 +20,7 @@ def tree(src_dir):
 
 setup(
     name=package_name,
-    version='0.1.0',
+    version='0.6.2',
     packages=[package_name],
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
@@ -32,6 +32,7 @@ setup(
         (os.path.join('share', package_name, 'models', 'sim_robot'), files('models/sim_robot/*')),
     ] + tree('config/glim')              # GLIM configuration (the console's mapping_glim stack reads it from share/)
       + tree('models/fuel')              # Gazebo Fuel 上下载的仓库模型（带 meshes 子目录）
+      + tree('tools')                    # 可复现生成器（也随安装包提供）
       + [e for d in sorted(glob('models/bim_*')) for e in tree(d)],   # SLABIM BIM-based buildings
     install_requires=['setuptools'],
     zip_safe=True,

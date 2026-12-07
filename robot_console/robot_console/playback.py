@@ -55,7 +55,7 @@ import time
 import yaml
 from fastapi import HTTPException
 
-from .process_manager import StackClosing
+from .process_manager import StackClosing, StackRunning
 
 PLAYER_NODE = '/rosbag2_player'
 INPUT_TYPES = {'points': 'sensor_msgs/msg/PointCloud2', 'imu': 'sensor_msgs/msg/Imu'}
@@ -738,6 +738,9 @@ def register_playback_routes(app, pb, procs):
             raise fail(e)
         except StackClosing:
             raise HTTPException(409, detail={'code': 'console_restarting', 'params': {}})
+        except StackRunning as e:
+            code = 'playback_sim_running' if e.name in pb.sim_stacks else 'stack_running'
+            raise HTTPException(409, detail={'code': code, 'params': {'name': e.name}})
         except OSError as e:
             raise HTTPException(500, detail={'code': 'start_failed', 'params': {'name': pb.stack, 'reason': str(e)}})
         return pb.status()

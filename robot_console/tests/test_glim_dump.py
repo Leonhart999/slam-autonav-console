@@ -15,6 +15,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from robot_console import glim_dump
+from robot_console.map_library import optimized_voxels
 from robot_console.runs import RunRecorder
 
 
@@ -66,6 +67,13 @@ class GlimDumpTest(unittest.TestCase):
         os.makedirs(stale)
         pts = glim_dump.map_points(self.dump)
         np.testing.assert_allclose(pts, [[1, 2, 3], [10, 1, 0], [9, 0, 0]], atol=1e-5)
+
+    def test_preview_voxels_follow_optimized_submap_poses(self):
+        transform = np.eye(4)
+        transform[0, 3] = 10.0
+        write_dump(self.dump, [(transform, [[0.01, 0, 0], [0.05, 0, 0], [0.21, 0, 0]])], [])
+        preview = optimized_voxels(glim_dump.map_points(self.dump), 0.1)
+        np.testing.assert_allclose(preview, [[10.05, 0.05, 0.05], [10.25, 0.05, 0.05]], atol=1e-5)
 
     def test_missing_and_empty_dump(self):
         with self.assertRaises(glim_dump.DumpError) as e:

@@ -1,14 +1,22 @@
-# SLAM and AutoNav Console
+<p align="center"><img src="robot_console/web/public/favicon.svg" width="88" height="88" alt=""></p>
 
-[English](README.md) | 中文
+<h1 align="center">SLAM and AutoNav Console</h1>
 
-[![在线演示](https://img.shields.io/badge/在线演示-仓库建图回放-0ea5e9)](https://leonhart999.github.io/slam-autonav-console/)
-[![控制台预览](https://img.shields.io/badge/控制台预览-只读完整界面-6366f1)](https://leonhart999.github.io/slam-autonav-console/console/)
-[![插件市场](https://img.shields.io/badge/插件市场-GitHub_目录-10b981)](https://github.com/Leonhart999/slam-console-plugins)
-[![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-22314e)](https://docs.ros.org/en/humble/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b)](LICENSE)
+<p align="center"><strong>简体中文</strong> · <a href="README.md">English</a></p>
 
-面向 ROS 2 Humble 与 Gazebo Fortress 的浏览器控制台，集成 **LiDAR SLAM 建图、rosbag2 数据回放、地图后处理、Gazebo 内 Nav2 导航、批量重复实验与 `evo` 轨迹评估**。如果你日常使用 FAST-LIO2、GLIM 或 Nav2，想在一个网页界面里完成仿真建图、实机数据包回放、2D/3D 地图检查与误差对比，而不必同时切多个终端和 `rviz2` 窗口，它能把从原始扫描到可复现实验图表的工作串起来。
+<p align="center">
+  <a href="https://docs.ros.org/en/humble/"><img src="https://img.shields.io/badge/ROS_2-Humble-22314e" alt="ROS 2 Humble"></a>
+  <a href="#快速开始"><img src="https://img.shields.io/badge/Gazebo-Fortress-0369a1" alt="Gazebo Fortress"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b" alt="MIT License"></a>
+</p>
+
+<p align="center"><strong>在浏览器里用激光雷达建图、测试 Nav2 导航、比较轨迹误差</strong></p>
+
+<p align="center">FAST-LIO2 / GLIM 建图 · rosbag2 回放 · 2D / 3D 地图检查 · evo 轨迹评估</p>
+
+<p align="center"><a href="https://github.com/Leonhart999/slam-autonav-console/releases/latest">下载最新版</a> · <a href="#快速开始">安装指南</a> · <a href="https://github.com/Leonhart999/slam-console-plugins">插件市场</a></p>
+
+<p align="center"><strong><a href="https://leonhart999.github.io/slam-autonav-console/console/">在线预览控制台 →</a> · <a href="https://leonhart999.github.io/slam-autonav-console/">回放仓库建图实验 →</a></strong></p>
 
 Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定或按栅格生成墙体场景），实机录制的 rosbag2 数据包则支持传感器自动探测、倍速回放、离线平面回环与地图后处理插件。界面支持**中英文切换**、**浅色 / 深色 / 插件扩展主题**（内置低蓝光护眼主题），并接入**目录独立更新的 GitHub 插件市场**（[`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins)）。本项目为哈尔滨工程大学本科毕业设计 *LiDAR-Based SLAM Mapping and Autonomous Navigation for Mobile Robots* 的配套软件。
 
@@ -207,9 +215,15 @@ docker compose up -d
 ## 局限
 
 - **仿真优先闭环**：导航默认在 Gazebo 中闭环运行，接真机需另行编写硬件进程与话题配置；实车数据可在**数据回放**页建图（`sqlite3` 存储；MCAP 需安装 `ros-humble-rosbag2-storage-mcap`），并由地图栅格生成仿真墙体场景进行导航测试。
+- **双层场景范围**：`two_floor_office` 是静态场景预览和分层建图示例。网页预设当前启动一楼路线；二楼路线和生成的示例包用于离线检查。当前没有电梯控制、跨楼层定位、楼层地图切换或 RMF 调度。
 - **传感器配置覆盖范围**：网页新建的传感器配置当前作用于 FAST-LIO2 与带 IMU 的 GLIM，`GLIM（仅激光）`暂不走传感器适配器；对于扫描结束时刻打时间戳、逐点偏移为负的雷达（如部分 Velodyne 包），探测会给出提醒，适配器当前会将负偏移截为 `0`。
-- **平面回环后端假设**：假设大致水平的单层地面环境，且要求建图时已勾选保存原始扫描。
+- **平面回环后端假设**：假设大致水平的单层地面环境，且要求建图时已勾选保存原始扫描；不要将其用于多楼层轨迹优化。
 - **其他**：暂不支持独立导入离线轨迹；仅在 Ubuntu 22.04 + ROS 2 Humble（`x86_64`）上验证；使用 GLIM 保存地图会结束当次 GLIM 运行（因 GLIM 在退出时写出优化地图）。
+
+## 发布说明
+
+- [v0.6.2 发布说明](RELEASE_NOTES_v0.6.2.md)
+- [变更日志](CHANGELOG.md)
 
 ## 第三方组件
 

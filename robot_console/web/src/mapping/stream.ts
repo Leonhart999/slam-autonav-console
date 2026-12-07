@@ -25,6 +25,7 @@ export interface MappingStatus {
   slam?: string
   algorithm?: string
   save_mode?: SlamSaveMode
+  dump_ready?: boolean
   slam_options?: SlamOption[]
   // 航点进程的进度（从它的日志里解析）；从没启动过时为 null
   waypoints: {
@@ -215,6 +216,7 @@ export interface SaveJob {
     figures_error?: string | null
     project_error: string | null
     run: string | null
+    run_error?: string | null
   }
 }
 

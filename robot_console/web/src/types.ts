@@ -120,11 +120,15 @@ export interface NavPose {
   yaw: number
 }
 
+export interface NavTarget { map: string; instance: string }
+
 /** Navigation telemetry in the map frame (GET /api/navigation/status) */
 export interface NavStatus {
   type: 'navigation'
   state: StackState
   map: string | null
+  /** Absent on older servers, which cannot accept instance-bound map commands. */
+  instance?: string | null
   sim_running: boolean
   sim_preset: string | null
   /** origin: page that started the simulation; job: background stop / restart from the navigation page */

@@ -14,6 +14,7 @@ import { ColladaLoader } from 'three/examples/jsm/loaders/ColladaLoader.js'
 import type { NavMap, NavSolid, NavStatus } from '@/types'
 import type { ViewMode } from '@/mapping/stream'
 import { scenePalette } from '@/theme'
+import { gridExtent } from '@/navigation/gridGeometry'
 
 const props = withDefaults(defineProps<{
   map: NavMap | null
@@ -121,6 +122,8 @@ let raf = 0
 let resizeObs: ResizeObserver | null = null
 let floorZ = 0
 let framedFor = ''
+let autoFrame = true
+let lastAspect = 0
 
 // Height ramp: light cyan -> blue -> indigo (matches the mapping page; theme.ts has the light and the dark set)
 function ramp(RAMP: number[][], t: number, out: number[], i: number) {
@@ -256,13 +259,8 @@ function setScan(pts: number[][]) {
 function resetView() {
   const m = props.map
   if (!m) return
-  const res = m.grid.resolution
-  const [ox, oy] = m.grid.origin
-  const w = m.grid.width * res
-  const h = m.grid.height * res
-  const cx = ox + w / 2
-  const cy = oy + h / 2
-  const span = Math.max(w, h, 6)
+  const { cx, cy, width: w, height: h } = gridExtent(m.grid)
+  autoFrame = true
   if (props.mode === 'top') {
     pan.target.set(cx, cy, floorZ)
     ortho.position.set(cx, cy, floorZ + 500)
@@ -279,7 +277,14 @@ function resetView() {
     camera.position.set(pose.x - Math.cos(pose.yaw) * 7, pose.y - Math.sin(pose.yaw) * 7, pose.z + 5.5)
   } else {
     controls.target.set(cx, cy, floorZ)
-    camera.position.set(cx - span * 0.45, cy - span * 0.75, floorZ + span * 0.7)
+    // Fit a padded sphere around the grid, using the narrower of the horizontal and vertical fields of view.
+    const halfV = THREE.MathUtils.degToRad(camera.fov / 2)
+    const halfH = Math.atan(Math.tan(halfV) * camera.aspect)
+    const radius = Math.max(3, Math.hypot(w, h) / 2)
+    const distance = radius / Math.sin(Math.min(halfV, halfH) * 0.9)
+    camera.position.set(-0.45, -0.75, 0.7).setLength(distance).add(controls.target)
+    camera.far = Math.max(3000, distance + 2 * radius)
+    camera.updateProjectionMatrix()
   }
   controls.update()
 }
@@ -339,8 +344,11 @@ function resize() {
   if (!el) return
   const w = Math.max(1, el.clientWidth)
   const h = Math.max(1, el.clientHeight)
+  const aspect = w / h
+  const changed = Math.abs(aspect - lastAspect) > 0.01
+  lastAspect = aspect
   renderer.setSize(w, h)
-  camera.aspect = w / h
+  camera.aspect = aspect
   camera.updateProjectionMatrix()
   ortho.left = -ORTHO_HALF * (w / h)
   ortho.right = ORTHO_HALF * (w / h)
@@ -348,6 +356,7 @@ function resize() {
   ortho.bottom = -ORTHO_HALF
   ortho.updateProjectionMatrix()
   for (const l of [globalLine, localLine]) (l.material as LineMaterial).resolution.set(w, h)
+  if (autoFrame && changed && props.map) resetView()
 }
 
 function tick() {
@@ -394,6 +403,9 @@ onMounted(() => {
   pan.screenSpacePanning = true
   pan.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN }
   pan.enabled = false
+  const stopAutoFrame = () => { autoFrame = false }
+  controls.addEventListener('start', stopAutoFrame)
+  pan.addEventListener('start', stopAutoFrame)
 
   cloudObj = new THREE.Points(
     new THREE.BufferGeometry(),

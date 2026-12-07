@@ -1,9 +1,6 @@
-<!-- Navigation page (steps 3a + 3b): pick a saved map, start/stop Nav2 on it with a parameter variant, and watch the
-     robot in two views: 2D occupancy grid with Nav2 costmaps (left) and 3D point cloud model (right), both with robot
-     pose, laser points and Nav2 paths. Initial pose, single goals and waypoint missions are set on the 2D view;
-     every mission is recorded in ~/runs/nav_<time>/ (see robot_console/nav_mission.py). -->
+<!-- 2D-first navigation workspace with optional 3D context. Navigation and waypoint editing use the 2D map. -->
 <script setup lang="ts">
-import { Aim } from '@element-plus/icons-vue'
+import { Aim, Operation } from '@element-plus/icons-vue'
 import { computed, onBeforeUnmount, onMounted, reactive, ref, shallowRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
@@ -17,7 +14,7 @@ import { pick as pickText } from '@/i18n'
 import { useStatusStore } from '@/stores/status'
 import type {
   MappingPreset,
-  MapTool, NavGoalState, NavMap, NavMission, NavStatus, PickedPose, StackState, WaypointMark,
+  MapTool, NavGoalState, NavMap, NavMission, NavStatus, NavTarget, PickedPose, StackState, WaypointMark,
 } from '@/types'
 import type { NavLocalizer } from '@/evaluation/navBatch'
 import type { ViewMode } from '@/mapping/stream'
@@ -37,7 +34,7 @@ const store = useStatusStore()
 const PREF_KEY = 'robot_console.navigation_view'
 const saved = (() => {
   try {
-    return JSON.parse(localStorage.getItem(PREF_KEY) ?? '{}')
+    return JSON.parse(localStorage.getItem(PREF_KEY) ?? '{}') ?? {}
   } catch {
     return {}
   }
@@ -50,19 +47,25 @@ const chosen = ref<string>(qMap ?? (typeof saved.map === 'string' ? saved.map : 
 const showCloud = ref<boolean>(saved.cloud !== false)
 const showGrid = ref<boolean>(saved.grid !== false)
 const model3d = ref<'cloud' | 'solid'>(qModel ?? (saved.model === 'solid' ? 'solid' : 'cloud'))
-// 3D camera mode, the same three as on the mapping page
+// The 2D map is the primary navigation surface. Split view remains available when 3D context is needed.
+const VIEW_LAYOUTS = ['2d', 'split', '3d'] as const
+type ViewLayout = typeof VIEW_LAYOUTS[number]
 const VIEW_MODES: ViewMode[] = ['follow', 'free', 'top']
-const view3d = ref<ViewMode>(VIEW_MODES.find((m) => m === route.query.view) ?? (VIEW_MODES.includes(saved.view) ? saved.view : 'free'))
+const qView = VIEW_MODES.find(m => m === route.query.view)
+const viewLayout = ref<ViewLayout>(qModel || qView ? '3d' : saved.layout === 'split' || saved.layout === '3d' ? saved.layout : '2d')
+const sideCollapsed = ref(saved.sideCollapsed === true)
+const view3d = ref<ViewMode>(qView ?? (VIEW_MODES.includes(saved.view) ? saved.view : 'free'))
 const showCost = reactive({ global: saved.costGlobal === true, local: saved.costLocal !== false })
 const variant = ref<string>(typeof saved.variant === 'string' ? saved.variant : '')
 const localizer = ref<NavLocalizer>(saved.localizer === 'gt' ? 'gt' : 'amcl')
 const navBatchRunning = ref(false)
-watch([chosen, showCloud, showGrid, model3d, view3d, () => showCost.global, () => showCost.local, variant, localizer], () => {
+watch([chosen, showCloud, showGrid, model3d, viewLayout, sideCollapsed, view3d, () => showCost.global, () => showCost.local, variant, localizer], () => {
   try {
     localStorage.setItem(
       PREF_KEY,
       JSON.stringify({
-        map: chosen.value, cloud: showCloud.value, grid: showGrid.value, model: model3d.value, view: view3d.value,
+        map: chosen.value, cloud: showCloud.value, grid: showGrid.value, model: model3d.value,
+        layout: viewLayout.value, sideCollapsed: sideCollapsed.value, view: view3d.value,
         costGlobal: showCost.global, costLocal: showCost.local, variant: variant.value, localizer: localizer.value,
       }),
     )
@@ -93,10 +96,14 @@ async function loadVariants() {
 const nav = shallowRef<NavStatus | null>(null)
 const statusQuery = useQuery()
 const statusError = statusQuery.error
+const statusFresh = ref(false)
 let pollTimer = 0
 let alive = true
 async function poll() {
-  if (!document.hidden) await statusQuery.run(signal => api.navigationStatus(signal), value => { nav.value = value })
+  if (!document.hidden) {
+    await statusQuery.run(signal => api.navigationStatus(signal), value => { nav.value = value })
+    statusFresh.value = !statusQuery.error.value
+  }
   if (alive) pollTimer = window.setTimeout(poll, 300)
 }
 
@@ -287,40 +294,100 @@ const shownModel = computed<'cloud' | 'solid'>(() => {
 // ---------------- Initial pose, goal, cancel (3b) ----------------
 const tool = ref<MapTool>('pan')
 const sending = ref(false)
+const pickPreview = ref<{ tool: 'goal' | 'pose'; pose: PickedPose; target: NavTarget } | null>(null)
+const pickOutside = ref(false)
+const pickHint = computed(() => {
+  if (pickOutside.value) return t('navigation.goal.outside')
+  if (pickPreview.value) return t(`navigation.goal.preview.${pickPreview.value.tool}`)
+  return tool.value === 'pan' ? '' : t(`navigation.goal.how.${tool.value}`)
+})
+
+const target = computed<NavTarget | null>(() => {
+  const s = nav.value
+  return s?.state === 'running' && s.map && s.instance ? { map: s.map, instance: s.instance } : null
+})
+
 const goal = computed(() => nav.value?.goal ?? null)
 const goalActive = computed(() => !!goal.value && ['pending', 'active', 'canceling'].includes(goal.value.state))
-const canPick = computed(() => running.value && !!nav.value?.tf_ok && !navBatchRunning.value)
-const canPickWaypoints = computed(() => !!effectiveMap.value && !!image.value && !navBatchRunning.value)
-const canGoal = computed(() => canPick.value && nav2Ready.value)
+const canPick = computed(() => store.connected && statusFresh.value && !!image.value && running.value
+  && !!target.value && target.value.map === effectiveName.value && !navBatchRunning.value && !busy.value)
+const canPose = computed(() => canPick.value && nav.value?.localizer !== 'gt')
+const canGoal = computed(() => canPick.value && !!nav.value?.tf_ok && nav2Ready.value)
+const goalUnavailable = computed(() => {
+  if (!store.connected) return t('navigation.block.offline')
+  if (statusError.value) return statusError.value
+  if (busy.value) return t('navigation.goal.switching')
+  if (!running.value) return t('navigation.goal.needNav')
+  if (!image.value) return t('navigation.goal.needGrid')
+  if (navBatchRunning.value) return t('navigation.goal.batchBusy')
+  if (!nav.value?.tf_ok) return t('navigation.goal.needLoc')
+  return t('navigation.goal.needReady')
+})
+const mission = computed<NavMission | null>(() => nav.value?.mission ?? null)
+const missionRunning = computed(() => mission.value?.state === 'running')
+const canPickWaypoints = computed(() => !!effectiveMap.value && !!image.value && !navBatchRunning.value && !missionRunning.value)
 
-function toggleTool(next: Exclude<MapTool, 'pan'>) {
-  tool.value = tool.value === next ? 'pan' : next
+function canUseTool(kind: Exclude<MapTool, 'pan'>) {
+  return kind === 'goal' ? canGoal.value : kind === 'pose' ? canPose.value : canPickWaypoints.value
 }
-// Leave picking mode when navigation stops, or with Esc
-watch(running, (r) => {
-  if (!r && tool.value !== 'waypoint') tool.value = 'pan'
+function endPick() {
+  tool.value = 'pan'
+  pickPreview.value = null
+  pickOutside.value = false
+}
+function toggleTool(next: Exclude<MapTool, 'pan'>) {
+  if (sending.value || !canUseTool(next)) return
+  const wasSelected = tool.value === next
+  endPick()
+  if (wasSelected) return
+  if (viewLayout.value === '3d') viewLayout.value = '2d'
+  tool.value = next
+}
+function changeLayout(next: ViewLayout) {
+  if (next === '3d') endPick()
+  viewLayout.value = next
+}
+watch([effectiveName, () => target.value?.instance], endPick, { flush: 'sync' })
+watch(() => tool.value === 'pan' || canUseTool(tool.value), (allowed) => {
+  if (!allowed) endPick()
 })
 function onKey(e: KeyboardEvent) {
-  if (e.key === 'Escape') tool.value = 'pan'
+  if (e.defaultPrevented || e.key !== 'Escape' || tool.value === 'pan' || sending.value || importOpen.value) return
+  endPick()
 }
 onMounted(() => window.addEventListener('keydown', onKey))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 
-async function onPick(kind: Exclude<MapTool, 'pan'>, p: PickedPose) {
+function onPick(kind: Exclude<MapTool, 'pan'>, p: PickedPose) {
+  if (kind !== tool.value || sending.value || !canUseTool(kind)) return
+  pickOutside.value = false
   if (kind === 'waypoint') {
-    // Stay in waypoint mode: every click adds the next point (Esc or the button ends it)
+    // Adding a waypoint edits the local draft only; the mission still needs its own start command.
     waypoints.value = [...waypoints.value, p]
     return
   }
-  tool.value = 'pan'
+  if (target.value) pickPreview.value = { tool: kind, pose: p, target: target.value }
+}
+
+function onOutside() {
+  if (sending.value) return
+  pickPreview.value = null
+  pickOutside.value = true
+}
+
+async function confirmPick() {
+  const draft = pickPreview.value
+  if (!draft || sending.value || pickOutside.value || !canUseTool(draft.tool)) return
   sending.value = true
   try {
-    if (kind === 'pose') {
-      await api.setInitialPose(p)
+    const p = draft.pose
+    if (draft.tool === 'pose') {
+      await api.setInitialPose(p, draft.target)
       ElMessage.success(t('navigation.goal.poseSet', { x: p.x.toFixed(2), y: p.y.toFixed(2) }))
-    } else {
-      await api.sendGoal(p)
+    } else if (draft.tool === 'goal') {
+      await api.sendGoal(p, draft.target)
     }
+    if (pickPreview.value === draft) endPick()
   } catch (e) {
     ElMessage.error(errorText(e))
   } finally {
@@ -421,11 +488,6 @@ const scene3d = ref<InstanceType<typeof NavScene3D> | null>(null)
 
 // ---------------- Waypoint missions (3b) ----------------
 const waypoints = ref<PickedPose[]>([])
-const mission = computed<NavMission | null>(() => nav.value?.mission ?? null)
-const missionRunning = computed(() => mission.value?.state === 'running')
-watch(missionRunning, (r) => {
-  if (r && tool.value === 'waypoint') tool.value = 'pan'
-})
 // While a mission runs the map shows its goals with their results; otherwise the editable draft
 const marks = computed<WaypointMark[]>(() => {
   const m = mission.value
@@ -455,29 +517,67 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
 </script>
 
 <template>
-  <div class="navigation">
+  <div class="navigation" :class="{ 'side-collapsed': sideCollapsed }">
+    <header class="nav-toolbar glass">
+      <div class="view-switch" role="group" :aria-label="t('navigation.layout.label')">
+        <button v-for="layout in VIEW_LAYOUTS" :key="layout" type="button"
+          :aria-pressed="viewLayout === layout" :class="{ active: viewLayout === layout }"
+          @click="changeLayout(layout)">
+          {{ t(`navigation.layout.${layout}`) }}
+        </button>
+      </div>
+      <div class="nav-tools" role="group" :aria-label="t('navigation.steps.goal')">
+        <el-button size="small" :type="tool === 'pose' ? 'primary' : 'default'" :aria-pressed="tool === 'pose'"
+          :disabled="!canPose || sending" @click="toggleTool('pose')">
+          <i class="dot pose" />{{ t('navigation.goal.setPose') }}
+        </el-button>
+        <el-button size="small" :type="tool === 'goal' ? 'primary' : 'default'" :aria-pressed="tool === 'goal'"
+          :title="canGoal ? undefined : goalUnavailable" :disabled="!canGoal || sending" @click="toggleTool('goal')">
+          <i class="dot goal" />{{ t('navigation.goal.pick') }}
+        </el-button>
+        <el-button v-if="goalActive" size="small" type="danger" plain :disabled="goal?.state === 'canceling' || sending"
+          @click="cancelGoal">{{ t('navigation.goal.cancel') }}</el-button>
+      </div>
+      <el-button class="side-toggle" type="default" size="small" :aria-expanded="!sideCollapsed" aria-controls="nav-controls"
+        @click="sideCollapsed = !sideCollapsed">
+        <el-icon><Operation /></el-icon>{{ t('navigation.sidebar.controls') }}
+      </el-button>
+    </header>
     <div class="views">
-      <!-- 2D occupancy grid -->
-      <section class="viewport">
-        <NavGrid2D
-          ref="grid2d" :map="effectiveMap" :image="image" :status="nav" :tool="tool" :waypoints="marks"
-          :costmaps="costmaps" @pick="onPick"
-        />
-        <div class="hud-top">
-          <div class="hud tl">
-            <span class="title">{{ t('navigation.view2d') }}</span>
-            <el-checkbox v-model="showCost.global" size="small">{{ t('navigation.layers.costGlobal') }}</el-checkbox>
-            <el-checkbox v-model="showCost.local" size="small">{{ t('navigation.layers.costLocal') }}</el-checkbox>
-            <InfoTip :content="t('navigation.tips.costmap')" placement="bottom" />
-            <span v-if="tool !== 'pan'" class="picking" :class="tool">{{ t(`navigation.goal.how.${tool}`) }}</span>
+      <div class="view-panels" :class="`layout-${viewLayout}`">
+      <section v-show="viewLayout !== '3d'" class="viewport viewport-2d" :aria-label="t('navigation.view2d')">
+        <div class="view-head">
+          <span class="title">{{ t('navigation.view2d') }}</span>
+          <el-checkbox v-model="showCost.global" size="small">{{ t('navigation.layers.costGlobal') }}</el-checkbox>
+          <el-checkbox v-model="showCost.local" size="small">{{ t('navigation.layers.costLocal') }}</el-checkbox>
+          <InfoTip :content="t('navigation.tips.costmap')" placement="bottom" />
+          <el-button class="fit" size="small" circle :title="t('navigation.fit')" :aria-label="t('navigation.fit')" @click="grid2d?.fit()">
+            <el-icon><Aim /></el-icon>
+          </el-button>
+        </div>
+        <div class="map-canvas">
+          <NavGrid2D
+            ref="grid2d" :map="effectiveMap" :image="image" :status="nav" :tool="tool" :waypoints="marks"
+            :preview="pickPreview" :costmaps="costmaps" @pick="onPick" @outside="onOutside"
+          />
+          <div v-if="loadingAssets && !image" class="empty">{{ t('navigation.loading') }}</div>
+          <div v-else-if="!effectiveMap || !image" class="empty">{{ assetError || mapsError || t('navigation.noMaps') }}</div>
+        </div>
+        <div v-if="tool !== 'pan'" class="pick-bar">
+          <div class="pick-copy" aria-live="polite">
+            <strong v-if="pickPreview" class="mono pick-coordinates">
+              X {{ pickPreview.pose.x.toFixed(2) }} m · Y {{ pickPreview.pose.y.toFixed(2) }} m · θ {{ (pickPreview.pose.yaw * 180 / Math.PI).toFixed(0) }}°
+            </strong>
+            <span :class="{ 'pick-warning': pickOutside }">{{ pickHint }}</span>
           </div>
-          <div class="hud tr">
-            <el-button size="small" circle :title="t('navigation.fit')" @click="grid2d?.fit()">
-              <el-icon><Aim /></el-icon>
+          <div class="pick-actions">
+            <el-button size="small" :disabled="sending" @click="endPick">{{ t('navigation.goal.discard') }}</el-button>
+            <el-button v-if="pickPreview" size="small" type="primary" :loading="sending" :disabled="sending" @click="confirmPick">
+              {{ t(`navigation.goal.confirm.${pickPreview.tool}`) }}
             </el-button>
           </div>
         </div>
-        <div class="hud bl legend">
+        <div v-else class="legend view-foot">
           <span><i class="sw robot" />{{ t('navigation.legend.robot') }}</span>
           <span><i class="sw scan" />{{ t('navigation.legend.scan') }}</span>
           <span><i class="sw global" />{{ t('navigation.legend.global') }}</span>
@@ -486,56 +586,39 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
           <span><i class="sw waypoint" />{{ t('navigation.legend.waypoint') }}</span>
           <span v-if="showCost.global || showCost.local"><i class="sw cost" />{{ t('navigation.legend.costmap') }}</span>
         </div>
-        <div v-if="!effectiveMap || (!image && !loadingAssets)" class="empty">
-          {{ assetError || mapsError || t('navigation.noMaps') }}
-        </div>
       </section>
 
-      <!-- 3D point cloud model -->
-      <section class="viewport">
-        <NavScene3D
-          ref="scene3d"
-          :map="effectiveMap"
-          :image="image"
-          :cloud="cloud"
-          :solid="solid"
-          :model="shownModel"
-          :status="nav"
-          :show-cloud="showCloud"
-          :show-grid="showGrid"
-          :mode="view3d"
-        />
-        <div class="hud-top">
-          <div class="hud tl">
-            <span class="title">{{ t('navigation.view3d') }}</span>
-            <el-radio-group v-if="canSwitchModel" v-model="model3d" size="small">
-              <el-radio-button value="cloud">{{ t('navigation.model.cloud') }}</el-radio-button>
-              <el-radio-button value="solid">{{ t('navigation.model.solid') }}</el-radio-button>
-            </el-radio-group>
-            <el-checkbox v-model="showCloud" size="small" :disabled="!cloud || shownModel === 'solid'">{{ t('navigation.layers.cloud') }}</el-checkbox>
-            <el-checkbox v-model="showGrid" size="small">{{ t('navigation.layers.grid') }}</el-checkbox>
+      <section v-if="viewLayout !== '2d'" class="viewport viewport-3d" :aria-label="t('navigation.view3d')">
+        <div class="view-head">
+          <span class="title">{{ t('navigation.view3d') }}</span>
+          <el-radio-group v-if="canSwitchModel" v-model="model3d" size="small">
+            <el-radio-button value="cloud">{{ t('navigation.model.cloud') }}</el-radio-button>
+            <el-radio-button value="solid">{{ t('navigation.model.solid') }}</el-radio-button>
+          </el-radio-group>
+          <el-checkbox v-model="showCloud" size="small" :disabled="!cloud || shownModel === 'solid'">{{ t('navigation.layers.cloud') }}</el-checkbox>
+          <el-checkbox v-model="showGrid" size="small">{{ t('navigation.layers.grid') }}</el-checkbox>
+          <div class="view-switch" role="group" :aria-label="t('navigation.viewMode')">
+            <button v-for="m in VIEW_MODES" :key="m" type="button" :aria-pressed="view3d === m"
+              :class="{ active: view3d === m }" :title="m === 'follow' && !nav?.pose ? t('navigation.followNoPose') : undefined"
+              @click="view3d = m">{{ t(`mapping.views.${m}`) }}</button>
           </div>
-          <div class="hud tr">
-            <div class="seg" role="radiogroup" :aria-label="t('navigation.viewMode')">
-              <button
-                v-for="m in VIEW_MODES" :key="m" type="button" role="radio" :aria-checked="view3d === m"
-                :class="{ on: view3d === m }" :title="m === 'follow' && !nav?.pose ? t('navigation.followNoPose') : undefined"
-                @click="view3d = m"
-              >{{ t(`mapping.views.${m}`) }}</button>
-            </div>
-            <el-button size="small" circle :title="t('navigation.fit')" @click="scene3d?.resetView()">
-              <el-icon><Aim /></el-icon>
-            </el-button>
-          </div>
+          <el-button class="fit" size="small" circle :title="t('navigation.fit')" :aria-label="t('navigation.fit')" @click="scene3d?.resetView()">
+            <el-icon><Aim /></el-icon>
+          </el-button>
         </div>
-        <div v-if="effectiveMap && !effectiveMap.has_cloud" class="hud bl note">
+        <div class="map-canvas">
+          <NavScene3D ref="scene3d" :map="effectiveMap" :image="image" :cloud="cloud" :solid="solid"
+            :model="shownModel" :status="nav" :show-cloud="showCloud" :show-grid="showGrid" :mode="view3d" />
+          <div v-if="loadingAssets" class="empty">{{ t('navigation.loading') }}</div>
+        </div>
+        <div v-if="effectiveMap && !effectiveMap.has_cloud && !effectiveMap.has_solid" class="view-foot">
           {{ t('navigation.noCloud') }}
         </div>
-        <div v-if="loadingAssets" class="empty">{{ t('navigation.loading') }}</div>
       </section>
+      </div>
     </div>
 
-    <aside class="side glass">
+    <aside v-show="!sideCollapsed" id="nav-controls" class="side glass">
       <section class="block">
         <h3>{{ t('navigation.steps.map') }}</h3>
         <el-select v-model="selectValue" class="wide" :disabled="active || busy || navBatchRunning || !maps.length" filterable>
@@ -662,34 +745,6 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
             {{ t(`navigation.goal.state.${goal.state}`) }}
           </el-tag>
         </h3>
-        <div class="tools">
-          <el-button
-            size="small"
-            :type="tool === 'pose' ? 'primary' : 'default'"
-            :disabled="!canPick || sending || nav?.localizer === 'gt'"
-            @click="toggleTool('pose')"
-          >
-            <i class="dot pose" />{{ t('navigation.goal.setPose') }}
-          </el-button>
-          <el-button
-            size="small"
-            :type="tool === 'goal' ? 'primary' : 'default'"
-            :disabled="!canGoal || sending"
-            @click="toggleTool('goal')"
-          >
-            <i class="dot goal" />{{ t('navigation.goal.pick') }}
-          </el-button>
-        </div>
-        <el-button
-          class="wide cancel"
-          size="small"
-          type="danger"
-          plain
-          :disabled="!goalActive || goal?.state === 'canceling' || sending"
-          @click="cancelGoal"
-        >
-          {{ t('navigation.goal.cancel') }}
-        </el-button>
         <div class="speed">
           <div class="speed-head">
             <span>{{ t('navigation.speed.label') }}<InfoTip :content="t('navigation.tips.speed')" /></span>
@@ -711,9 +766,7 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
           <p v-if="speedInfo?.error" class="warn mono">{{ speedInfo.error }}</p>
         </div>
         <p v-if="running && nav?.localizer === 'gt'" class="muted">{{ t('navigation.goal.gtPoseDisabled') }}</p>
-        <p v-if="!running" class="muted">{{ t('navigation.goal.needNav') }}</p>
-        <p v-else-if="!canPick" class="muted">{{ t('navigation.goal.needLoc') }}</p>
-        <p v-else-if="tool !== 'pan'" class="hint">{{ t(`navigation.goal.how.${tool}`) }}</p>
+        <p v-if="!canGoal" class="muted">{{ goalUnavailable }}</p>
         <ul v-if="goal" class="kv goal-kv">
           <li>
             <span>{{ t('navigation.goal.target') }}</span>
@@ -741,6 +794,7 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
           :mission="mission"
           :picking="tool === 'waypoint'"
           :can-pick="canPickWaypoints"
+          :target="target"
           :can-run="canGoal"
           :variant="variant"
           :localizer="localizer"
@@ -800,117 +854,116 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
 <style scoped>
 .navigation {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 14px;
-  height: 100%;
-  min-height: 520px;
-}
-.views {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 300px);
+  grid-template-rows: auto minmax(0, 1fr);
   gap: 12px;
-  min-width: 0;
+  height: 100%;
   min-height: 0;
 }
-.viewport {
-  position: relative;
-  min-height: 320px;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background:
-    var(--stage-glow),
-    var(--glass);
-  box-shadow: var(--shadow);
-}
-.hud {
-  position: absolute;
-  z-index: 3;
+.navigation.side-collapsed { grid-template-columns: minmax(0, 1fr); }
+.nav-toolbar {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: var(--radius);
 }
-/* Top bar of a viewport: the left HUD (title + layers) and the right HUD (camera modes + fit) share one
-   flex row, so when the viewport is narrow the right group wraps below instead of covering the left one */
-.hud-top {
-  position: absolute;
-  z-index: 3;
-  top: 12px;
-  left: 14px;
-  right: 14px;
+.view-switch, .nav-tools, .pick-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
-  /* the empty space between the two groups must still pass drags/clicks to the canvas */
-  pointer-events: none;
+  align-items: center;
+  gap: 5px;
 }
-.hud-top > .hud {
-  position: static;
-  pointer-events: auto;
-}
-.tl {
-  min-width: 0;
-  flex-wrap: wrap;
-  padding: 4px 10px;
-  border-radius: 10px;
-  background: rgba(var(--paper-rgb), 0.72);
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 0 0 1px var(--hairline);
-}
-.tl .title {
-  font-weight: 650;
-  color: var(--ink);
-}
-.tr {
-  flex: none;
-  margin-left: auto;
-}
-/* Camera mode switch of the 3D view: same look as the mapping page (mapping/stage.css .seg) */
-.seg {
-  display: inline-flex;
+.view-switch {
   padding: 3px;
-  border-radius: 10px;
-  background: rgba(var(--paper-rgb), 0.72);
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 0 0 1px var(--hairline);
+  border-radius: 9px;
+  background: rgba(var(--tint-rgb), 0.07);
 }
-.seg button {
-  height: 24px;
-  padding: 0 11px;
-  border: none;
-  border-radius: 7px;
-  background: none;
-  font: inherit;
-  font-size: 12.5px;
-  color: var(--ink-3);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.seg button.on {
-  color: var(--accent);
-  font-weight: 600;
-  background: var(--paper);
-  box-shadow: 0 2px 8px -3px rgba(var(--shade-rgb), 0.3);
-}
-.seg button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-.bl {
-  left: 14px;
-  bottom: 12px;
-  flex-wrap: wrap;
-  padding: 5px 12px;
-  border-radius: 10px;
-  background: rgba(var(--paper-rgb), 0.78);
-  backdrop-filter: blur(12px);
-  box-shadow: inset 0 0 0 1px var(--hairline);
+.view-switch button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
   color: var(--ink-2);
+  font: 600 12px/1.25 var(--font-ui);
+  cursor: pointer;
+  white-space: nowrap;
 }
-.legend {
+.view-switch button.active {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+.view-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nav-tools .el-button, .pick-actions .el-button { margin: 0; }
+.side-toggle.el-button { margin-left: auto; }
+.side-toggle .el-icon { margin-right: 4px; }
+.views {
+  container-type: inline-size;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  margin: -3px;
+  padding: 3px;
+}
+.view-panels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
+  height: 100%;
+  grid-auto-rows: minmax(0, 1fr);
 }
+.view-panels.layout-split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+.viewport {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--stage-glow), var(--glass);
+  box-shadow: var(--shadow);
+}
+.viewport-2d { min-height: 300px; }
+.viewport-3d { min-height: 320px; }
+.view-head, .view-foot, .pick-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: var(--ink-2);
+  background: rgba(var(--paper-rgb), 0.45);
+}
+.view-head { border-bottom: 1px solid var(--hairline); }
+.view-head .el-checkbox { margin-right: 0; }
+.view-head .title { font-weight: 650; color: var(--ink); }
+.view-head .fit { margin-left: auto; }
+.view-foot, .pick-bar { border-top: 1px solid var(--hairline); }
+.map-canvas { position: relative; flex: 1; min-height: 200px; }
+.pick-bar {
+  justify-content: space-between;
+  gap: 8px 12px;
+  background: var(--card-solid);
+}
+.pick-copy { min-width: 0; flex: 1 1 220px; display: grid; gap: 2px; line-height: 1.4; }
+.pick-coordinates { color: var(--ink); font-size: 13px; word-break: normal; }
+.pick-warning { color: var(--note-ink); }
+@container (max-width: 840px) {
+  .view-panels.layout-split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    height: auto;
+  }
+  .view-panels.layout-split .viewport-2d { min-height: clamp(420px, 64vh, 660px); }
+  .view-panels.layout-split .viewport-3d { min-height: 360px; }
+}
+.legend { gap: 5px 12px; }
 .sw {
   display: inline-block;
   margin-right: 5px;
@@ -937,9 +990,6 @@ const costmaps = useCostmaps(nav, showCost, running, effectiveName)
 .sw.local {
   width: 16px;
   border-top: 3px dashed #eb6834;
-}
-.note {
-  color: var(--ink-3);
 }
 .empty {
   position: absolute;
@@ -981,17 +1031,6 @@ h3 {
   width: 100%;
 }
 .import-btn {
-  margin-top: 8px;
-}
-.tools {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.tools .el-button {
-  margin: 0;
-}
-.cancel {
   margin-top: 8px;
 }
 .facts.sim-facts {
@@ -1057,9 +1096,6 @@ html.dark .dot.pose {
   border-radius: 2px;
   background: linear-gradient(90deg, rgba(56, 189, 248, 0.5), rgba(244, 63, 94, 0.7), #881337);
 }
-.picking.waypoint {
-  background: var(--accent);
-}
 .variant {
   display: flex;
   align-items: center;
@@ -1080,24 +1116,6 @@ html.dark .dot.pose {
 }
 .variant b {
   color: var(--ink);
-}
-.hint {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--accent);
-}
-.picking {
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  color: #fff;
-}
-.picking.pose {
-  background: #7c3aed;
-}
-.picking.goal {
-  background: #16a34a;
 }
 .goal-kv {
   margin-top: 10px;
@@ -1170,16 +1188,21 @@ html.dark .dot.pose {
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 1280px) {
-  .views {
-    grid-template-columns: minmax(0, 1fr);
-    grid-auto-rows: minmax(320px, 1fr);
-  }
-}
-@media (max-width: 960px) {
+@media (max-width: 880px) {
   .navigation {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(360px, 1fr) auto;
     height: auto;
   }
+  .views { overflow: visible; }
+  .side { max-height: 42vh; }
 }
+@media (max-width: 560px) {
+  .view-switch button { padding-inline: 7px; }
+  .view-head { align-items: flex-start; }
+  .view-head .el-checkbox { flex: 1 1 auto; }
+  .pick-actions { width: 100%; }
+  .pick-actions .el-button { flex: 1; }
+}
+
 </style>

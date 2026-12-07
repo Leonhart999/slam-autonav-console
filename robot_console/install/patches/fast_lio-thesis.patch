@@ -1,7 +1,7 @@
 Thesis patch of FAST_LIO (ROS2 branch, cc3c9e8): reliable cloud QoS, M3DGR Mid-360 config,
 LiDAR-only mode (common.imu_en false), mapping.nn_every_iter, the ground-vehicle constraint and a ring bounds check
 in the Velodyne handler, IMU subscription depth 2000.
-Generated from the local FAST_LIO repo: git diff bfd892e 709ffb4
+Based on bfd892e..709ffb4, plus safe /map_save handling for empty maps and write failures.
 
 diff --git a/.gitignore b/.gitignore
 index eb7be62..b5a4afe 100644
@@ -32,7 +32,7 @@ index 0000000..ee1e740
 +        filter_size_map: 0.5
 +        cube_side_length: 1000.0
 +        runtime_pos_log_enable: false
-+        map_file_path: "/home/USER/results/fastlio_map.pcd"   # 改：地图保存位置（每次运行会覆盖，要保留请及时改名）
++        map_file_path: "/home/USER/results/fastlio_map.pcd"
 +
 +        common:
 +            lid_topic:  "/livox/mid360/lidar"   # 改：M3DGR 的 MID-360 话题
@@ -128,7 +128,7 @@ index b76313d..626c835 100644
  
      return ld
 diff --git a/src/laserMapping.cpp b/src/laserMapping.cpp
-index e5d9950..0f6d218 100644
+index e5d9950..fc42aa7 100644
 --- a/src/laserMapping.cpp
 +++ b/src/laserMapping.cpp
 @@ -132,6 +132,33 @@ M3D Lidar_R_wrt_IMU(Eye3d);
@@ -256,7 +256,20 @@ index e5d9950..0f6d218 100644
      if (last_timestamp_imu < lidar_end_time)
      {
          return false;
-@@ -703,7 +794,7 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
+@@ -606,12 +697,6 @@ void publish_map(rclcpp::Publisher<sensor_msgs::msg::PointCloud2>::SharedPtr pub
+     // pubLaserCloudMap->publish(laserCloudMap);
+ }
+
+-void save_to_pcd()
+-{
+-    pcl::PCDWriter pcd_writer;
+-    pcd_writer.writeBinary(map_file_path, *pcl_wait_pub);
+-}
+-
+ template<typename T>
+ void set_posestamp(T & out)
+ {
+@@ -703,7 +788,7 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
  
          auto &points_near = Nearest_Points[i];
  
@@ -265,7 +278,7 @@ index e5d9950..0f6d218 100644
          {
              /** Find the closest surfaces in the map **/
              ikdtree.Nearest_Search(point_world, NUM_MATCH_POINTS, points_near, pointSearchSqDis);
-@@ -757,8 +848,9 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
+@@ -757,8 +842,9 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
      double solve_start_  = omp_get_wtime();
      
      /*** Computation of Measuremnt Jacobian matrix H and measurents vector ***/
@@ -277,7 +290,7 @@ index e5d9950..0f6d218 100644
  
      for (int i = 0; i < effct_feat_num; i++)
      {
-@@ -790,6 +882,32 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
+@@ -790,6 +876,32 @@ void h_share_model(state_ikfom &s, esekfom::dyn_share_datastruct<double> &ekfom_
          /*** Measuremnt: distance to the closest surface/corner ***/
          ekfom_data.h(i) = -norm_p.intensity;
      }
@@ -310,7 +323,7 @@ index e5d9950..0f6d218 100644
      solve_time += omp_get_wtime() - solve_start_;
  }
  
-@@ -833,6 +951,14 @@ public:
+@@ -833,6 +945,14 @@ public:
          this->declare_parameter<int>("pcd_save.interval", -1);
          this->declare_parameter<vector<double>>("mapping.extrinsic_T", vector<double>());
          this->declare_parameter<vector<double>>("mapping.extrinsic_R", vector<double>());
@@ -325,7 +338,7 @@ index e5d9950..0f6d218 100644
  
          this->get_parameter_or<bool>("publish.path_en", path_en, true);
          this->get_parameter_or<bool>("publish.effect_map_en", effect_pub_en, false);
-@@ -869,6 +995,23 @@ public:
+@@ -869,6 +989,23 @@ public:
          this->get_parameter_or<int>("pcd_save.interval", pcd_save_interval, -1);
          this->get_parameter_or<vector<double>>("mapping.extrinsic_T", extrinT, vector<double>());
          this->get_parameter_or<vector<double>>("mapping.extrinsic_R", extrinR, vector<double>());
@@ -349,12 +362,12 @@ index e5d9950..0f6d218 100644
  
          RCLCPP_INFO(this->get_logger(), "p_pre->lidar_type %d", p_pre->lidar_type);
  
-@@ -924,9 +1067,15 @@ public:
+@@ -924,9 +1061,15 @@ public:
          }
          else
          {
 -            sub_pcl_pc_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::SensorDataQoS(), standard_pcl_cbk);
-+            // 改：原来是 rclcpp::SensorDataQoS()（best-effort，深度 5）。
++            // Thesis patch: use reliable QoS (the original subscription is best-effort with depth 5).
 +            // 一帧 16 线点云约 0.7 MB，best-effort 下大量丢帧（仿真数据 900 帧只处理了 637 帧），
 +            // 改为 reliable、深度 20。bag play 和 ros_gz_bridge 默认都是 reliable 发布，兼容。
 +            sub_pcl_pc_ = this->create_subscription<sensor_msgs::msg::PointCloud2>(lid_topic, rclcpp::QoS(20).reliable(), standard_pcl_cbk);
@@ -367,7 +380,7 @@ index e5d9950..0f6d218 100644
          pubLaserCloudFull_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered", 20);
          pubLaserCloudFull_body_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_registered_body", 20);
          pubLaserCloudEffect_ = this->create_publisher<sensor_msgs::msg::PointCloud2>("/cloud_effected", 20);
-@@ -1009,6 +1158,14 @@ private:
+@@ -1009,6 +1152,14 @@ private:
                          pointBodyToWorld(&(feats_down_body->points[i]), &(feats_down_world->points[i]));
                      }
                      ikdtree.Build(feats_down_world->points);
@@ -382,7 +395,7 @@ index e5d9950..0f6d218 100644
                  }
                  return;
              }
-@@ -1051,6 +1208,19 @@ private:
+@@ -1051,6 +1202,19 @@ private:
              double solve_H_time = 0;
              kf.update_iterated_dyn_share_modified(LASER_POINT_COV, solve_H_time);
              state_point = kf.get_x();
@@ -402,6 +415,36 @@ index e5d9950..0f6d218 100644
              euler_cur = SO3ToEuler(state_point.rot);
              pos_lid = state_point.pos + state_point.rot * state_point.offset_T_L_I;
              geoQuat.x = state_point.rot.coeffs()[0];
+@@ -1114,17 +1278,22 @@ private:
+
+     void map_save_callback(std_srvs::srv::Trigger::Request::ConstSharedPtr req, std_srvs::srv::Trigger::Response::SharedPtr res)
+     {
++        res->success = false;
++        if (!pcd_save_en || pcl_wait_pub->empty())
++        {
++            res->message = pcd_save_en ? "Map is empty; nothing to save." : "Map save disabled.";
++            return;
++        }
+         RCLCPP_INFO(this->get_logger(), "Saving map to %s...", map_file_path.c_str());
+-        if (pcd_save_en)
++        try
+         {
+-            save_to_pcd();
+-            res->success = true;
+-            res->message = "Map saved.";
++            pcl::PCDWriter writer;
++            res->success = writer.writeBinary(map_file_path, *pcl_wait_pub) == 0;
++            res->message = res->success ? "Map saved." : "Failed to write map.";
+         }
+-        else
++        catch (const std::exception &e)
+         {
+-            res->success = false;
+-            res->message = "Map save disabled.";
++            res->message = e.what();
+         }
+     }
+
 diff --git a/src/preprocess.cpp b/src/preprocess.cpp
 index 5f171a3..d18db30 100644
 --- a/src/preprocess.cpp

@@ -79,9 +79,13 @@ const slamCfg = useSlamConfigCount(
 const waypoints = computed(() => stackOf(names.value.waypoints))
 const running = (s: StackInfo | null) => s?.state === 'running'
 
+const actionLabel = (s: StackInfo | null) => s?.state === 'stopping' ? t('monitor.state.stopping')
+  : running(s) ? t('mapping.steps.stop') : t('mapping.steps.start')
+const actionType = (s: StackInfo | null, ready: boolean) =>
+  s?.state === 'running' || s?.state === 'stopping' || !ready ? 'default' : 'primary'
 const busy = ref<Record<string, boolean>>({})
 async function toggle(s: StackInfo | null, preset?: string) {
-  if (!s || busy.value[s.name]) return
+  if (!s || s.state === 'stopping' || busy.value[s.name]) return
   // 即使浏览器残留了航点偏好，自定义场景也不能启动自动航点；停止操作不受限制。
   if (!running(s) && s.name === names.value.waypoints && !waypointsAvailable.value) {
     moveMode.value = 'teleop'
@@ -380,11 +384,11 @@ const imuState = computed<[string, TagType]>(() => {
             </span>
           </button>
         </div>
-        <p v-if="presetLocked" class="note">{{ t('mapping.steps.sceneLocked') }}</p>
+        <p v-if="running(sim)" class="note">{{ t('mapping.steps.sceneLocked') }}</p>
         <el-button
-          class="wide" :type="running(sim) ? 'default' : 'primary'" :loading="!!sim && busy[sim.name]"
+          class="wide" :type="actionType(sim, !playbackBusy)" :loading="!!sim && busy[sim.name]"
           :disabled="!canToggle(sim, !playbackBusy)" @click="toggle(sim, selectedPreset || undefined)"
-        >{{ running(sim) ? t('mapping.steps.stop') : t('mapping.steps.start') }}</el-button>
+        >{{ actionLabel(sim) }}</el-button>
       </section>
 
       <!-- ② SLAM -->
@@ -422,9 +426,9 @@ const imuState = computed<[string, TagType]>(() => {
         <p v-if="selectedSlam?.save_mode === 'dump'" class="note">{{ t('mapping.steps.dumpNote') }}</p>
         <p v-if="!running(sim) && !running(slam)" class="note">{{ t('mapping.steps.needSim') }}</p>
         <el-button
-          class="wide" :type="running(slam) ? 'default' : 'primary'" :loading="!!slam && busy[slam.name]"
+          class="wide" :type="actionType(slam, running(sim) && !playbackBusy)" :loading="!!slam && busy[slam.name]"
           :disabled="!canToggle(slam, running(sim) && !playbackBusy)" @click="toggle(slam)"
-        >{{ running(slam) ? t('mapping.steps.stop') : t('mapping.steps.start') }}</el-button>
+        >{{ actionLabel(slam) }}</el-button>
       </section>
 
       <!-- ③ 移动 -->
@@ -450,9 +454,9 @@ const imuState = computed<[string, TagType]>(() => {
             </div>
           </div>
           <el-button
-            class="wide" :type="running(waypoints) ? 'default' : 'primary'" :loading="!!waypoints && busy[waypoints.name]"
+            class="wide" :type="actionType(waypoints, slamReady && waypointsAvailable)" :loading="!!waypoints && busy[waypoints.name]"
             :disabled="!canToggle(waypoints, slamReady && waypointsAvailable)" @click="toggle(waypoints)"
-          >{{ running(waypoints) ? t('mapping.steps.stop') : t('mapping.steps.start') }}</el-button>
+          >{{ actionLabel(waypoints) }}</el-button>
         </template>
         <template v-else>
           <div v-if="tp?.locked" class="lockbar">

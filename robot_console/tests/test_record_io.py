@@ -7,8 +7,28 @@ import threading
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from robot_console.record_io import replace_est_files
 from robot_console.runs import RunRecorder
 from test_runs import Log, pose
+
+
+class EstimateReplacementTests(unittest.TestCase):
+    def test_failed_write_keeps_the_canonical_estimate(self):
+        def failed_trajectory():
+            yield '1 2 0 0 0 0 0 1\n'
+            raise OSError('disk is full')
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            original = '1 0 0 0 0 0 0 1\n'
+            (root / 'est.tum').write_text(original)
+            (root / 'run.json').write_text('{}')
+            with self.assertRaisesRegex(OSError, 'disk is full'):
+                replace_est_files(directory, failed_trajectory(), {'est_source': 'GLIM'})
+            self.assertEqual((root / 'est.tum').read_text(), original)
+            self.assertEqual((root / 'run.json').read_text(), '{}')
+            self.assertFalse((root / 'est_online.tum').exists())
+            self.assertFalse(list(root.glob('*.tmp')))
 
 
 class BackgroundRecordingTests(unittest.TestCase):
@@ -55,6 +75,15 @@ class BackgroundRecordingTests(unittest.TestCase):
         self.assertEqual(len(folders), 1)
         self.assertEqual(len((folders[0] / 'est.tum').read_text().splitlines()), 102)
         self.assertIsNotNone(json.loads((folders[0] / 'run.json').read_text())['ended'])
+
+    def test_current_run_map_link_reports_metadata_write_error(self):
+        run = self.start()
+        self.rec.flush()
+        # A directory at the temporary metadata path makes just this write fail.
+        (self.root / run / 'run.json.tmp').mkdir()
+        result = self.rec.add_map('candidate', run)
+        with self.assertRaises(IsADirectoryError):
+            result.result(timeout=3)
 
     def test_export_captures_only_preceding_samples(self):
         run = self.start()

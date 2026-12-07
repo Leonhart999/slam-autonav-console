@@ -15,6 +15,15 @@ office:
     sim: [world:=indoor_office.sdf]
     waypoints: []                  # 不给路线文件，用 waypoint_driver 内置的办公室路线
 
+two_floor_office:
+  label: {zh: 双层办公楼（场景预览）, en: Two-floor office (scene preview)}
+  description:
+    zh: 内置两层轻量办公场景（16 × 10 m，层高 4 m，东侧静态电梯井道 lift_1）；当前网页流程仅启动一楼并使用 L1 航线，L2 航线和分层示例包供离线检查，不提供跨楼层电梯控制或楼层地图切换
+    en: Built-in two-floor office scene (16 × 10 m, 4 m floor height, east-side static lift shaft lift_1); the web workflow currently starts L1 with the L1 route, while the L2 route and layered demo bundle are for offline inspection only—there is no cross-floor lift control or floor-map switching
+  args:
+    sim: [world:=two_floor_office.sdf]
+    waypoints: [--params-file, '${pkg:sim_robot}/config/route_two_floor_L1.yaml']
+
 warehouse:
   label: {zh: 仓库, en: Warehouse}
   description:

@@ -8,7 +8,7 @@ import { api } from '@/api'
 import { errorText } from '@/messages'
 import { useStatusStore } from '@/stores/status'
 import { navBatchApi, type NavBatchRun, type NavBatchStatus, type NavLocalizer } from '@/evaluation/navBatch'
-import type { NavGoalResult, NavMission, PickedPose } from '@/types'
+import type { NavGoalResult, NavMission, NavTarget, PickedPose } from '@/types'
 import InfoTip from './InfoTip.vue'
 
 type TagType = 'success' | 'warning' | 'danger' | 'info' | 'primary'
@@ -19,6 +19,7 @@ const props = defineProps<{
   mission: NavMission | null
   picking: boolean
   canPick: boolean
+  target: NavTarget | null
   canRun: boolean
   variant: string
   localizer: NavLocalizer
@@ -86,12 +87,14 @@ const save = () => act(async () => {
   ElMessage.success(t('navMission.saved', { n: r.goals.length }))
 })
 const reload = () => act(async () => {
-  const r = await api.loadGoals(props.mapName)
+  const name = props.mapName
+  const r = await api.loadGoals(name)
+  if (name !== props.mapName) return
   saved.value = r.saved
   emit('update:modelValue', r.goals)
 })
 const run = () => act(async () => {
-  await api.startMission(list.value)
+  if (props.canRun && props.target?.map === props.mapName) await api.startMission(list.value, props.target)
 })
 const stop = () => act(async () => {
   await api.cancelGoal()

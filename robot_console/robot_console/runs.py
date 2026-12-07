@@ -179,7 +179,7 @@ class RunRecorder:
         self.commit()             # saving a map always keeps the run
         if self.run_id is not None:
             self._info['maps'].append(name)
-            self._write()
+            return self._write(raise_on_error=True)
 
     def end(self, **fields):
         if self._pending is not None:
@@ -218,14 +218,8 @@ class RunRecorder:
                 self._info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
                 self._write()
             return result
-        est = os.path.join(d, 'est.tum')
-        online = os.path.join(d, 'est_online.tum')
-        if os.path.exists(est) and not os.path.exists(online):
-            os.replace(est, online)
-        tmp = est + '.tmp'
-        with open(tmp, 'w') as f:
-            f.writelines(lines)
-        os.replace(tmp, est)
+        from .record_io import replace_estimate_file
+        replace_estimate_file(d, lines)
         if current:
             self._info.update(fields)
             self._info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
@@ -244,20 +238,21 @@ class RunRecorder:
             os.replace(path + '.tmp', path)
         return True
 
-    def _write(self):
+    def _write(self, raise_on_error=False):
         self._last_write = time.monotonic()
         try:
             for f in self._files.values():
                 f.flush()
             if self._io:
-                self._io.metadata(self._dir, self._info)
-                return
+                return self._io.metadata(self._dir, self._info)
             tmp = os.path.join(self._dir, 'run.json.tmp')
             with open(tmp, 'w', encoding='utf-8') as f:
                 json.dump(self._info, f, ensure_ascii=False, indent=2)
             os.replace(tmp, os.path.join(self._dir, 'run.json'))
         except OSError as e:
             self._log.warn(f'写运行记录失败：{e}')
+            if raise_on_error:
+                raise
 
     def flush(self):
         """Wait for earlier disk operations without holding the mapping lock."""

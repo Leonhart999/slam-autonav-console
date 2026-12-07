@@ -1,14 +1,22 @@
-# SLAM and AutoNav Console
+<p align="center"><img src="robot_console/web/public/favicon.svg" width="88" height="88" alt=""></p>
 
-English | [中文](README.zh-CN.md)
+<h1 align="center">SLAM and AutoNav Console</h1>
 
-[![Online Demo](https://img.shields.io/badge/Live_Demo-Warehouse_Replay-0ea5e9)](https://leonhart999.github.io/slam-autonav-console/)
-[![Console Preview](https://img.shields.io/badge/Console_Preview-Read--Only_UI-6366f1)](https://leonhart999.github.io/slam-autonav-console/console/)
-[![Plugin Market](https://img.shields.io/badge/Plugin_Market-GitHub_Catalog-10b981)](https://github.com/Leonhart999/slam-console-plugins)
-[![ROS 2 Humble](https://img.shields.io/badge/ROS_2-Humble-22314e)](https://docs.ros.org/en/humble/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-f59e0b)](LICENSE)
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <strong>English</strong></p>
 
-A browser-based console for **LiDAR SLAM mapping, rosbag2 playback, map cleanup, Nav2 navigation in Gazebo, batch runs, and `evo` evaluation** on ROS 2 Humble and Gazebo Fortress. If you already work with FAST-LIO2, GLIM, or Nav2 and want one workspace to run simulations, replay real-robot bags, inspect 2D/3D maps, and compare trajectories without juggling separate terminals and `rviz2` windows, this covers the workflow from raw scans to reproducible plots and CSVs.
+<p align="center">
+  <a href="https://docs.ros.org/en/humble/"><img src="https://img.shields.io/badge/ROS_2-Humble-22314e" alt="ROS 2 Humble"></a>
+  <a href="#quick-start"><img src="https://img.shields.io/badge/Gazebo-Fortress-0369a1" alt="Gazebo Fortress"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f59e0b" alt="MIT License"></a>
+</p>
+
+<p align="center"><strong>Map with LiDAR, test Nav2 navigation, and compare trajectory errors in your browser</strong></p>
+
+<p align="center">FAST-LIO2 / GLIM mapping · rosbag2 playback · 2D / 3D map inspection · evo trajectory evaluation</p>
+
+<p align="center"><a href="https://github.com/Leonhart999/slam-autonav-console/releases/latest">Latest release</a> · <a href="#quick-start">Installation guide</a> · <a href="https://github.com/Leonhart999/slam-console-plugins">Plugin catalog</a></p>
+
+<p align="center"><strong><a href="https://leonhart999.github.io/slam-autonav-console/console/">Preview the console →</a> · <a href="https://leonhart999.github.io/slam-autonav-console/">Replay the warehouse run →</a></strong></p>
 
 Closed-loop Nav2 navigation runs in Gazebo Fortress (including scenes generated from saved 2D grids), while real-robot datasets run through rosbag2 playback, topic and extrinsics probing, offline loop optimization, and map post-processing. The interface supports **Chinese / English**, **light / dark / plugin-extensible themes** (with a bundled low-blue-light Eye-Care theme), and a **plugin system backed by an independently updated GitHub catalog** ([`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins)). Built for the bachelor thesis *LiDAR-Based SLAM Mapping and Autonomous Navigation for Mobile Robots* (Harbin Engineering University).
 
@@ -207,9 +215,15 @@ See [docker/README.md](docker/README.md) for details (tested on WSL2 + Docker En
 ## Limitations
 
 - **Simulation-first closed loop**: navigation runs closed-loop in Gazebo; driving a physical robot requires its own hardware stacks and topic mappings. Real-robot datasets can be mapped on **Playback** (`sqlite3` storage; MCAP requires `ros-humble-rosbag2-storage-mcap`) and tested in a Gazebo world generated from the saved map.
+- **Two-floor scene scope**: `two_floor_office` is a static scene preview and layered mapping example. The web preset starts the L1 route; the L2 route and generated demo bundle are for offline inspection. There is no elevator controller, cross-floor localization, floor-map switching, or RMF scheduling.
 - **Sensor profiles**: browser-created sensor profiles configure FAST-LIO2 and IMU-enabled GLIM (`GLIM (LiDAR only)` does not yet route through the sensor adapter). Scan-end-stamped LiDARs with negative per-point offsets (e.g. some Velodyne bags) are flagged during probing and clamped to `0` by the adapter.
-- **Planar loop back-end assumption**: assumes an approximately horizontal single-floor environment and requires raw scans recorded during playback.
+- **Planar loop back-end assumption**: assumes an approximately horizontal single-floor environment and requires raw scans recorded during playback; do not use it as a multi-floor optimizer.
 - **Other**: no standalone offline trajectory import yet; tested on Ubuntu 22.04 + ROS 2 Humble (`x86_64`) only; saving a GLIM map stops the GLIM process because GLIM exports its optimized map on exit.
+
+## Release notes
+
+- [v0.6.2 release notes](RELEASE_NOTES_v0.6.2.md)
+- [Changelog](CHANGELOG.md)
 
 ## Third-Party Components
 

@@ -47,27 +47,39 @@ def read_matrix(lines, key):
     return None
 
 
-def submap_points(submap_dir):
-    """(N, 3) float32 points of one submap in world coordinates."""
+def _submap_chunks(submap_dir, chunk_points):
+    """Yield bounded float32 blocks in the optimized world frame."""
     with open(os.path.join(submap_dir, 'data.txt'), encoding='utf-8') as f:
         lines = f.read().splitlines()
     T = read_matrix(lines, 'T_world_origin')
     if T is None:
         raise DumpError('glim_dump_invalid', path=os.path.join(submap_dir, 'data.txt'))
     path = os.path.join(submap_dir, 'points_compact.bin')
-    raw = np.fromfile(path, dtype='<f4')
-    if raw.size % 3:
-        raise DumpError('glim_dump_invalid', path=path)
-    pts = raw.reshape(-1, 3).astype(np.float64)
-    return (pts @ T[:3, :3].T + T[:3, 3]).astype(np.float32)
+    with open(path, 'rb') as f:
+        if os.fstat(f.fileno()).st_size % 12:
+            raise DumpError('glim_dump_invalid', path=path)
+        while True:
+            raw = np.fromfile(f, dtype='<f4', count=3 * chunk_points)
+            if not raw.size:
+                return
+            pts = raw.reshape(-1, 3)
+            yield (pts @ T[:3, :3].T + T[:3, 3]).astype(np.float32)
 
 
-def map_points(dump_dir):
-    """All submap points of the dump in the world (glim_map) frame."""
+def point_chunks(dump_dir, chunk_points=32768):
+    """Read only the submaps of this graph; never materialize an entire large submap."""
     n = num_submaps(dump_dir)
     if n <= 0:
         raise DumpError('glim_dump_empty', path=dump_dir)
-    parts = [submap_points(os.path.join(dump_dir, f'{i:06d}')) for i in range(n)]
+    if chunk_points <= 0:
+        raise ValueError('chunk_points must be positive')
+    for i in range(n):
+        yield from _submap_chunks(os.path.join(dump_dir, f'{i:06d}'), chunk_points)
+
+
+def map_points(dump_dir):
+    """Array convenience for small callers. Map saving uses point_chunks instead."""
+    parts = list(point_chunks(dump_dir))
     return np.concatenate(parts) if parts else np.empty((0, 3), np.float32)
 
 
@@ -104,7 +116,7 @@ def apply_to_runs(mapping, stack, prof):
     if not fresh(dump, stack.started_at):
         return {'code': 'glim_dump_missing', 'params': {'path': dump}}
     done = 0
-    for run_id in mapping.runs_of(stack.name, stack.started_at):
+    for run_id in mapping.runs_of(stack.name, stack.generation):
         d = os.path.join(mapping.recorder.runs_dir, run_id)
         online = os.path.join(d, 'est_online.tum')
         span = tum_range(online if os.path.exists(online) else os.path.join(d, 'est.tum'))
