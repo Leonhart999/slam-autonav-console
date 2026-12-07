@@ -47,11 +47,6 @@ done < "$tmp/paths"
 git checkout-index --all --prefix="$tmp/tree/" || { echo "dev_check: exporting the staged tree failed"; exit 2; }
 package="$tmp/tree/$prefix"
 WEB_NODE_MODULES="$CONSOLE_DIR/web/node_modules"
-if [ ! -d "$WEB_NODE_MODULES" ] && [ -d "$HOME/ros2_ws/src/robot_console/web/node_modules" ]; then
-    # Reuse the native Linux install from the standalone console workspace when
-    # checking the public monorepo; npm ci on a clean checkout remains the fallback.
-    WEB_NODE_MODULES="$HOME/ros2_ws/src/robot_console/web/node_modules"
-fi
 fail=0
 result() {  # result NAME STATUS DETAIL
     local colour=32
