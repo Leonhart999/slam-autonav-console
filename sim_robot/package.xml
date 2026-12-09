@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>sim_robot</name>
-  <version>0.6.3</version>
+  <version>0.6.4</version>
   <description>室内仿真环境：Gazebo Fortress 场景、带 3D 激光雷达和 IMU 的差速小车、点云适配和数据采集工具</description>
   <maintainer email="1425109609@qq.com">Leonhart999</maintainer>
   <license>MIT</license>

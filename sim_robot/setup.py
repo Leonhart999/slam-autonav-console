@@ -20,7 +20,7 @@ def tree(src_dir):
 
 setup(
     name=package_name,
-    version='0.6.3',
+    version='0.6.4',
     packages=[package_name],
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),

@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.6.4] - 2026-12-10
+
+### Fixed
+
+- Rebuilt the frontends of the built-in plugins (AI assistant, bag converter, dynamic object removal, ground segmentation, eye-care theme), so the polished text of v0.6.3 now also shows on the plugin pages.
+
 ## [0.6.3] - 2026-12-09
 
 ### Changed

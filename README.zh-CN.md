@@ -222,7 +222,7 @@ docker compose up -d
 
 ## 发布说明
 
-- [v0.6.3 发布说明](RELEASE_NOTES_v0.6.3.md)
+- [v0.6.4 发布说明](RELEASE_NOTES_v0.6.4.md)
 - [变更日志](CHANGELOG.md)
 
 ## 第三方组件
