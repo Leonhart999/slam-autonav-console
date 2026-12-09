@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>robot_console</name>
-  <version>0.6.2</version>
+  <version>0.6.3</version>
   <description>Web console for LiDAR SLAM mapping, evaluation and Nav2 navigation: forwards ROS 2 data to the browser and manages the mapping, navigation and simulation processes</description>
   <maintainer email="1425109609@qq.com">Leonhart999</maintainer>
   <license>MIT</license>

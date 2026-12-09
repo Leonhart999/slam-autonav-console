@@ -4,15 +4,15 @@ import { withCommon } from '../../../_shared/web/messages'
 export const messages = withCommon({
   'zh-CN': {
     title: '数据包转换',
-    intro: '把 ROS1 的 .bag 转成 ROS2 数据包，转好的包放在控制台的上传文件夹里，回放页可以直接播放。基于 rosbags（Apache-2.0）。',
+    intro: '把 ROS1 的 .bag 转成 ROS2 数据包，结果放在控制台的上传文件夹，回放页可直接播放。基于 rosbags（Apache-2.0）。',
     sources: {
       title: 'ROS1 数据包',
-      tip: '列出控制台数据包文件夹、上传文件夹和插件设置里“额外查找的文件夹”中的 .bag 文件（最多 4 层子文件夹）。',
+      tip: '列出控制台数据包文件夹、上传文件夹和插件设置里「额外查找的文件夹」中的 .bag 文件（最多 4 层子目录）。',
       refresh: '刷新',
       upload: '上传 .bag',
       uploading: '正在上传 {name}',
       uploaded: '已上传 {name}',
-      empty: '没有找到 .bag 文件。可以上传，或在插件设置里加查找文件夹。',
+      empty: '未找到 .bag 文件。可上传，或在插件设置里添加查找文件夹。',
       name: '文件',
       folder: '文件夹',
       size: '大小',
@@ -34,7 +34,7 @@ export const messages = withCommon({
       livoxTag: '→ PointCloud2',
       imageTag: '图像',
       livox: 'Livox CustomMsg 转成 PointCloud2',
-      livoxTip: '每个点带 x y z、intensity（反射率）、time（相对消息时间戳的秒数）、ring（线号）、tag。SLAM 和传感器配置能直接读这种点云。不转则保留 CustomMsg，需要装 Livox 驱动的消息包才能播放。',
+      livoxTip: '每个点带 x y z、intensity（反射率）、time（相对消息时间戳的秒数）、ring（线号）和 tag，SLAM 和传感器配置可直接读取。不转换则保留 CustomMsg，播放时需安装 Livox 驱动的消息包。',
       name: '输出名称',
       nameTip: '输出文件夹的名字（字母、数字、_ . -），放在 {dir} 下。',
       storage: '格式',

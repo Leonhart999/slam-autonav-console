@@ -4,7 +4,7 @@ import { withCommon } from '../../../_shared/web/messages'
 export const messages = withCommon({
   'zh-CN': {
     title: '地面分割',
-    intro: '用 Patchwork++ 把地图点云分成地面和非地面，再按每个点离当地地面的高度重新生成 2D 栅格。栅格的尺寸、分辨率和原点和原地图一样，导航目标点和仿真场景继续可用。结果先预览，确认后另存为新版本地图，原地图不变。基于 Patchwork++（BSD-2）。',
+    intro: '用 Patchwork++ 把地图点云分成地面和非地面，再按各点离当地地面的高度重新生成 2D 栅格。栅格的尺寸、分辨率和原点与原地图一致，导航目标点和仿真场景仍可使用。先预览，确认后另存为新版本地图，原地图不变。基于 Patchwork++（BSD-2）。',
     form: {
       title: '地图与参数',
       map: '地图',
@@ -13,7 +13,7 @@ export const messages = withCommon({
       scans: '原始扫描',
       trajectory: '轨迹',
       source: '数据来源',
-      sourceTip: '原始扫描：对回放时保存的每一帧扫描分别做分割，效果最好（需要回放时打开“保存原始扫描”）。地图点云：沿建图轨迹每隔一段距离取一块点云做分割，不需要原始扫描，但需要地图带轨迹。',
+      sourceTip: '原始扫描：对回放时保存的每帧扫描分别分割，效果最好（回放时需打开「保存原始扫描」）。地图点云：沿建图轨迹每隔一段距离取一块点云分割，无需原始扫描，但地图需带轨迹。',
       auto: '自动',
       fromScans: '原始扫描',
       fromMap: '地图点云',

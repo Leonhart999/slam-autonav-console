@@ -5,8 +5,8 @@ api: 1
 version: 0.1.0
 name: {zh: 护眼防蓝光 UI, en: Eye-care anti-blue-light UI}
 description:
-  zh: 为控制台提供“护眼防蓝光”外观主题，通过低色温暖琥珀纸感底色与柔化青蓝通道降低长时间实验时的蓝光刺激；支持一键切换并可调节蓝光过滤强度、色温暖度与对比度柔化。
-  en: Adds an eye-care anti-blue-light UI theme to the console appearance switcher with warm amber paper surfaces and attenuated cyan/blue channels to reduce eye strain during long SLAM and navigation sessions, plus live filter strength, warmth, and contrast controls.
+  zh: 为控制台提供「护眼防蓝光」外观主题：用偏暖的琥珀纸感底色并弱化青蓝色，减轻长时间使用的视觉疲劳。可一键切换，并调节滤光强度、暖度和对比度柔化。
+  en: 'Adds an eye-care theme to the appearance switcher: warm amber paper surfaces and muted cyan-blue reduce eye strain in long sessions. One-click toggle, with adjustable filter strength, warmth and contrast softening.'
 author: Leonhart999
 license: MIT
 backend:
@@ -20,8 +20,8 @@ settings:
     type: integer
     label: {zh: 默认防蓝光过滤强度（%）, en: Default blue-light filter strength (%)}
     help:
-      zh: 控制蓝光削减与暖色偏置强度（0–80%），可在护眼页面实时调节。
-      en: Controls blue-light attenuation and warm amber tint (0–80%); also adjustable live on the plugin page.
+      zh: 控制滤光和偏暖程度（0–80%），也可在护眼页面实时调节。
+      en: Filter and warm tint strength (0–80%); also adjustable live on the plugin page.
     min: 0
     max: 80
     step: 5
@@ -40,6 +40,6 @@ settings:
     type: boolean
     label: {zh: 控制台启动时自动切换到护眼主题, en: Auto-apply eye-care theme on startup}
     help:
-      zh: 开启后每次打开控制台如果当前不是护眼主题，会自动切换到护眼防蓝光主题。
-      en: Automatically switches to the eye-care theme on console load if another theme is active.
+      zh: 开启后，每次打开控制台时若当前不是护眼主题，会自动切换过去。
+      en: Switches to the eye-care theme whenever the console opens with another theme.
     default: false

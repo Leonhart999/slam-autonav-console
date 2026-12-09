@@ -2,7 +2,7 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
   <name>lidar_nav</name>
-  <version>0.6.2</version>
+  <version>0.6.3</version>
   <description>激光 SLAM 建图后的地图处理（3D 点云地图转 2D 栅格）、AMCL 定位和 Nav2 导航，以及导航测试工具</description>
   <maintainer email="1425109609@qq.com">Leonhart999</maintainer>
   <license>MIT</license>

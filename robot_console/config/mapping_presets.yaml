@@ -36,7 +36,7 @@ warehouse:
 hkust_4f_west:
   label: {zh: 教学楼四楼西侧（BIM）, en: HKUST 4F west (BIM)}
   description:
-    zh: 由 SLABIM 数据集（Huang 等，ICRA 2025）的 BIM 简化而来，只含墙和柱、无门、平面地面，约 54 × 56 m；长走廊往返路线约 160 m、42 个航点，按 0.5 m/s 约 6–8 分钟，仿真变慢时更久
+    zh: 由 SLABIM 数据集（Huang 等，ICRA 2025）的 BIM 简化而来，只含墙和柱，无门，地面平坦，约 54 × 56 m；走廊往返路线约 160 m、42 个航点，按 0.5 m/s 约 6–8 分钟，仿真变慢时更久
     en: Simplified from the SLABIM BIM (Huang et al., ICRA 2025), walls and columns only, no doors, flat floor, about 54 × 56 m; corridor out-and-back route of about 160 m with 42 waypoints, roughly 6–8 min at 0.5 m/s, longer when the simulation slows down
   args:
     sim: [world:=hkust_4f_west.sdf]

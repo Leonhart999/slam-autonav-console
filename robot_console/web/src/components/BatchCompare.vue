@@ -14,7 +14,7 @@ const { t } = useI18n({ messages: {
     title: '批量实验对比',
     metric: '指标',
     mixed: '所选批次的场景不同（{scenes}），指标不能直接横向比较。',
-    best: '加粗绿色 = 所选批次中 ATE / RPE 平均值最小；条形为平均值，细线为 ± 1 个标准差，n 为成功次数。',
+    best: '绿色加粗表示所选批次中 ATE / RPE 均值最小；条形为均值，细线为 ±1 标准差，n 为成功次数。',
     m: { ape_rmse: 'ATE RMSE (m)', rpe_rmse: 'RPE RMSE (m)', length: '轨迹长度 (m)', duration: '时长 (s)', rtf: '行驶时实时率', wall_s: '单次墙钟用时 (s)' },
   } },
   en: { bcmp: {

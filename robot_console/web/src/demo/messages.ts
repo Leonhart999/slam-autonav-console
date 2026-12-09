@@ -18,7 +18,7 @@ export const demoMessages = {
     replay: {
       badge: '录制回放',
       title: '这是一次已完成运行的回放',
-      body: '点云是运行结束时保存的地图，机器人和轨迹按录制的时间推进。实时建图、导航和其它页面需要在装有 ROS 2 的电脑上运行控制台。',
+      body: '点云为运行结束时保存的地图，机器人与轨迹按录制时间播放。实时建图、导航等功能需在装有 ROS 2 的电脑上运行控制台。',
       install: '安装说明',
     },
     stage: {
@@ -39,7 +39,7 @@ export const demoMessages = {
       extent: '地图范围',
       speed: '速度',
       ape: '当前 APE',
-      apeTip: '这一时刻估计位置与真值的距离，按整段轨迹做 SE(3) 对齐后计算',
+      apeTip: '当前时刻估计位置与真值的距离（整段轨迹 SE(3) 对齐后计算）',
     },
     about: {
       title: '这次运行',

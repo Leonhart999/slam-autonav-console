@@ -222,7 +222,7 @@ See [docker/README.md](docker/README.md) for details (tested on WSL2 + Docker En
 
 ## Release notes
 
-- [v0.6.2 release notes](RELEASE_NOTES_v0.6.2.md)
+- [v0.6.3 release notes](RELEASE_NOTES_v0.6.3.md)
 - [Changelog](CHANGELOG.md)
 
 ## Third-Party Components

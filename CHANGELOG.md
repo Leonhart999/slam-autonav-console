@@ -2,6 +2,15 @@
 
 All notable changes to this project are documented here.
 
+## [0.6.3] - 2026-12-09
+
+### Changed
+
+- Rewrote the explanatory text of the console in plainer, shorter wording: tooltips, hints, confirmation dialogs, empty states and descriptions on the Mapping, Playback, Maps, Navigation, Evaluation and Settings pages, in the SLAM parameter, loop optimization, regenerate 2D, batch, sensor profile, map editing and map import dialogs, in the built-in plugins and in the process, scene and SLAM configuration descriptions. Chinese and English texts were updated together.
+- Removed internal script and file names and thesis-specific wording from user-facing text.
+- Batch experiment texts now say "run" for one repetition.
+- Corrected the Playback process description: the bag, rate and topics are chosen on the Playback page.
+
 ## [0.6.2] - 2026-12-07
 
 ### Added

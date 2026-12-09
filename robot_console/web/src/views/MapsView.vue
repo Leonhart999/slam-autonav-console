@@ -24,7 +24,7 @@ import NavigationImportDialog, { type MapImportResult } from '@/components/Navig
 import TrashBin, { type TrashItem } from '@/components/TrashBin.vue'
 
 const { t } = useI18n({ messages: {
-  'zh-CN': { management: { import: '导入地图', regrid: '重新生成 2D', loop: '回环优化', loopNoScans: '这张地图没有保存原始扫描。回放时在回放页打开“保存原始扫描”，再保存地图。', loopDone: '这张地图已经做过回环优化。请对原地图重新优化。', edit: '编辑 2D 地图', remove: '删除地图', trashTitle: '地图回收站', confirm: '确认', cancel: '取消', removeAsk: '将地图 {name} 移到回收站？原文件仍可恢复。', deleted: '地图已移到回收站', restored: '地图已恢复', purged: '回收站文件已永久删除', legacy: '旧平铺格式暂不支持删除（图像可能被其他地图共用）' } },
+  'zh-CN': { management: { import: '导入地图', regrid: '重新生成 2D', loop: '回环优化', loopNoScans: '这张地图没有原始扫描。请在回放页回放时打开「保存原始扫描」，再保存地图。', loopDone: '这张地图已做过回环优化，请对原地图重新优化。', edit: '编辑 2D 地图', remove: '删除地图', trashTitle: '地图回收站', confirm: '确认', cancel: '取消', removeAsk: '将地图 {name} 移至回收站？文件仍可恢复。', deleted: '地图已移到回收站', restored: '地图已恢复', purged: '回收站文件已永久删除', legacy: '旧平铺格式暂不支持删除（图像可能被其他地图共用）' } },
   en: { management: { import: 'Import map', regrid: 'Regenerate 2D', loop: 'Loop optimization', loopNoScans: 'This map has no raw scans. Switch Save raw scans on in the Playback page, then save the map.', loopDone: 'This map is already loop-optimized. Optimize its source map instead.', edit: 'Edit 2D map', remove: 'Delete map', trashTitle: 'Map recycle bin', confirm: 'Confirm', cancel: 'Cancel', removeAsk: 'Move map {name} to the recycle bin? Its files remain recoverable.', deleted: 'Map moved to recycle bin', restored: 'Map restored', purged: 'Recycled files permanently deleted', legacy: 'Legacy flat maps cannot be deleted here (images may be shared)' } },
 } })
 const store = useStatusStore()

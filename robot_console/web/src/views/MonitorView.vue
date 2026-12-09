@@ -23,9 +23,9 @@ const { t: tl } = useI18n({
   messages: {
     'zh-CN': { stop: { normal: '已停止 · {sec} s', forced: '强制结束（{sig}）· {sec} s', gone: '已退出 · {sec} s',
       title: '最近一次从控制台停止：用时 {sec} s（含停止前的服务调用），结束于 {stage}，退出码 {code}。{hint}',
-      hintNormal: '收到 SIGINT 后正常退出；退出码 -2 或 1 在这种情况下是正常的。',
-      hintForced: 'SIGINT 后 10 s 内没有退出，被 SIGTERM / SIGKILL 强制结束；数据可能没有保存完，请看日志。',
-      hintGone: '停止前进程已经自己退出了。' } },
+      hintNormal: '收到 SIGINT 后正常退出，此时退出码 -2 或 1 属正常。',
+      hintForced: 'SIGINT 后 10 s 内未退出，已被 SIGTERM / SIGKILL 强制结束，数据可能未保存完整，请查看日志。',
+      hintGone: '停止前进程已自行退出。' } },
     en: { stop: { normal: 'Stopped · {sec} s', forced: 'Forced ({sig}) · {sec} s', gone: 'Already exited · {sec} s',
       title: 'Last stop from the console: {sec} s (including the pre-stop service call), ended at {stage}, exit code {code}. {hint}',
       hintNormal: 'Exited normally after SIGINT; exit codes such as -2 or 1 are expected here.',

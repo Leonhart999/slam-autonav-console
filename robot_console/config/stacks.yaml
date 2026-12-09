@@ -10,7 +10,7 @@
 sim:
   label: {zh: 仿真, en: Simulation}
   description:
-    zh: Gazebo 仿真 + 桥接 + 点云适配（无界面）。场景由建图页选择，在这里直接启动时是室内办公室
+    zh: Gazebo 仿真 + 桥接 + 点云适配（无界面）。场景在建图页选择，在这里直接启动时用室内办公室
     en: Gazebo simulation + ROS bridge + point cloud adapter (headless). The mapping page picks the world; started here it is the indoor office
   cmd: [ros2, launch, sim_robot, sim.launch.py]
 
@@ -35,8 +35,8 @@ mapping_fastlio:
 mapping_fastlio_ground:
   label: {zh: 建图 FAST-LIO2（地面约束）, en: Mapping (FAST-LIO2, ground)}
   description:
-    zh: FAST-LIO2 加地面车辆约束（本文对 FAST-LIO 的补丁）：横滚、俯仰相对重力和高度保持在起点附近，作为软约束加入滤波更新
-    en: FAST-LIO2 with the ground-vehicle constraint (thesis patch of FAST-LIO) - roll and pitch relative to gravity and the height stay near their start values, as soft pseudo-measurements in the filter update
+    zh: FAST-LIO2 加地面车辆约束：横滚、俯仰（相对重力）和高度保持在起点附近，作为软约束加入滤波更新
+    en: FAST-LIO2 with the ground-vehicle constraint - roll and pitch relative to gravity and the height stay near their start values, as soft pseudo-measurements in the filter update
   cmd: [ros2, launch, fast_lio, mapping.launch.py,
         'config_path:=${pkg:sim_robot}/config',
         config_file:=fastlio_sim_vlp16.yaml,
@@ -47,8 +47,8 @@ mapping_fastlio_ground:
 mapping_fastlio_lidar:
   label: {zh: 建图 FAST-LIO2（仅激光）, en: 'Mapping (FAST-LIO2, LiDAR only)'}
   description:
-    zh: FAST-LIO2 不用 IMU（本文对 FAST-LIO 的补丁）：用前两帧估计的角速度和零加速度做匀速预测，其余不变。仿真和数据包回放都能用
-    en: FAST-LIO2 without the IMU (thesis patch of FAST-LIO) - constant-velocity prediction from the angular velocity of the last two scans and zero acceleration, otherwise unchanged. For the simulation and for bags
+    zh: FAST-LIO2 不用 IMU：用前两帧估计的角速度和零加速度做匀速预测，其余不变。仿真和数据包回放都能用
+    en: FAST-LIO2 without the IMU - constant-velocity prediction from the angular velocity of the last two scans and zero acceleration, otherwise unchanged. For the simulation and for bags
   cmd: [ros2, launch, fast_lio, mapping.launch.py,
         'config_path:=${pkg:sim_robot}/config',
         config_file:=fastlio_lidar_only.yaml,
@@ -93,8 +93,8 @@ mapping_glim_lidar:
 playback:
   label: {zh: 数据包回放, en: Bag playback}
   description:
-    zh: ros2 bag play。数据包、倍速和话题由建图页选择，不能在这里直接启动
-    en: ros2 bag play. The mapping page picks the bag, rate and topics; it cannot be started from here
+    zh: ros2 bag play。数据包、倍速和话题由数据回放页选择，不能在这里直接启动
+    en: ros2 bag play. The Playback page picks the bag, rate and topics; it cannot be started from here
   cmd: [ros2, bag, play]
   page_only: true
 
@@ -109,7 +109,7 @@ sensor_adapter:
 scan_recorder:
   label: {zh: 原始扫描录制, en: Scan recorder}
   description:
-    zh: 回放页打开“保存原始扫描”时，把 SLAM 的每一帧车体系点云和位姿存到磁盘，供地图管理页按逐帧证据重新生成 2D 栅格。随回放启动，SLAM 停止时结束
+    zh: 回放页打开「保存原始扫描」时，把 SLAM 的每帧车体系点云和位姿存到磁盘，供地图管理页按「逐帧证据」重新生成 2D 栅格。随回放启动，SLAM 停止时结束
     en: With "Save raw scans" on the Playback page, stores every body-frame scan of the SLAM with its pose, so the Maps page can rebuild the 2D grid from scan evidence. Starts with the playback and ends when the SLAM stops
   cmd: [ros2, run, robot_console, fastlio_loop_record]
   page_only: true

@@ -26,13 +26,13 @@ const emit = defineEmits<{ finished: []; focus: [id: string]; pickRun: [id: stri
 const { t, te } = useI18n({ messages: {
   'zh-CN': { batch: {
     title: '批量建图实验',
-    hint: '按顺序重复 N 次：启动仿真 → SLAM → 自动航点 → 跑完后结束记录并停掉全部进程。全部跑完自动用 evo 评估，给出 ATE / RPE 的平均值 ± 标准差。开始前仿真、建图、导航都必须是停止状态。',
+    hint: '重复 N 轮：启动仿真 → SLAM → 自动航点，跑完后结束记录并停止全部进程。全部完成后自动用 evo 评估，给出 ATE / RPE 的均值 ± 标准差。开始前需先停止仿真、建图和导航。',
     scene: '场景', slam: 'SLAM 算法', n: '重复次数', saveMaps: '每次保存地图', speed: '仿真倍速',
-    speedTip: '让 Gazebo 以几倍于真实时间的速度运行（物理步长、传感器频率、路线都不变，只是墙钟时间变短）。电脑算不过来时达不到目标倍速，每次实际达到的实时率记在“实时率”列。SLAM 处理不过来可能丢帧、影响精度，换倍速前建议先用 1× 和目标倍速各跑一组对比。',
-    start: '开始批量', cancel: '取消批量', confirmCancel: '取消正在进行的批量实验？当前这一次会被中止，已完成的记录保留。',
+    speedTip: '让 Gazebo 以数倍于真实时间的速度运行（物理步长、传感器频率和路线不变，只缩短实际耗时）。算力不足时达不到目标倍速，实际达到的实时率记在「实时率」列。SLAM 处理不过来可能丢帧、影响精度，换倍速前建议用 1× 和目标倍速各跑一组对比。',
+    start: '开始批量', cancel: '取消批量', confirmCancel: '取消正在进行的批量实验？当前一轮会被中止，已完成的记录保留。',
     yes: '确认', no: '返回',
     progress: '第 {i}/{n} 次', elapsed: '总用时 {t}', runElapsed: '本次 {t}', waypoints: '航点 {done}/{total}',
-    timeout: '单次运行超过 {m} 分钟记为失败，批量继续下一次。',
+    timeout: '单轮超过 {m} 分钟记为失败，批量继续下一轮。',
     phase: {
       starting: '准备', start_sim: '启动仿真', wait_sim: '等待仿真时钟和真值', start_slam: '启动 SLAM',
       wait_slam: '等待 SLAM 初始化', drive: '自动航点行驶中', save_map: '保存地图', stopping: '停止进程',
@@ -56,14 +56,14 @@ const { t, te } = useI18n({ messages: {
     none: '还没有批量实验',
     cmp: {
       title: '历史批次',
-      hint: '点击一行查看该批次；勾选两个或以上批次（至少成功一次），会在下方“对比”栏并排对比平均值 ± 标准差。批次里的单次运行也可以勾选，和上方运行记录的勾选是同一份。',
+      hint: '点击一行查看批次；勾选两个及以上批次（至少成功一次），可在下方「对比」中并排对比均值 ± 标准差。批次内的单次运行也可勾选，与上方运行记录的勾选共用同一份。',
       batch: '批次', okN: '成功', pickAll: '勾选本批次全部成功的运行',
     },
     trash: {
       delete: '删除选中', deleteHint: '把勾选的批次移到回收站，之后可以恢复；批次产生的运行记录不受影响',
       runningHint: '批量实验进行中，结束后再删除',
       selected: '已选 {n} 个', confirmTitle: '删除批次',
-      confirm: '把选中的 {n} 个批次移到回收站？只移走批次汇总（batch.json），这些批次产生的运行记录仍在上方的运行记录列表里，需要时在那里单独删除。',
+      confirm: '将所选 {n} 个批次移至回收站？仅移走批次汇总，各批次的运行记录仍在上方列表中，需要可单独删除。',
       ok: '移到回收站', cancel: '取消', moved: '已把 {n} 个批次移到回收站', refusedTitle: '{n} 个批次没有删除',
       refuse: { not_found: '{id}：批次不存在（可能已经删除）', recording: '{id}：批次还在运行', used_by_map: '{id}：被地图 {maps} 使用', failed: '{id}：移动失败（{detail}）' },
       title: '批次回收站', detail: '{scene}', restored: '已恢复 {id}', purged: '已永久删除', emptied: '回收站已清空',
@@ -109,7 +109,7 @@ const { t, te } = useI18n({ messages: {
       delete: 'Delete selected', deleteHint: 'Move the ticked batches to the trash; they can be restored later. The runs they made are not touched',
       runningHint: 'A batch is running; delete after it ends',
       selected: '{n} selected', confirmTitle: 'Delete batches',
-      confirm: 'Move the {n} selected batches to the trash? Only the batch summaries (batch.json) are moved; the runs these batches made stay in the run list above, delete them there if needed.',
+      confirm: 'Move the {n} selected batches to the trash? Only the batch summaries are moved; the runs these batches made stay in the run list above, delete them there if needed.',
       ok: 'Move to trash', cancel: 'Cancel', moved: '{n} batches moved to the trash', refusedTitle: '{n} batches were not deleted',
       refuse: { not_found: '{id}: no such batch (maybe already deleted)', recording: '{id}: the batch is still running', used_by_map: '{id}: used by map {maps}', failed: '{id}: could not be moved ({detail})' },
       title: 'Batch recycle bin', detail: '{scene}', restored: '{id} restored', purged: 'Deleted permanently', emptied: 'Trash emptied',

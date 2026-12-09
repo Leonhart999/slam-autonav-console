@@ -2,10 +2,10 @@ export const taskMessages = {
   'zh-CN': { tasks: {
     title: '后台任务', active: '{n} 项运行中', empty: '暂无后台任务', open: '查看结果', retry: '重新提交',
     refresh: '刷新', id: '任务编号', target: '对象', state: '状态', phase: '阶段', close: '关闭',
-    background: '关闭页面后任务会继续，可从“后台任务”找回。', recovered: '已恢复任务',
+    background: '关闭页面后任务仍会继续，可在「后台任务」中找回。', recovered: '已恢复任务',
     retrySent: '已重新提交', remove: '删除记录', clear: '清空记录', clearConfirm: '清空', cancel: '取消',
-    clearHint: '只删除已结束的记录，运行中的任务保留；系统自动保留最近 100 条。',
-    clearAsk: '将删除 {n} 条已结束的任务记录及其结果缓存，删除后不能再从这里打开或重新提交。',
+    clearHint: '仅清除已结束的记录，运行中的任务保留；系统自动保留最近 100 条。',
+    clearAsk: '将删除 {n} 条已结束的任务记录及结果缓存，删除后无法再打开或重新提交。',
     clearAskFailed: '其中失败或中断 {n} 条。', clearAskActive: '运行中的 {n} 项会保留。',
     cleared: '已清空 {n} 条记录', clearPartial: '已删除 {n} 条，{failed} 条删除失败，详见后端日志。',
     submitted: '提交于', took: '用时', elapsed: '已运行', expired: '预览已过期或已保存，请重新生成。',

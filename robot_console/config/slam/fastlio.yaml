@@ -110,7 +110,7 @@ tunable:
     max: 20
     label: {zh: 点云抽稀, en: Point decimation}
     help:
-      zh: 每 N 个点取 1 个再送进算法。数值小则参与配准的点多、计算慢；线数多的雷达可以取大一些。
+      zh: 每 N 个点取 1 个送进算法。数值越小参与配准的点越多、计算越慢；线数多的雷达可取大一些。
       en: Keeps every N-th point of a scan. A smaller value gives more points for matching and costs more time; lidars with many lines can use a larger one.
   filter_size_surf:
     min: 0.05
@@ -145,7 +145,7 @@ tunable:
     max: 500.0
     label: {zh: 探测距离 (m), en: Detection range (m)}
     help:
-      zh: 雷达的有效量程，用于决定地图在车周围保留多大范围。
+      zh: 雷达有效量程，决定地图在车周围保留的范围。
       en: Usable range of the lidar; decides how much of the map is kept around the robot.
   mapping.acc_cov:
     min: 0.0001
@@ -178,14 +178,14 @@ tunable:
   mapping.nn_every_iter:
     label: {zh: 每次迭代重新找近邻, en: Neighbour search in every iteration}
     help:
-      zh: 每次滤波迭代都重新在地图里找最近点。更慢；仅激光模式必须打开，否则原地转弯时会配错平面。
+      zh: 每次滤波迭代都重新在地图中找最近点，速度更慢。仅激光模式必须打开，否则原地转弯时会配错平面。
       en: Searches the map neighbours again in every filter iteration. Slower; LiDAR-only mode needs it, otherwise an in-place turn can lock onto wrong planes.
   ground_constraint.rp_std_deg:
     min: 0.001
     max: 10.0
     label: {zh: 地面约束：横滚俯仰标准差 (°), en: 'Ground constraint: roll / pitch std (deg)'}
     help:
-      zh: 只在打开地面车辆约束时起作用。验证过的值是 0.02°；HEU61 数据上 1° 会发散，2° 等于没有约束。有坡道或台阶时请关掉约束，而不是放宽这个值。
+      zh: 仅在开启地面车辆约束时生效。验证过的值是 0.02°；HEU61 数据上 1° 会发散，2° 等于没有约束。有坡道或台阶时请关闭约束，不要放宽此值。
       en: Only used with the ground-vehicle constraint on. The validated value is 0.02 deg; on the HEU61 data 1 deg diverged and 2 deg had no effect. On ramps or steps switch the constraint off instead of loosening this value.
   ground_constraint.z_std:
     min: 0.0

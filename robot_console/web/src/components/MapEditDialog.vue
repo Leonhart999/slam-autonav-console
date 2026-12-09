@@ -13,16 +13,16 @@ const props = defineProps<{ modelValue: boolean; map: MapDetail | null }>()
 const emit = defineEmits<{ 'update:modelValue': [boolean]; saved: [string] }>()
 const { t } = useI18n({ messages: {
   'zh-CN': { ed: {
-    title: '编辑 2D 地图', desc: '在栅格上直接涂改，例如擦掉噪点、补上没扫到的墙。保存时另存为新版本，原地图不变；分辨率和原点不变，点云和航点照原样复制。',
+    title: '编辑 2D 地图', desc: '直接在栅格上涂改，如擦掉噪点、补上没扫到的墙。保存为新版本，原地图不变；分辨率和原点不变，点云和航点原样复制。',
     mode: '画笔', free: '擦成空闲', occupied: '画障碍', unknown: '设为未知', pan: '平移',
     brush: '笔刷', cells: '{n} 格', meters: '≈ {m} m',
     undo: '撤销', redo: '重做', fit: '适应窗口', original: '显示原图', marks: '标出改动',
     changed: '改动：空闲 {f} · 障碍 {o} · 未知 {u} 格', none: '还没有改动',
-    help: '左键涂画；右键或中键拖动平移，按住空格也可以用左键平移；滚轮缩放。Ctrl+Z 撤销，Ctrl+Y 重做，[ ] 调笔刷。',
+    help: '左键涂画；右键或中键拖动平移（按住空格再用左键也可平移）；滚轮缩放。Ctrl+Z 撤销，Ctrl+Y 重做，[ ] 调节笔刷。',
     name: '新版本名称', save: '另存为新版本', close: '关闭', saved: '已另存为 {name}',
     leave: '有未保存的改动，确定关闭？', loading: '加载栅格…', size: '{w} × {h} 格 · {res} m/格',
-    legacy: '这张地图的 map.yaml 用的是旧阈值（free_thresh {ft}），Nav2 会把 {n} 格本应是未知的区域（灰色 205）当作空闲。编辑器按 Nav2 实际读到的结果显示，这些格显示为空闲，另存后含义不变。',
-    legacyFix: '按 pcd2grid 规则把这 {n} 格改回未知（只改动你没涂过的格子）',
+    legacy: '这张地图的 map.yaml 使用旧阈值（free_thresh {ft}），Nav2 会把 {n} 格本应未知（灰色 205）的区域当作空闲。编辑器按 Nav2 实际读取的结果显示，这些格显示为空闲，另存后含义不变。',
+    legacyFix: '按 pcd2grid 规则将这 {n} 格改回未知（不影响你涂改过的格子）',
   } },
   en: { ed: {
     title: 'Edit 2D map', desc: 'Paint directly on the grid, e.g. erase noise or close walls that were not scanned. Saving creates a new version and leaves the source unchanged; resolution and origin stay the same, the cloud and waypoints are copied as they are.',
