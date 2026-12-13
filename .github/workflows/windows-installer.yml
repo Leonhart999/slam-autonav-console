@@ -54,6 +54,7 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '1.24'
+          cache: false
 
       - name: Build Windows launcher executable
         shell: pwsh
@@ -82,7 +83,7 @@ jobs:
           if (-not (Test-Path $zhFile)) {
             Write-Host "Downloading official Inno Setup ChineseSimplified.isl..."
             Invoke-WebRequest -UseBasicParsing `
-              -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" `
+              -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/ChineseSimplified.isl" `
               -OutFile $zhFile
           }
           Write-Output "iscc=$iscc" >> $env:GITHUB_OUTPUT
