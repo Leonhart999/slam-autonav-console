@@ -55,9 +55,23 @@ fi
 SUDO=sudo
 
 # fetch URL NAME: download URL to $CACHE/NAME unless it is already there; prints the local path.
+# When --cn is set (or GITHUB_MIRROR is provided), GitHub URLs try the mirror first and fall back to direct GitHub.
 fetch() {
     local url="$1" name="$2" out="$CACHE/$2"
     if [ ! -s "$out" ]; then
+        local mirror="${GITHUB_MIRROR:-}"
+        [ -z "$mirror" ] && [ "$CN" -eq 1 ] && mirror="https://ghfast.top/"
+        if [ -n "$mirror" ] && [[ "$url" == https://github.com/* ]]; then
+            local murl="${mirror%/}/${url}"
+            info "downloading $name (via mirror)" >&2
+            if curl -fsSL --retry 2 --connect-timeout 15 -o "$out.part" "$murl" >&2; then
+                mv "$out.part" "$out"
+                echo "$out"
+                return 0
+            fi
+            rm -f "$out.part"
+            info "mirror failed, falling back to direct GitHub for $name" >&2
+        fi
         info "downloading $name" >&2
         curl -fsSL --retry 3 --connect-timeout 20 -o "$out.part" "$url" >&2 \
             || die "download failed: $url

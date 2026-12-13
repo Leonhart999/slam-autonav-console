@@ -168,11 +168,27 @@ Browser (Vue 3, Three.js, ECharts)  <-- HTTP + WebSocket, 127.0.0.1:8000 -->  ro
 
 ## Quick Start
 
+### Option 1: Windows Installer (Recommended for Windows 10/11)
+
+Download and run the bilingual Windows installer (`SLAM-AutoNav-Console-Setup-x64.exe`). It installs the desktop launcher (`SLAM-AutoNav-Console.exe`), creates Desktop & Start Menu shortcuts (Start / Stop / Restart / Logs / Setup), and runs the guided WSL2 + Ubuntu 22.04 + ROS 2 Humble installer automatically (with an optional mainland China mirror checkbox).
+
+| Download Channel | Windows Full Installer (`.exe`) | Checksums |
+|---|---|---|
+| **GitHub Releases (Official)** | [SLAM-AutoNav-Console-Setup-x64.exe](https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SLAM-AutoNav-Console-Setup-x64.exe) | [SHA256SUMS.txt](https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SHA256SUMS.txt) |
+| **Mainland China Mirror 1 (`ghfast.top`)** | [SLAM-AutoNav-Console-Setup-x64.exe](https://ghfast.top/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SLAM-AutoNav-Console-Setup-x64.exe) | [SHA256SUMS.txt](https://ghfast.top/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SHA256SUMS.txt) |
+| **Mainland China Mirror 2 (`gh-proxy.com`)** | [SLAM-AutoNav-Console-Setup-x64.exe](https://gh-proxy.com/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SLAM-AutoNav-Console-Setup-x64.exe) | [SHA256SUMS.txt](https://gh-proxy.com/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SHA256SUMS.txt) |
+
+> **Note:** On first run, the installer checks WSL2 and Ubuntu 22.04 (installing them if missing; a Windows reboot may be required if WSL2 was not previously enabled), then runs `install.sh` inside WSL2. Verify the downloaded file against `SHA256SUMS.txt` when using a third-party mirror. See [installer/README.md](installer/README.md) for launcher CLI options and local build steps.
+
+### Option 2: Native Ubuntu 22.04 / WSL2 Command Line
+
 Requirements: Ubuntu 22.04 `x86_64` (native or WSL2 on Windows 10/11), a normal user with `sudo`, 16 GB RAM recommended, ~10 GB free disk.
 
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
 git clone https://github.com/Leonhart999/slam-autonav-console.git
+# Mainland China mirror clone:
+# git clone https://ghfast.top/https://github.com/Leonhart999/slam-autonav-console.git
 bash slam-autonav-console/robot_console/install/install.sh          # add --cn for mirrors in mainland China
 bash slam-autonav-console/robot_console/install/start_console.sh    # starts the console, opens http://localhost:8000
 ```
@@ -211,6 +227,7 @@ See [docker/README.md](docker/README.md) for details (tested on WSL2 + Docker En
 | `sim_robot/` | `sim_robot` | Gazebo worlds, diff-drive robot (16-line LiDAR, IMU, ground truth), cloud adapter, waypoint driver, FAST-LIO2 / GLIM configs |
 | `lidar_nav/` | `lidar_nav` | Nav2 launch and planner/controller parameter variants, ground-truth localizer, 3D → 2D grid projection, navigation test tools |
 | `docker/` | — | Dockerfile, entrypoint, container configuration, and offline prefetch guide |
+| `installer/` | — | Windows desktop launcher (`Go`), guided WSL2 setup script, Inno Setup 6 installer script, and icon assets |
 
 ## Limitations
 

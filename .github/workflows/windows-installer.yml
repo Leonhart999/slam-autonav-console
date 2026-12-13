@@ -1,0 +1,138 @@
+# Builds the Windows launcher (Go) and full Windows installer (Inno Setup 6) for SLAM and AutoNav Console.
+# Uploads the installer + SHA256SUMS as workflow artifacts, and attaches them to the matching GitHub Release
+# automatically on tag pushes (v*) or when triggered with release_tag via workflow_dispatch.
+name: Windows Installer
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Installer version string (e.g. 0.6.4); defaults to robot_console/version.py'
+        required: false
+        default: ''
+      release_tag:
+        description: 'Optional existing GitHub Release tag (e.g. v0.6.4) to attach the installer assets to'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-installer:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version and release tag
+        id: meta
+        shell: pwsh
+        run: |
+          $ver = "${{ inputs.version }}"
+          $tag = "${{ inputs.release_tag }}"
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $tag = "${{ github.ref_name }}"
+            if (-not $ver) { $ver = $tag.TrimStart('v') }
+          }
+          if (-not $ver) {
+            $content = Get-Content -Raw "robot_console/robot_console/version.py"
+            if ($content -match "VERSION\s*=\s*'([^']+)'") {
+              $ver = $Matches[1]
+            } else {
+              $ver = "0.0.0"
+            }
+          }
+          Write-Output "version=$ver" >> $env:GITHUB_OUTPUT
+          Write-Output "release_tag=$tag" >> $env:GITHUB_OUTPUT
+          Write-Host "Building installer version=$ver release_tag=$tag"
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+
+      - name: Build Windows launcher executable
+        shell: pwsh
+        working-directory: installer/launcher
+        run: |
+          New-Item -ItemType Directory -Force -Path "..\dist" | Out-Null
+          $env:GOOS = "windows"
+          $env:GOARCH = "amd64"
+          $env:CGO_ENABLED = "0"
+          go build -trimpath -ldflags "-H windowsgui -s -w" -o "..\dist\SLAM-AutoNav-Console.exe" .
+          Get-Item "..\dist\SLAM-AutoNav-Console.exe" | Format-List Name, Length
+
+      - name: Locate Inno Setup 6 and ensure Simplified Chinese language file
+        id: inno
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "ISCC.exe not found at $iscc"
+          }
+          $innoDir = Split-Path $iscc
+          $zhFile = Join-Path $innoDir "Languages\ChineseSimplified.isl"
+          if (-not (Test-Path $zhFile)) {
+            Write-Host "Downloading official Inno Setup ChineseSimplified.isl..."
+            Invoke-WebRequest -UseBasicParsing `
+              -Uri "https://raw.githubusercontent.com/jrsoftware/issrc/main/Files/Languages/Unofficial/ChineseSimplified.isl" `
+              -OutFile $zhFile
+          }
+          Write-Output "iscc=$iscc" >> $env:GITHUB_OUTPUT
+
+      - name: Compile Inno Setup installer
+        shell: pwsh
+        run: |
+          $iscc = "${{ steps.inno.outputs.iscc }}"
+          $ver = "${{ steps.meta.outputs.version }}"
+          & $iscc "/DMyAppVersion=$ver" "/DLauncherExe=..\dist\SLAM-AutoNav-Console.exe" "installer\setup\slam-autonav-console.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
+          # Also produce a version-agnostic copy for stable /releases/latest/download/ links
+          $versioned = "installer\dist\SLAM-AutoNav-Console-Setup-$ver-x64.exe"
+          $latest = "installer\dist\SLAM-AutoNav-Console-Setup-x64.exe"
+          Copy-Item -Force $versioned $latest
+
+          $files = @(
+            (Get-Item $versioned),
+            (Get-Item $latest),
+            (Get-Item "installer\dist\SLAM-AutoNav-Console.exe")
+          )
+          $lines = foreach ($f in $files) {
+            $h = (Get-FileHash -Algorithm SHA256 $f.FullName).Hash.ToLower()
+            "$h  $($f.Name)"
+          }
+          $lines | Set-Content -Encoding UTF8 "installer\dist\SHA256SUMS.txt"
+          Get-Content "installer\dist\SHA256SUMS.txt"
+
+      - name: Upload installer artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer-v${{ steps.meta.outputs.version }}
+          path: |
+            installer/dist/SLAM-AutoNav-Console-Setup-${{ steps.meta.outputs.version }}-x64.exe
+            installer/dist/SLAM-AutoNav-Console-Setup-x64.exe
+            installer/dist/SLAM-AutoNav-Console.exe
+            installer/dist/SHA256SUMS.txt
+
+      - name: Attach installer assets to GitHub Release
+        if: steps.meta.outputs.release_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ steps.meta.outputs.release_tag }}"
+          $ver = "${{ steps.meta.outputs.version }}"
+          gh release upload $tag `
+            "installer/dist/SLAM-AutoNav-Console-Setup-$ver-x64.exe" `
+            "installer/dist/SLAM-AutoNav-Console-Setup-x64.exe" `
+            "installer/dist/SLAM-AutoNav-Console.exe" `
+            "installer/dist/SHA256SUMS.txt" `
+            --clobber

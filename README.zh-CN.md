@@ -168,11 +168,27 @@ Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定�
 
 ## 快速开始
 
+### 方式一：Windows 一键安装器（Windows 10/11 推荐）
+
+下载并运行中英双语 Windows 安装器（`SLAM-AutoNav-Console-Setup-x64.exe`）。安装器会自动部署桌面启动程序（`SLAM-AutoNav-Console.exe`）、创建桌面与开始菜单快捷方式（启动 / 停止 / 重启 / 日志 / 环境修复），并自动引导完成 WSL2 + Ubuntu 22.04 + ROS 2 Humble + 控制台环境安装（安装向导中可勾选中国大陆镜像加速）。
+
+| 下载渠道 | Windows 完整安装器（`.exe`） | 校验文件 |
+|---|---|---|
+| **GitHub Releases（官方直链）** | [SLAM-AutoNav-Console-Setup-x64.exe](https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SLAM-AutoNav-Console-Setup-x64.exe) | [SHA256SUMS.txt](https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SHA256SUMS.txt) |
+| **国内镜像 1（`ghfast.top`）** | [SLAM-AutoNav-Console-Setup-x64.exe](https://ghfast.top/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SLAM-AutoNav-Console-Setup-x64.exe) | [SHA256SUMS.txt](https://ghfast.top/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SHA256SUMS.txt) |
+| **国内镜像 2（`gh-proxy.com`）** | [SLAM-AutoNav-Console-Setup-x64.exe](https://gh-proxy.com/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SLAM-AutoNav-Console-Setup-x64.exe) | [SHA256SUMS.txt](https://gh-proxy.com/https://github.com/Leonhart999/slam-autonav-console/releases/latest/download/SHA256SUMS.txt) |
+
+> **说明**：首次安装时，安装向导会自动检测 WSL2 与 Ubuntu 22.04（若尚未启用 WSL2 会自动触发安装，启用后可能需要重启一次 Windows，再从开始菜单运行“安装或修复 WSL 环境”继续），随后自动在 WSL2 中执行 `install.sh`。使用第三方镜像下载后建议对照 `SHA256SUMS.txt` 校验哈希值。启动器命令行参数与本地构建方式见 [installer/README.md](installer/README.md)。
+
+### 方式二：Ubuntu 22.04 / WSL2 命令行安装
+
 环境要求：Ubuntu 22.04 `x86_64`（原生系统或 Windows 10/11 WSL2），具备 `sudo` 权限的普通用户，建议 16 GB 内存，约 10 GB 可用磁盘空间。
 
 ```bash
 mkdir -p ~/ros2_ws/src && cd ~/ros2_ws/src
 git clone https://github.com/Leonhart999/slam-autonav-console.git
+# 中国大陆镜像克隆：
+# git clone https://ghfast.top/https://github.com/Leonhart999/slam-autonav-console.git
 bash slam-autonav-console/robot_console/install/install.sh          # 中国大陆可加 --cn 使用国内镜像
 bash slam-autonav-console/robot_console/install/start_console.sh    # 启动控制台并打开 http://localhost:8000
 ```
@@ -211,6 +227,7 @@ docker compose up -d
 | `sim_robot/` | `sim_robot` | Gazebo 场景、差速小车（16 线激光雷达、IMU、真值）、点云适配、航点驱动、FAST-LIO2 / GLIM 配置 |
 | `lidar_nav/` | `lidar_nav` | Nav2 启动文件与规划/控制参数变体、真值定位节点、3D → 2D 栅格投影、导航测试脚本 |
 | `docker/` | — | Dockerfile、容器入口、容器配置与离线预取包指南 |
+| `installer/` | — | Windows 桌面启动器（Go）、WSL2 自动引导脚本、Inno Setup 6 安装器脚本与图标资源 |
 
 ## 局限
 
