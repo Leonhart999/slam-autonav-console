@@ -14,6 +14,20 @@ import os
 import yaml
 
 
+def _read_limits(src):
+    with open(src, encoding='utf-8') as f:
+        params = yaml.safe_load(f)
+    follow = params['controller_server']['ros__parameters']['FollowPath']
+    smoother = params['velocity_smoother']['ros__parameters']
+    v, w = ('vx_max', 'wz_max') if 'vx_max' in follow else ('max_vel_x', 'max_vel_theta')
+    return params, follow, smoother, float(follow[v]), float(follow[w])
+
+
+def speed_limits(src):
+    """启动前只读预览，不写派生参数，也不发布 ROS 限速。"""
+    return _read_limits(src)[-2:]
+
+
 def write_console_params(src, dst, scale_max, cap_w):
     """Copy src with the controller (DWB or MPPI) and velocity_smoother limits raised to base x scale_max.
 
@@ -21,14 +35,9 @@ def write_console_params(src, dst, scale_max, cap_w):
     Both controllers scale angular speed with the same ratio as the speed limit, so its top value is
     base_w x scale_max; the velocity smoother still caps the angular speed at cap_w.
     """
-    with open(src, encoding='utf-8') as f:
-        params = yaml.safe_load(f)
-    follow = params['controller_server']['ros__parameters']['FollowPath']
-    smoother = params['velocity_smoother']['ros__parameters']
+    params, follow, smoother, base_v, base_w = _read_limits(src)
     if 'vx_max' in follow:
         # MPPIController parameters
-        base_v = float(follow['vx_max'])
-        base_w = float(follow['wz_max'])
         top_v = round(base_v * scale_max, 3)
         follow['vx_max'] = top_v
         if 'vx_min' in follow and float(follow['vx_min']) < 0:
@@ -36,8 +45,6 @@ def write_console_params(src, dst, scale_max, cap_w):
         follow['wz_max'] = round(base_w * scale_max, 3)
     else:
         # DWBLocalPlanner parameters
-        base_v = float(follow['max_vel_x'])
-        base_w = float(follow['max_vel_theta'])
         top_v = round(base_v * scale_max, 3)
         follow['max_vel_x'] = top_v
         follow['max_speed_xy'] = round(float(follow['max_speed_xy']) * scale_max, 3)

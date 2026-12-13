@@ -17,7 +17,7 @@ cd installer\launcher
 go build -trimpath -ldflags "-H windowsgui -s -w" -o ..\dist\SLAM-AutoNav-Console.exe .
 
 # 2. Build the Inno Setup 6 installer
-& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=0.6.4 /DLauncherExe=..\dist\SLAM-AutoNav-Console.exe ..\setup\slam-autonav-console.iss
+& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=0.7.0 /DLauncherExe=..\dist\SLAM-AutoNav-Console.exe ..\setup\slam-autonav-console.iss
 ```
 
 ## Automated Build (GitHub Actions)

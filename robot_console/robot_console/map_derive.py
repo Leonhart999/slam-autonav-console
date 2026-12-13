@@ -39,6 +39,7 @@ from starlette.formparsers import MultiPartException
 
 from .map_edit import OUT_THRESH, VALUES
 from .map_import import MapImportError, read_cloud
+from .atomic_rename import rename_noreplace
 from .map_library import NAME_RE, write_xyz_pcd
 from .map_regrid import auto_params, run_worker
 
@@ -147,16 +148,9 @@ class MapDeriver:
                 record = self._build(stage, folder, meta, name, new_name, tool, note, grid_mode, grid_file,
                                      cloud_file)
                 try:
-                    dest.mkdir()
+                    rename_noreplace(stage, dest)
                 except FileExistsError:
                     raise DeriveError('map_exists', 409, name=new_name)
-                try:
-                    items = sorted(stage.iterdir(), key=lambda p: p.name == 'map.yaml')
-                    for p in items:
-                        os.rename(p, dest / p.name)
-                except BaseException:
-                    shutil.rmtree(dest, ignore_errors=True)
-                    raise
             finally:
                 shutil.rmtree(stage, ignore_errors=True)
             return record

@@ -63,11 +63,18 @@ export const api = {
   /** preset：建图场景预设名；不给时后端按默认预设或正在运行的仿真决定 */
   /** origin: which page started it (the navigation page warns when the simulation came from elsewhere) */
   /** bag (Playback page, SLAM only): a bag of a real robot starts the SLAM with that robot's configuration */
-  startStack: (name: string, preset?: string, origin?: 'mapping' | 'navigation' | 'playback', bag?: string) => {
+  startStack: (
+    name: string,
+    preset?: string,
+    origin?: 'mapping' | 'navigation' | 'playback',
+    bag?: string,
+    speed?: number,
+  ) => {
     const q = new URLSearchParams()
     if (preset) q.set('preset', preset)
     if (origin) q.set('origin', origin)
     if (bag) q.set('bag', bag)
+    if (speed !== undefined) q.set('speed', String(speed))
     const qs = q.toString()
     return request<StackInfo>('POST', `/api/stacks/${encodeURIComponent(name)}/start${qs ? `?${qs}` : ''}`)
   },
@@ -85,6 +92,11 @@ export const api = {
     upload<NavMap>('/api/navigation/import', data, onProgress),
   /** 急停后解除遥控锁定 */
   unlockTeleop: () => request<unknown>('POST', '/api/teleop/unlock'),
+  /** Update auto-waypoint max linear speed (m/s); takes effect immediately when running */
+  setWaypointSpeed: (speed: number) =>
+    request<{ speed: number; min_speed: number; max_speed: number; recommended_v: [number, number] }>(
+      'POST', `/api/mapping/waypoints/speed?speed=${encodeURIComponent(String(speed))}`,
+    ),
   /** 把当前建图结果保存到地图库 ~/maps/<name>/（后台进行，进度看建图状态的 save 字段） */
   saveMap: (name: string) => request<unknown>('POST', `/api/mapping/save?name=${encodeURIComponent(name)}`),
   stopStack: (name: string) => request<StackInfo>('POST', `/api/stacks/${encodeURIComponent(name)}/stop`),

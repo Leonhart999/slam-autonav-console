@@ -2,10 +2,10 @@
 ; Built locally or via GitHub Actions (windows-latest with preinstalled ISCC.exe).
 ;
 ; Command-line overrides:
-;   ISCC /DMyAppVersion=0.6.4 /DLauncherExe=..\dist\SLAM-AutoNav-Console.exe slam-autonav-console.iss
+;   ISCC /DMyAppVersion=0.7.0 /DLauncherExe=..\dist\SLAM-AutoNav-Console.exe slam-autonav-console.iss
 
 #ifndef MyAppVersion
-  #define MyAppVersion "0.6.4"
+  #define MyAppVersion "0.7.0"
 #endif
 
 #ifndef LauncherExe

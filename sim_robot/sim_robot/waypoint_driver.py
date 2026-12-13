@@ -18,6 +18,8 @@ from rclpy.node import Node
 from rclpy.signals import SignalHandlerOptions
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
+from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
+from std_msgs.msg import Float32
 
 # 默认路线：在 indoor_office 场景里绕两个房间一圈，最后回到起点附近（便于以后评估回环）
 DEFAULT_WAYPOINTS = [
@@ -36,12 +38,13 @@ class WaypointDriver(Node):
         super().__init__('waypoint_driver')
         flat = self.declare_parameter('waypoints', DEFAULT_WAYPOINTS).value
         self.waypoints = list(zip(flat[0::2], flat[1::2]))
-        self.v_max = self.declare_parameter('max_speed', 0.5).value          # m/s
-        self.w_max = self.declare_parameter('max_turn_rate', 0.8).value      # rad/s
-        self.tol = self.declare_parameter('tolerance', 0.15).value           # m
-        self.turn_in_place = self.declare_parameter('turn_in_place', 0.4).value
-        self.start_delay = self.declare_parameter('start_delay', 3.0).value  # 先静止几秒，给 FAST-LIO 初始化 IMU
-        self.timeout = self.declare_parameter('timeout', 300.0).value
+        self.v_max = float(self.declare_parameter('max_speed', 0.5).value)   # m/s
+        self.w_max = float(self.declare_parameter('max_turn_rate', 0.8).value)  # rad/s
+        self.tol = float(self.declare_parameter('tolerance', 0.15).value)    # m
+        self.turn_in_place = float(self.declare_parameter('turn_in_place', 0.4).value)
+        self.start_delay = float(self.declare_parameter('start_delay', 3.0).value)  # 先静止几秒，给 FAST-LIO 初始化 IMU
+        self.timeout = float(self.declare_parameter('timeout', 300.0).value)
+        speed_topic = str(self.declare_parameter('speed_topic', '/waypoint_driver/max_speed').value)
 
         self.pose = None          # (x, y, yaw)
         self.idx = 0
@@ -49,8 +52,26 @@ class WaypointDriver(Node):
         self.result = None        # 结束时设为 0（完成）或 1（超时）
         self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.create_subscription(Odometry, '/ground_truth', self.on_odom, 10)
+        if speed_topic:
+            speed_qos = QoSProfile(
+                depth=1,
+                history=HistoryPolicy.KEEP_LAST,
+                reliability=ReliabilityPolicy.RELIABLE,
+                durability=DurabilityPolicy.TRANSIENT_LOCAL,
+            )
+            self.create_subscription(Float32, speed_topic, self.on_speed, speed_qos)
         self.create_timer(0.05, self.step)                                   # 20 Hz 控制
-        self.get_logger().info(f'共 {len(self.waypoints)} 个航点，最高 {self.v_max} m/s')
+        self.get_logger().info(f'共 {len(self.waypoints)} 个航点，最高 {self.v_max:.2f} m/s')
+
+    def on_speed(self, msg):
+        speed = float(msg.data)
+        if not math.isfinite(speed) or speed <= 0.0:
+            self.get_logger().warn(f'忽略无效最高速度: {msg.data}')
+            return
+        if abs(speed - self.v_max) < 1e-4:
+            return
+        self.v_max = speed
+        self.get_logger().info(f'更新最高速度为 {self.v_max:.2f} m/s')
 
     def on_odom(self, msg):
         p, q = msg.pose.pose.position, msg.pose.pose.orientation

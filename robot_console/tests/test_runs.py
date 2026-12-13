@@ -88,6 +88,18 @@ class RunRecorderTests(unittest.TestCase):
         info = json.loads((self.root / run_id / 'run.json').read_text(encoding='utf-8'))
         self.assertEqual(info['maps'], ['office_a'])
 
+    def test_map_link_failure_can_be_retried_without_duplicates(self):
+        self.rec.begin({})
+        run = self.rec.commit()
+        tmp = self.root / run / 'run.json.tmp'
+        tmp.mkdir()
+        with self.assertRaises(IsADirectoryError):
+            self.rec.add_map('office', run)
+        tmp.rmdir()
+        self.rec.add_map('office', run)
+        info = json.loads((self.root / run / 'run.json').read_text())
+        self.assertEqual(info['maps'], ['office'])
+
     def test_update_while_pending_is_kept_for_commit(self):
         self.rec.begin({})
         self.rec.update(voxels=123)

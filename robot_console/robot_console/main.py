@@ -8,6 +8,7 @@
 """
 import argparse
 import glob
+import logging
 import os
 import signal
 import socket
@@ -53,6 +54,26 @@ def _restart_command(argv=None, executable=None):
     return [exe, *args]
 
 
+def _cleanup(steps):
+    """一个关闭步骤失败时，其他独立资源仍要释放。"""
+    for name, action in steps:
+        try:
+            action()
+        except Exception:
+            logging.getLogger(__name__).exception('Shutdown step failed: %s', name)
+
+
+def _spin(executor, server, closing):
+    try:
+        executor.spin()
+    except Exception:
+        logging.getLogger(__name__).exception('ROS executor failed')
+    finally:
+        if not closing.is_set():
+            # ROS 无法继续处理指令，停止 HTTP 服务并进入正常清理流程。
+            server.should_exit = True
+
+
 def main():
     raw_argv = list(sys.argv)
     import rclpy
@@ -96,7 +117,6 @@ def main():
     # MultiThreadedExecutor 每条回调都要经过线程池，开销大得多
     executor = SingleThreadedExecutor()
     executor.add_node(node)
-    threading.Thread(target=executor.spin, daemon=True).start()
 
     procs = ProcessManager(cfg['stacks'], cfg['server']['log_dir'], node, f'.running_{port}.json')
     procs.set_exclusive(mapping.profiles)
@@ -142,7 +162,7 @@ def main():
             info['slam_config'] = slam_config      # the parameters this run uses and the layer of each
         return info
     mapping.run_info = session_info
-    library = MapLibrary(cfg['mapping'], node, mapping, session_info, procs)
+    library = MapLibrary(cfg['mapping'], node, mapping, session_info, procs, recordings=playback.recordings)
     # SLAMs that write their final result on exit (GLIM): after every stop, put the globally optimized
     # trajectory into the run records of that process (est.tum, online estimate kept as est_online.tum)
     from . import glim_dump
@@ -172,9 +192,13 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
     server = uvicorn.Server(uvicorn.Config(app, host=host, port=port, log_level='warning',
                                            timeout_graceful_shutdown=3))
+    closing = threading.Event()
+    ros_thread = threading.Thread(target=_spin, args=(executor, server, closing), name='console-ros', daemon=True)
     try:
+        ros_thread.start()
         server.run()
     finally:
+        closing.set()
         # 清理期间再按 Ctrl+C 或关窗口都不打断，否则进程会留在后台
         # （存大地图可能要十几秒，之前就是在这时又按了一次 Ctrl+C，FAST-LIO 留在了后台）
         signal.signal(signal.SIGINT, signal.SIG_IGN)
@@ -186,20 +210,16 @@ def main():
         else:
             node.get_logger().info('正在停止从网页启动的进程（存地图可能要十几秒，请不要关闭窗口）……')
         prepare = getattr(app.state, 'prepare_shutdown', None)
-        if prepare is not None:
-            prepare(reason)
-        else:
-            procs.close()
-            library.wait_idle(timeout=None)
-        plugins.shutdown()            # plugins stop their own threads before the console's processes go
         tasks = getattr(app.state, 'console_tasks', None)
+        steps = [('prepare', lambda: prepare(reason))] if prepare is not None else [
+            ('stop admission', procs.close), ('map save', lambda: library.wait_idle(timeout=None))]
+        steps.append(('plugins', plugins.shutdown))
         if tasks is not None:
-            tasks.close(wait=True, terminate=True)
-        procs.stop_all()
-        executor.shutdown()
-        mapping.close()               # 回调停止后，排空轨迹写盘队列并结束当前运行记录
-        node.destroy_node()
-        rclpy.try_shutdown()
+            steps.append(('tasks', lambda: tasks.close(wait=True, terminate=True)))
+        # 回调停止后，排空轨迹写盘队列并结束当前运行记录。
+        _cleanup([*steps, ('stacks', procs.stop_all), ('executor', executor.shutdown),
+                  ('ROS thread', lambda: ros_thread.join(timeout=5)), ('mapping', mapping.close),
+                  ('node', node.destroy_node), ('ROS', rclpy.try_shutdown)])
 
     if restart_req.is_set():
         for sig in (signal.SIGINT, signal.SIGHUP, signal.SIGTERM):

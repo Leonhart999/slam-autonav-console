@@ -1,7 +1,9 @@
 """Durable background jobs: deduplication, bounded work, recovery and HTTP projection/evaluation."""
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 import socket
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -18,8 +20,17 @@ from fastapi import FastAPI, HTTPException
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from robot_console.tasks import Tasks, tasks_for
-from robot_console.evaluation import register_evaluation_routes
-from robot_console.map_regrid import register_regrid_routes
+from robot_console.evaluation import EvalError, Evaluation, register_evaluation_routes
+from robot_console.map_regrid import register_regrid_routes, run_worker
+
+
+def worker_ready(marker):
+    deadline = time.monotonic() + 3
+    while time.monotonic() < deadline:
+        if marker.exists() and marker.stat().st_size:
+            return int(marker.read_text())
+        time.sleep(.005)
+    raise AssertionError('worker did not reach the barrier')
 
 
 def finished(tasks, ident):
@@ -97,6 +108,99 @@ class TaskTests(unittest.TestCase):
             tasks.close(wait=True)
         self.assertEqual(finished(tasks, first['id'])['state'], 'succeeded')
         self.assertEqual(finished(tasks, second['id'])['state'], 'succeeded')
+
+    def test_shutdown_interrupts_jobs_waiting_for_a_busy_resource(self):
+        entered, release = threading.Event(), threading.Event()
+        calls = []
+
+        def work(target, *_):
+            calls.append(target)
+            entered.set()
+            release.wait(5)
+            return {'target': target}
+
+        self.tasks.register('evaluate', work)
+        first = self.tasks.submit('evaluate', 'first', {})
+        try:
+            self.assertTrue(entered.wait(2))
+            second = self.tasks.submit('evaluate', 'second', {})
+            self.tasks.close(interrupt=True)
+            self.assertEqual(self.tasks.get(second['id'])['state'], 'interrupted')
+        finally:
+            release.set()
+        self.tasks.close(wait=True, terminate=True)
+        self.assertEqual(calls, ['first'])
+        self.assertEqual(self.tasks.get(first['id'])['state'], 'interrupted')
+
+    def test_worker_registered_after_interrupt_is_stopped(self):
+        entered, release = threading.Event(), threading.Event()
+        proc = object()
+
+        def work(*_):
+            entered.set()
+            if not release.wait(5):
+                raise TimeoutError('test did not release worker')
+            with self.tasks.track_process(proc):
+                return {'ok': True}
+
+        self.tasks.register('evaluate', work)
+        with patch.object(self.tasks, '_terminate_procs') as terminate:
+            job = self.tasks.submit('evaluate', 'run', {})
+            try:
+                self.assertTrue(entered.wait(2))
+                self.assertEqual(self.tasks.interrupt_all(), [job['id']])
+            finally:
+                release.set()
+            self.assertEqual(finished(self.tasks, job['id'])['state'], 'interrupted')
+            terminate.assert_called_once_with((proc,))
+
+    def test_abort_during_spawn_waits_for_real_evo_exit(self):
+        service = Evaluation({'mapping': {'runs_dir': str(self.root)}}, None)
+        service.python = sys.executable
+        worker = self.root / 'slow.py'
+        worker.write_text('import time\ntime.sleep(15)\n')
+        started, register = threading.Event(), threading.Event()
+        popen = subprocess.Popen
+        procs = []
+
+        def spawn(*args, **kwargs):
+            proc = popen(*args, **kwargs)
+            procs.append(proc)
+            started.set()
+            register.wait(5)
+            return proc
+
+        self.tasks.register('evaluate', lambda *_: service._worker({}, self.root, 10))
+        with patch('robot_console.evaluation.WORKER', worker), patch('subprocess.Popen', side_effect=spawn):
+            job = self.tasks.submit('evaluate', 'run', {})
+            try:
+                self.assertTrue(started.wait(2))
+                self.tasks.interrupt_all()
+                self.assertIsNone(procs[0].poll())
+                self.assertEqual(self.tasks.get(job['id'])['state'], 'running')
+            finally:
+                register.set()
+            self.assertEqual(finished(self.tasks, job['id'])['state'], 'interrupted')
+            self.assertLess(procs[0].returncode, 0)
+            self.assertFalse(self.tasks._procs)
+
+    def test_regrid_timeout_reaps_the_real_worker(self):
+        worker = self.root / 'slow.py'
+        worker.write_text('import time\ntime.sleep(30)\n')
+        started = []
+        popen = subprocess.Popen
+
+        def spawn(*args, **kwargs):
+            proc = popen(*args, **kwargs)
+            started.append(proc)
+            return proc
+
+        with patch('robot_console.map_regrid.WORKER', worker), patch('subprocess.Popen', side_effect=spawn):
+            with self.assertRaisesRegex(RuntimeError, 'Projection took longer'):
+                run_worker(sys.executable, 'unused', self.root, {}, timeout=.2)
+        self.assertLess(started[0].returncode, 0)
+        with self.assertRaises(ChildProcessError):
+            os.waitpid(started[0].pid, os.WNOHANG)
 
     def test_failure_is_visible_and_retry_preserves_old_attempt(self):
         def work(target, params, progress):
@@ -326,6 +430,109 @@ class TaskHttpTests(unittest.TestCase):
             self.assertEqual(finished(self.tasks, ident)['result']['parent'], 'map-a')
             self.assertEqual(self.request('GET', '/api/tasks').json()['tasks'][0]['kind'], 'regrid')
             self.assertEqual(worker.call_count, 1)
+
+    def test_abort_stops_regrid_group_before_releasing_preview(self):
+        root = Path(self.tmp.name)
+        (root / 'map.pcd').touch()
+        catalog = SimpleNamespace(root=root, _locate=lambda _: ('folder', root))
+        service = register_regrid_routes(self.app, catalog, self.cfg)
+        service.python = sys.executable
+        worker = root / 'slow.py'
+        # The leader exits on TERM, but its child ignores TERM and keeps stderr open.
+        worker.write_text('''
+import os, signal, time
+from pathlib import Path
+if os.fork() == 0:
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    Path(__file__).with_suffix('.ready').write_text(str(os.getpid()))
+time.sleep(15)
+''')
+        with patch('robot_console.map_regrid.WORKER', worker):
+            job = self.tasks.submit('regrid', 'map', {})
+            try:
+                child = worker_ready(worker.with_suffix('.ready'))
+                with self.assertRaises(HTTPException) as busy:
+                    service.preview('map', {})
+                self.assertEqual(busy.exception.status_code, 409)
+            finally:
+                self.tasks.interrupt_all()
+            self.assertEqual(finished(self.tasks, job['id'])['state'], 'interrupted')
+        self.assertEqual(list(service.stage.iterdir()), [])
+        self.assertFalse(service.lock.locked())
+        self.assertFalse(self.tasks._procs)
+        # An orphan zombie may briefly await reaping by PID 1.
+        try:
+            self.assertEqual(Path(f'/proc/{child}/stat').read_text().split()[2], 'Z')
+        except FileNotFoundError:
+            pass
+
+    def test_evo_abort_leaves_cache_intact_and_does_not_start_gt(self):
+        root = Path(self.tmp.name)
+        run = Path(self.cfg['mapping']['runs_dir']) / 'run'
+        run.mkdir(parents=True)
+        (run / 'run.json').write_text('{"type": "playback", "gt_source": "bag"}')
+        for name in ('est.tum', 'gt.tum', 'ref.tum'):
+            (run / name).write_text('data')
+        previous = run / 'eval_ref.json'
+        previous.write_text('{}')
+        service = register_evaluation_routes(self.app, self.cfg, None)
+        service.python = sys.executable
+        worker = root / 'evo.py'
+        worker.write_text('''
+import json, os, sys, time
+from pathlib import Path
+job = json.loads(Path(sys.argv[1]).read_text())
+Path(job['out']).write_text(json.dumps(job))
+Path(__file__).with_suffix('.ready').write_text(str(os.getpid()))
+time.sleep(15)
+''')
+        with patch('robot_console.evaluation.WORKER', worker), patch.object(
+                service, '_worker', wraps=service._worker) as calls:
+            job = self.tasks.submit('evaluate', 'run', {'force': True})
+            try:
+                pid = worker_ready(worker.with_suffix('.ready'))
+                self.assertTrue(service.lock.locked())
+                self.assertEqual(os.getpgid(pid), pid)
+            finally:
+                self.tasks.close(interrupt=True)
+            self.assertEqual(finished(self.tasks, job['id'])['state'], 'interrupted')
+            self.assertEqual(calls.call_count, 1)
+        with self.assertRaises(ChildProcessError):
+            os.waitpid(pid, os.WNOHANG)
+        self.assertEqual(previous.read_text(), '{}')
+        self.assertFalse(list(run.glob('*error.json')))
+        self.assertFalse(list(run.glob('.eval_job_*')))
+        self.assertFalse(list(run.glob('.evo-*')))
+        self.assertFalse(self.tasks._procs)
+
+    def test_abort_between_worker_failure_and_cache_commit_allows_retry(self):
+        run = Path(self.cfg['mapping']['runs_dir']) / 'run'
+        run.mkdir(parents=True)
+        (run / 'run.json').write_text('{}')
+        (run / 'est.tum').write_text('estimate')
+        (run / 'gt.tum').write_text('ground truth')
+        service = register_evaluation_routes(self.app, self.cfg, None)
+        entered, release = threading.Event(), threading.Event()
+
+        def failure(*args):
+            entered.set()
+            if not release.wait(5):
+                raise TimeoutError('test did not release worker')
+            raise EvalError('evaluation_failed', 500, reason='bad trajectory')
+
+        with patch.object(service, '_worker', side_effect=failure) as worker:
+            job = self.tasks.submit('evaluate', 'run', {})
+            try:
+                self.assertTrue(entered.wait(2))
+                self.tasks.interrupt_all()
+            finally:
+                release.set()
+            self.assertEqual(finished(self.tasks, job['id'])['state'], 'interrupted')
+            self.assertFalse((run / 'eval_error.json').exists())
+            retry = self.tasks.retry(job['id'])
+            self.assertEqual(finished(self.tasks, retry['id'])['state'], 'failed')
+            self.assertEqual(worker.call_count, 2)
+            self.assertEqual(service._cached(run, 'eval_error.json')['reason'], 'bad trajectory')
 
     def test_delete_routes_return_the_remaining_list(self):
         self.tasks.register('evaluate', lambda target, *args: {'target': target})

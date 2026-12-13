@@ -111,3 +111,32 @@ def test_reset_cancels_old_goal_without_restoring_status(dispatch, already_activ
     a.cancel_goal_async.assert_called_once_with()
     done.assert_not_called()
     assert nav.goal is nav.goal_handle is None
+
+
+def test_interrupt_before_rejected_goal_retry(dispatch, monkeypatch):
+    from robot_console.experiments import BatchGate
+    from robot_console.stopping import StopCoordinator
+    nav, queue = dispatch
+    response, done = send(nav, queue)
+    timer = Mock()
+    monkeypatch.setattr('robot_console.navigation.threading.Timer', timer)
+    response.set_result(SimpleNamespace(accepted=False))
+    resend = timer.call_args.args[1]
+    procs = Mock()
+    procs.status.return_value = []
+    StopCoordinator(Mock(), Mock(), nav, nav.node, procs, BatchGate()).stop('interrupt')
+    resend()
+    while queue:
+        queue.popleft()()
+    nav.action.send_goal_async.assert_called_once()
+    assert done.call_args.args[0] == 'canceled'
+
+
+def test_batch_abort_after_enqueue_prevents_executor_dispatch(dispatch):
+    nav, queue = dispatch
+    aborted, done = threading.Event(), Mock()
+    nav.send_goal(1, 2, 0, on_done=done, aborted=aborted.is_set)
+    aborted.set()
+    queue.popleft()()
+    nav.action.send_goal_async.assert_not_called()
+    assert done.call_args.args[0] == 'canceled'

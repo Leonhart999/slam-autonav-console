@@ -13,16 +13,18 @@ def plugin_files():
     """Plugins shipped with the console (plugins/<id>/...) -> share/robot_console/plugins/<id>/..., without their
     frontend sources (web/: the built ui/ is installed) and caches."""
     out = {}
-    for root, dirs, names in os.walk('plugins'):
-        dirs[:] = [d for d in dirs if d not in ('web', '__pycache__', 'node_modules')]
-        for n in names:
-            out.setdefault(os.path.join('share', package_name, root), []).append(os.path.join(root, n))
+    from runpy import run_path
+    for pid in run_path('robot_console/bundled.py')['BUNDLED_PLUGIN_IDS']:
+        for root, dirs, names in os.walk(os.path.join('plugins', pid)):
+            dirs[:] = [d for d in dirs if d not in ('web', '__pycache__', 'node_modules')]
+            for n in names:
+                out.setdefault(os.path.join('share', package_name, root), []).append(os.path.join(root, n))
     return sorted(out.items())
 
 
 setup(
     name=package_name,
-    version='0.6.4',
+    version='0.7.0',
     packages=[package_name],
     data_files=[
         ('share/ament_index/resource_index/packages', ['resource/' + package_name]),

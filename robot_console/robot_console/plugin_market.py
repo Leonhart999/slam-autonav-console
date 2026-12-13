@@ -27,6 +27,7 @@ A zip file uploaded from the page goes through the same checks; it counts as ver
 an entry of the last index read.
 """
 import asyncio
+from contextlib import contextmanager, nullcontext
 import hashlib
 import json
 import os
@@ -42,7 +43,9 @@ import zipfile
 from urllib.parse import urlsplit
 from urllib.request import pathname2url
 
-from .plugins import (ID_RE, REQ_RE, SUPPORTED_APIS, PluginError, _bilingual, read_manifest, shown)
+from .display_paths import shown
+from .plugin_common import PluginError
+from .plugin_manifest import ID_RE, REQ_RE, SUPPORTED_APIS, _bilingual, read_manifest
 
 INDEX_FORMAT = 1
 DEFAULT_INDEX_URLS = [
@@ -79,6 +82,12 @@ def read_provenance(folder):
         return data if isinstance(data, dict) else None
     except (OSError, ValueError):
         return None
+
+
+def origin(folder):
+    """'market' / 'file' for a plugin folder the plugin market installed (its .market.json), else None."""
+    source = (read_provenance(folder) or {}).get('source')
+    return source if source in ('market', 'file') else None
 
 
 def check_entry(raw):
@@ -278,7 +287,7 @@ class PluginMarket:
         folder = None
         for base in self.manager.dirs:
             cand = os.path.join(base, pid)
-            if os.path.isdir(cand):
+            if self.manager.discoverable(base, pid) and os.path.isdir(cand):
                 folder = cand
                 break
         if folder is None:
@@ -393,25 +402,38 @@ class PluginMarket:
 
     def _place(self, tmp, folder, pid, provenance):
         """Swap the unpacked folder in as <target>/<pid>. Never replaces a folder the market did not install."""
-        target = self.target_dir()
-        dest = os.path.join(target, pid)
-        with open(os.path.join(folder, PROVENANCE), 'w', encoding='utf-8') as f:
-            json.dump(provenance, f, ensure_ascii=False, indent=2)
-        old = None
         try:
-            if os.path.lexists(dest):
-                if os.path.islink(dest) or read_provenance(dest) is None:
-                    raise PluginError('plugin_market_conflict', status=409, id=pid, dir=shown(dest))
-                old = os.path.join(tmp, '.previous')
-                os.rename(dest, old)
-            os.rename(folder, dest)
-        except BaseException:
-            if old is not None and not os.path.lexists(dest):
-                os.rename(old, dest)          # put the previous version back
-            raise
+            with open(os.path.join(folder, PROVENANCE), 'w', encoding='utf-8') as f:
+                json.dump(provenance, f, ensure_ascii=False, indent=2)
+            with self._idle_commit(pid):
+                dest = os.path.join(self.target_dir(), pid)
+                old = None
+                if os.path.lexists(dest):
+                    if os.path.islink(dest) or read_provenance(dest) is None:
+                        raise PluginError('plugin_market_conflict', status=409, id=pid, dir=shown(dest))
+                    old = os.path.join(tmp, '.previous')
+                    os.rename(dest, old)
+                try:
+                    os.rename(folder, dest)
+                except BaseException:
+                    if old is not None and not os.path.lexists(dest):
+                        os.rename(old, dest)
+                    raise
+                return dest
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
-        return dest
+
+    @contextmanager
+    def _idle_commit(self, pid, purge=False):
+        # 下载期间不阻塞任务；仅在切换版本时与任务入队、依赖安装互斥。
+        with self.manager.lock:
+            rec = self.manager.records.get(pid)
+            if purge and rec and rec.active:
+                raise PluginError('plugin_market_in_use', status=409, id=pid)
+            jobs = rec.context._jobs if rec and rec.context else None
+            with jobs.lock if jobs else nullcontext():
+                self._check_idle(pid)
+                yield
 
     def _finish(self, pid):
         self.manager.scan()
@@ -525,16 +547,16 @@ class PluginMarket:
             dest = os.path.join(target, pid) if target and ID_RE.match(pid) else None
             if dest is None or not os.path.isdir(dest) or os.path.islink(dest) or read_provenance(dest) is None:
                 raise PluginError('plugin_market_not_installed', status=409, id=pid)
-            self._check_idle(pid)
-            trash = tempfile.mkdtemp(prefix=f'.{pid}.removing-', dir=target)
-            os.rename(dest, os.path.join(trash, pid))
-            shutil.rmtree(trash, ignore_errors=True)
-            if purge:
-                self.manager.envs.remove(pid)
-                shutil.rmtree(os.path.join(self.manager.data_dir, pid), ignore_errors=True)
-                self.manager.state.forget(pid)
-            else:
-                self.manager.state.update(pid, enabled=False)
+            with self._idle_commit(pid, purge=purge):
+                trash = tempfile.mkdtemp(prefix=f'.{pid}.removing-', dir=target)
+                os.rename(dest, os.path.join(trash, pid))
+                shutil.rmtree(trash, ignore_errors=True)
+                if purge:
+                    self.manager.envs.remove(pid)
+                    shutil.rmtree(os.path.join(self.manager.data_dir, pid), ignore_errors=True)
+                    self.manager.state.forget(pid)
+                else:
+                    self.manager.state.update(pid, enabled=False)
             return self._finish(pid)
         finally:
             self.lock.release()

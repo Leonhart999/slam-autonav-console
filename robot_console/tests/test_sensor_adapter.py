@@ -2,6 +2,7 @@
 from pathlib import Path
 import sys
 import tempfile
+import threading
 from types import SimpleNamespace
 import unittest
 
@@ -81,6 +82,8 @@ def make_bag(root, name, topics):
 
 class FakeStack:
     def __init__(self, state='idle'):
+        self.generation = 1
+        self.instance_lock = threading.RLock()
         self._state, self.started_at, self.exit_code, self.preset = state, 100.0, None, None
 
     def state(self):
@@ -95,10 +98,11 @@ class ProfilePlaybackTests(unittest.TestCase):
         self.stacks = {n: FakeStack() for n in ('playback', 'sim', 'sensor_adapter', 'mapping_fastlio', 'mapping_glim')}
         self.started = []
 
-        def start(name, args, preset, origin):
+        def start(name, args, preset, origin, *, before_launch):
+            before_launch()
             self.started.append((name, args))
             self.stacks[name]._state = 'running'
-        procs = SimpleNamespace(get=self.stacks.get, start=start, stop=lambda n: None)
+        procs = SimpleNamespace(get=self.stacks.get, start=start, stop=lambda n, **kwargs: None)
         node = SimpleNamespace(count_subscribers=lambda topic: 1, sim_now=lambda: None)
         profiles = {'mapping_fastlio': {'inputs': {'points': '/points_fastlio', 'imu': '/imu'}, 'sources': ['sim', 'bag']},
                     'mapping_glim': {'inputs': {'points': '/points_fastlio', 'imu': '/imu'}, 'sources': ['sim', 'bag']}}

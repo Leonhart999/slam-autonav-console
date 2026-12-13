@@ -14,6 +14,7 @@ import tempfile
 import threading
 import time
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -211,6 +212,34 @@ class ServiceTests(LoopTestBase):
         self.assertEqual(ctx.exception.status_code, 404)
         # the source map is untouched
         self.assertEqual(json.loads((self.maps / 'src' / 'meta.json').read_text())['run'], 'play_src')
+
+    def test_collision_at_map_commit_preserves_other_folder_and_retracts_run(self):
+        from robot_console.atomic_rename import rename_noreplace
+        record, _ = self.run_loop()
+        target = self.maps / 'raced'
+
+        def compete(src, dest):
+            if dest == target:
+                target.mkdir()
+            rename_noreplace(src, dest)
+
+        with patch('robot_console.fastlio_loop_export.rename_noreplace', side_effect=compete):
+            with self.assertRaises(HTTPException) as ctx:
+                self.service.save(record['token'], 'raced')
+        self.assertEqual(ctx.exception.status_code, 409)
+        self.assertEqual(list(target.iterdir()), [])
+        self.assertFalse((self.runs / 'play_loop_raced').exists())
+        self.assertEqual(list(self.runs.glob('.play_loop_raced.*')), [])
+        self.assertTrue(self.service.resolve(record['token']).exists())
+
+    def test_run_publish_failure_leaves_no_visible_artifacts(self):
+        record, _ = self.run_loop()
+        with patch('robot_console.fastlio_loop_export.rename_noreplace', side_effect=OSError('disk full')):
+            with self.assertRaises(OSError):
+                self.service.save(record['token'], 'broken')
+        self.assertFalse((self.maps / 'broken').exists())
+        self.assertFalse((self.runs / 'play_loop_broken').exists())
+        self.assertEqual(list(self.runs.glob('.play_loop_broken.*')), [])
 
     def test_save_refusals(self):
         record, _ = self.run_loop()

@@ -7,7 +7,7 @@ locales (web/src/locales/zh-CN.ts, en.ts) or in the component's local messages (
 the file itself or in a module it imports, e.g. evaluation/messages.ts). Local zh-CN and en blocks must have the
 same keys. Template-literal keys with ${...} are dynamic and only listed.
 
-Backend: error codes raised from robot_console/*.py (SomethingError('code'), error(status, 'code'),
+Backend: error codes raised from robot_console/*.py (SomethingError('code'), error(status, 'code'), ControlError(status, 'code'),
 detail={'code': 'code'}) must have error.<code> in both global locales, because web/src/messages.ts errorText()
 translates error.<code>. RunFailed codes (batch.py, translated in BatchPanel.vue) are checked against
 batch.fail.* instead.
@@ -27,7 +27,7 @@ LOCAL_ZH_RE = re.compile(r'''(?:['"]zh-CN['"]\s*:|const\s+zh\s*(?::\s*\w+)?\s*=)
 LOCAL_EN_RE = re.compile(r'''(?:(?<![\w.])en\s*:|const\s+en\s*(?::\s*\w+)?\s*=)\s*\{''')
 BACKEND_RES = [
     re.compile(r'''\b(\w*Error)\(\s*['"]([a-z][a-z0-9_]*)['"]'''),                    # FooError('code', ...)
-    re.compile(r'''(?<![\w.])error\(\s*[^,()]+,\s*['"]([a-z][a-z0-9_]*)['"]'''),     # error(409, 'code')
+    re.compile(r'''(?<![\w.])(?:error|ControlError)\(\s*[^,()]+,\s*['"]([a-z][a-z0-9_]*)['"]'''),     # error(409, 'code')
     re.compile(r'''detail\s*=\s*\{\s*['"]code['"]\s*:\s*['"]([a-z][a-z0-9_]*)['"]'''),  # HTTPException(detail=...)
 ]
 IGNORED_ERRORS = {'ValueError', 'TypeError', 'KeyError', 'OSError', 'RuntimeError', 'FileNotFoundError',

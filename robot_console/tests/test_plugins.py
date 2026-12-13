@@ -137,6 +137,83 @@ class PluginTests(unittest.TestCase):
         manager.set_enabled('broken', False)
         self.assertEqual((self.info(manager, 'broken')['state'], self.info(manager, 'broken')['issue']), ('disabled', None))
 
+    def test_bad_job_records_do_not_hide_valid_history_or_disable_the_plugin(self):
+        self.make('history', backend='def setup(ctx): pass')
+        root = self.base / 'plugin_data' / 'history' / 'jobs'
+
+        def record(i, **fields):
+            jid = f'{i:032x}'
+            folder = root / jid
+            folder.mkdir(parents=True)
+            job = {'id': jid, 'state': 'failed', 'kind': 'run', **fields}
+            (folder / 'job.json').write_text(json.dumps(job))
+            return jid
+
+        good = record(1, created=1.5)
+        running = record(2, state='running', created=2)
+        missing = record(3)
+        record(4, created='no')
+        record(5, created=5, finished=[])
+        record(6, created=True)
+        record(7, created=7, state='unknown')
+        record(8, created=float('nan'))
+        record(9, created=10**500)
+        record(10, created=10, kind=[])
+        legacy = record(11, finished=11)
+        plugins.PluginManager(self.cfg).set_enabled('history', True)
+        manager, app = self.start()
+        self.assertEqual(self.info(manager, 'history')['state'], 'active')
+        status, body = call(app, 'GET', '/api/ext/history/jobs?kind=run')
+        self.assertEqual(status, 200)
+        self.assertEqual([(j['id'], j['state']) for j in body['jobs']],
+                         [(legacy, 'failed'), (running, 'interrupted'), (good, 'failed')])
+        self.assertTrue((root / missing / 'job.json').exists())
+
+    def test_job_recovery_and_partial_mount_failures_release_only_the_failed_plugins(self):
+        for pid in ('badjobs', 'badmount', 'good'):
+            self.make(pid, backend='''
+                from pathlib import Path
+
+                def setup(ctx):
+                    ctx.on_shutdown(lambda: (Path(ctx.data_dir) / 'closed').touch())
+                    ctx.on_shutdown(lambda: 1 / 0)
+
+                    @ctx.router.get('/ping')
+                    def ping():
+                        return ctx.id
+                ''')
+        manager = plugins.PluginManager(self.cfg)
+        for pid in manager.records:
+            manager.set_enabled(pid, True)
+        app = FastAPI()
+        include = app.include_router
+        jobs = plugins.PluginJobs
+        opened = {}
+
+        def recover(ctx):
+            if ctx.id == 'badjobs':
+                raise OSError('cannot read jobs')
+            opened[ctx.id] = jobs(ctx)
+            return opened[ctx.id]
+
+        def mount(router, prefix):
+            include(router, prefix=prefix)
+            if prefix == '/api/ext/badmount':
+                raise RuntimeError('mount failed after adding routes')
+
+        with mock.patch.object(plugins, 'PluginJobs', side_effect=recover), \
+                mock.patch.object(app, 'include_router', side_effect=mount), mock.patch('sys.stderr'):
+            manager.load(app)
+        for pid in ('badjobs', 'badmount'):
+            self.assertEqual(self.info(manager, pid)['state'], 'failed')
+            self.assertIsNone(manager.get(pid).context)
+            self.assertNotIn(f'{plugins.MODULE_PREFIX}.{pid}', sys.modules)
+            self.assertTrue((self.base / 'plugin_data' / pid / 'closed').exists())
+            self.assertEqual(call(app, 'GET', f'/api/ext/{pid}/ping')[0], 404)
+        self.assertTrue(opened['badmount'].closed)
+        self.assertFalse(opened['good'].closed)
+        self.assertEqual(call(app, 'GET', '/api/ext/good/ping'), (200, 'good'))
+
     def test_invalid_manifests_are_listed_with_their_problem(self):
         (self.dir / 'empty').mkdir(parents=True)
         self.make('mismatch', folder='other_name')
@@ -257,6 +334,25 @@ class PluginTests(unittest.TestCase):
         manager, _ = self.start()
         self.assertEqual({k: manager.values('cfg')[k] for k in ('count', 'mode', 'name')}, {'count': 1, 'mode': 'a', 'name': 'abc'})
 
+    def test_failed_state_writes_do_not_leak_into_memory_or_later_saves(self):
+        path = self.cfg['plugins']['state_file']
+        state = plugins.StateFile(path)
+        state.update('cfg', enabled=False, settings={'name': 'old'})
+        original = Path(path).read_bytes()
+        with mock.patch.object(plugins.os, 'replace', side_effect=OSError('disk full')):
+            with self.assertRaises(OSError):
+                state.update('cfg', enabled=True, settings={'name': 'new'})
+            self.assertFalse(state.enabled('cfg'))
+            self.assertEqual(state.settings('cfg'), {'name': 'old'})
+            with self.assertRaises(OSError):
+                state.forget('cfg')
+            self.assertEqual(state.settings('cfg'), {'name': 'old'})
+            self.assertEqual(Path(path).read_bytes(), original)
+        state.update('other', enabled=True)
+        stored = plugins.StateFile(path)
+        self.assertTrue(stored.enabled('other'))
+        self.assertEqual(stored.entry('cfg'), {'enabled': False, 'settings': {'name': 'old'}})
+
     def test_broken_state_file_is_kept_aside(self):
         Path(self.cfg['plugins']['state_file']).write_text('{not json')
         with mock.patch('sys.stderr'):
@@ -341,7 +437,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual((self.info(manager, 'good')['state'], self.info(manager, 'bad')['state']), ('active', 'failed'))
 
     def test_example_plugin_manifest_is_valid(self):
-        example = Path(__file__).resolve().parents[1] / 'examples' / 'plugins' / 'hello_console'
+        example = Path(__file__).resolve().parents[1] / 'plugins' / 'hello_console'
         m = plugins.read_manifest(str(example))
         self.assertEqual((m['id'], m['api'], bool(m['backend']), m['frontend']['script']),
                          ('hello_console', 1, True, 'plugin.js'))

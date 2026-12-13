@@ -6,7 +6,6 @@ import sys
 from unittest.mock import Mock, patch
 
 import pytest
-from fastapi import HTTPException
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from robot_console.nav_mission import NavMission
@@ -81,9 +80,8 @@ def test_estop_route_dispatches_stops_before_failed_archive():
         with patch.object(NavMission, 'request_estop', side_effect=lambda: actions.append('cancel') or 7), \
                 patch.object(app.node, 'estop', side_effect=lambda: actions.append('zero') or ['nav']), \
                 patch.object(app.procs, 'estop_names', return_value=['nav', 'control']), \
-                patch('robot_console.server.threading.Thread') as thread, \
+                patch.object(app.procs, 'request_stop', side_effect=actions.append), \
                 patch.object(NavMission, 'finish_estop') as finish:
-            thread.side_effect = lambda target, args, daemon: Mock(start=lambda: actions.append(args[0]))
 
             def fail_archive(token):
                 assert token == 7 and app.teleop.locked
@@ -91,10 +89,7 @@ def test_estop_route_dispatches_stops_before_failed_archive():
                 raise OSError('archive unavailable')
 
             finish.side_effect = fail_archive
-            with pytest.raises(HTTPException) as archived:
-                route()
-            assert archived.value.status_code == 500
-            assert archived.value.detail['code'] == 'navigation_record_failed'
+            assert route() == {'cancelled_actions': ['nav'], 'stopped_stacks': ['nav', 'control']}
             finish.assert_called_once_with(7)
     finally:
         app.tearDown()

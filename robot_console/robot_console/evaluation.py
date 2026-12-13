@@ -1,8 +1,8 @@
 """Evaluation page (step 5a): run list, evo APE/RPE per run, CSV + PNG export.
 
 Run folders are written by runs.py (~/runs/<id>/{est.tum, gt.tum, run.json}). The metrics are computed by
-eval_worker.py inside the evo venv and cached as <run>/eval.json; the cache is reused while it is newer
-than both trajectory files and was made with the same parameters.
+eval_worker.py inside the evo venv and cached as <run>/eval.json; the cache is reused only when both
+trajectory signatures and the evaluation parameters still match.
 Navigation runs (nav_<time>, written by nav_mission.py) are read through nav_eval.py; no evo involved.
 Exports go to evaluation.results_dir/<time>/ (default <data_root>/results), or <data_root>/results/<time>/
 when the configured folder's parent does not exist (e.g. a Windows drive that another machine does not have).
@@ -24,6 +24,7 @@ import os
 import re
 import shutil
 import subprocess
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -32,6 +33,7 @@ from fastapi import Body, HTTPException
 from fastapi.responses import FileResponse
 
 from .nav_eval import FIGURES as NAV_FIGURES, amcl_series, nav_metrics, write_csvs
+from .tasks import run_worker_process, worker_commit
 
 RUN_RE = re.compile(r'^[A-Za-z0-9_\-]{1,80}$')
 WORKER = Path(__file__).with_name('eval_worker.py')
@@ -206,20 +208,27 @@ class Evaluation:
     def _recording(self):
         return getattr(self.mapping.recorder, 'run_id', None) if self.mapping else None
 
+    @staticmethod
+    def _source_signature(*paths):
+        signature = []
+        for path in paths:
+            stat = path.stat()
+            signature.append([stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns])
+        return signature
+
     def _cached(self, d, name='eval.json', ref='gt.tum'):
-        """eval.json (or eval_error.json, eval_ref.json, rel_<id>.json) if still valid for the current trajectories
-        and parameters. ref: the reference file name in d, or a path (another run's est.tum)."""
+        """Return a cache only when source signatures and parameters still match."""
         path = d / name
         try:
             ref_path = d / ref if isinstance(ref, str) else ref
-            newest = max(p.stat().st_mtime for p in (d / 'est.tum', ref_path))
-            if path.stat().st_mtime < newest:
-                return None
+            signature = self._source_signature(d / 'est.tum', ref_path)
             ev = json.loads(path.read_text(encoding='utf-8'))
         except (OSError, ValueError):
             return None
-        p = ev.get('params', {})
-        if any(p.get(k) != v for k, v in self.params.items()):
+        if not isinstance(ev, dict) or not isinstance(ev.get('params'), dict):
+            return None
+        p = ev['params']
+        if any(p.get(k) != v for k, v in self.params.items()) or ev.get('source_signature') != signature:
             return None
         return ev
 
@@ -384,8 +393,7 @@ class Evaluation:
         job_path.write_text(json.dumps(job, ensure_ascii=False), encoding='utf-8')
         env = dict(os.environ, MPLBACKEND='Agg', OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
         try:
-            p = subprocess.run([str(self.python), '-I', str(WORKER), str(job_path)], cwd='/tmp', env=env,
-                               stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=timeout)
+            p = run_worker_process([str(self.python), '-I', str(WORKER), str(job_path)], env=env, timeout=timeout)
         except FileNotFoundError:
             raise EvalError('evaluation_failed', 500, reason=f'{self.python} not found')
         except subprocess.TimeoutExpired:
@@ -399,17 +407,32 @@ class Evaluation:
     def _run_evo(self, d, ref_path, out_name, error_name, planar=False, timeout=120):
         """evo APE/RPE of d/est.tum against ref_path into d/out_name; a failure is remembered in d/error_name
         (bad data does not get better by retrying; force=True retries)."""
-        job = {'task': 'evaluate', 'est': str(d / 'est.tum'), 'gt': str(ref_path),
-               'out': str(d / out_name), 'params': self.params, 'planar': planar}
         try:
-            self._worker(job, d, timeout)
-            (d / error_name).unlink(missing_ok=True)
-        except EvalError as e:
-            (d / error_name).write_text(json.dumps(
-                {'reason': e.params.get('reason'), 'params': self.params,
-                 'created': time.strftime('%Y-%m-%d %H:%M:%S')}, ensure_ascii=False), encoding='utf-8')
-            e.status = 422
-            raise
+            signature = self._source_signature(d / 'est.tum', ref_path)
+        except OSError as e:
+            raise EvalError('evaluation_failed', 422, reason='Trajectory files are unavailable') from e
+        # The subprocess only owns scratch files, never the live cache. Even an
+        # interrupted force refresh must leave the previous result untouched.
+        with tempfile.TemporaryDirectory(dir=d, prefix='.evo-') as tmp:
+            result = Path(tmp).resolve() / out_name
+            job = {'task': 'evaluate', 'est': str(d / 'est.tum'), 'gt': str(ref_path),
+                   'out': str(result), 'params': self.params, 'planar': planar, 'source_signature': signature}
+            try:
+                self._worker(job, d, timeout)
+            except EvalError as e:
+                error = Path(tmp) / error_name
+                error.write_text(json.dumps(
+                    {'reason': e.params.get('reason'), 'params': self.params, 'source_signature': signature,
+                     'created': time.strftime('%Y-%m-%d %H:%M:%S')}, ensure_ascii=False), encoding='utf-8')
+                with worker_commit():
+                    os.replace(error, d / error_name)
+                e.status = 422
+                raise
+            if self._cached(d, result, ref_path) is None:
+                raise EvalError('evaluation_failed', 409, reason='Trajectory changed during evaluation; run it again')
+            with worker_commit():
+                os.replace(result, d / out_name)
+                (d / error_name).unlink(missing_ok=True)
 
     def evaluate(self, run_id, force=False, progress=lambda phase: None):
         """Ground-truth APE/RPE (eval.json) and, for a playback run with reference odometry, the deviation from
@@ -504,6 +527,8 @@ class Evaluation:
                 ev = self.evaluate(run_id)['eval']
             except EvalError:
                 continue            # Listed under 'skipped'
+            if ev is None:
+                continue            # A trajectory changed after the evaluation returned.
             info = json.loads((d / 'run.json').read_text(encoding='utf-8'))
             rows.append((run_id, d, info, ev))
         if not rows and not nav_rows and not pb_rows:

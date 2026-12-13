@@ -25,7 +25,10 @@ const SETTLE = Number(arg('settle', 4000))
 const [VW, VH] = arg('viewport', '1440x1000').split('x').map(Number)
 // --pages: comma-separated routes, optionally with a query (e.g. "navigation?map=office"), to check pages in a
 // state prepared beforehand; --tag: prefix for the screenshot names
-const PAGES = arg('pages', 'mapping,playback,maps,navigation,evaluation,monitor,plugins').split(',')
+const PAGES = arg('pages', [
+  'mapping', 'playback', 'maps', 'navigation', 'evaluation', 'monitor', 'plugins',
+  ...['general', 'storage', 'experiment', 'safety', 'network', 'about'].map((section) => `settings/${section}`),
+].join(',')).split(',')
 const THEME = arg('theme', 'light')   // look of the console: light | dark (screenshots of dark get a "dark_" prefix)
 const TAG = arg('tag', THEME === 'dark' ? 'dark_' : '')
 const LANGS = ['zh-CN', 'en']
@@ -305,7 +308,9 @@ for (const lang of LANGS) {
         for (const a of ['title', 'aria-label', 'placeholder']) scan(el.getAttribute(a))
       return [...out]
     })()`)
-    r.keys = found ?? []
+    r.keys = found ?? ['__i18n_check_failed__']
+    const rendered = await evaluate(`Boolean(document.querySelector('main.content > *'))`)
+    if (!rendered) r.errors.push('No route content rendered')
     r.layout = (await evaluate(`(${layoutCheck.toString()})()`)) ?? ['__layout_check_failed__']
     r.contrast = (await evaluate(`(${contrastCheck.toString()})()`)) ?? ['__contrast_check_failed__']
     const dark = await evaluate(`document.documentElement.classList.contains('dark')`)

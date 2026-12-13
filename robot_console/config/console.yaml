@@ -216,6 +216,14 @@ teleop:
   max_w: 1.2                   # 角速度上限（rad/s）
   timeout: 0.5                 # 超过这么久（s）没收到网页指令就自动停车
 
+# 自动航点调速（建图页第 ③ 步）：启动时通过 -p max_speed:=... 覆盖路线默认速度，运行中发布到 speed_topic 实时生效
+waypoints:
+  speed_topic: /waypoint_driver/max_speed
+  default_speed: 0.5           # 启动前默认速度（m/s）
+  min_speed: 0.1               # 允许的最小速度（m/s）
+  max_speed: 5.0               # 允许的最大速度（m/s）
+  recommended_v: [0.5, 3.0]    # 滑块上标出的推荐区间（m/s）
+
 # 导航页的倍速（原理见 robot_console/nav_speed.py）：
 #   控制台从 params_file 复制一份 Nav2 参数，把速度上限提高到 “1× 速度 × 最大倍数”，用它启动导航；
 #   再持续发布 /speed_limit = 1× 速度 × 当前倍数。1× 速度直接读 params_file 里的 FollowPath.max_vel_x。
@@ -234,7 +242,7 @@ navigation:
 plugins:
   dirs:                                      # searched in order; the first one is created when missing
     - ${data_root}/plugins                   # plugins you add (a plugin here overrides a shipped one of the same id)
-  shipped: true                              # also list the plugins shipped with the console (AI assistant), after dirs
+  shipped: true                              # also list the plugins shipped with the console (AI assistant and Hello example), after dirs
   state_file: ${data_root}/plugin_state.json # enabled flags and settings (secrets too, file mode 0600)
   data_dir: ${data_root}/plugin_data         # each plugin gets <data_dir>/<id> for its own files
   envs_dir: ${data_root}/plugin_envs         # one Python venv per plugin for the packages its plugin.yaml lists

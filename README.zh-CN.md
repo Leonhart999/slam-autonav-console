@@ -18,7 +18,7 @@
 
 <p align="center"><strong><a href="https://leonhart999.github.io/slam-autonav-console/console/">在线预览控制台 →</a> · <a href="https://leonhart999.github.io/slam-autonav-console/">回放仓库建图实验 →</a></strong></p>
 
-Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定或按栅格生成墙体场景），实机录制的 rosbag2 数据包则支持传感器自动探测、倍速回放、离线平面回环与地图后处理插件。界面支持**中英文切换**、**浅色 / 深色 / 插件扩展主题**（内置低蓝光护眼主题），并接入**目录独立更新的 GitHub 插件市场**（[`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins)）。本项目为哈尔滨工程大学本科毕业设计 *LiDAR-Based SLAM Mapping and Autonomous Navigation for Mobile Robots* 的配套软件。
+Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定或按栅格生成墙体场景），实机录制的 rosbag2 数据包则支持传感器自动探测、倍速回放、离线平面回环与地图后处理插件。界面支持**中英文切换**、**浅色 / 深色 / 插件扩展主题**（可选低蓝光护眼主题），并接入**目录独立更新的 GitHub 插件市场**（[`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins)）。本项目为哈尔滨工程大学本科毕业设计 *LiDAR-Based SLAM Mapping and Autonomous Navigation for Mobile Robots* 的配套软件。
 
 - **[仓库建图在线演示](https://leonhart999.github.io/slam-autonav-console/)**：直接在浏览器里回放一段 230 m 的 FAST-LIO2 仿真仓库建图过程，同步查看 3D 点云增长与 APE 误差曲线。
 - **[控制台只读预览](https://leonhart999.github.io/slam-autonav-console/console/)**：无需 ROS 2 后端即可浏览各控制台页面、已保存的 2D/3D 地图、导航记录、评估图表与插件市场目录；该页面仅为静态只读预览，真正启停进程、保存地图或安装插件需要在本地部署运行。
@@ -51,13 +51,13 @@ Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定�
 
 | 页面 | 主要能力 |
 |---|---|
-| **01 建图** | 启动内置仿真场景（`office`、`warehouse`、可选 `hkust_4f_west`）或自己上传的 SDF / ZIP 场景；运行 **FAST-LIO2**（标准、**仅激光**、**地面车辆约束**模式）或 **GLIM**；通过**参数**弹窗查看并覆盖分层 SLAM 参数；在 3D 视图中流畅观察体素地图增长；支持屏幕摇杆 / WASD 遥控或自动航点巡航；一键保存 3D + 2D 地图 |
+| **01 建图** | 启动内置仿真场景（`office`、`warehouse`、可选 `hkust_4f_west`）或自己上传的 SDF / ZIP 场景；运行 **FAST-LIO2**（标准、**仅激光**、**地面车辆约束**模式）或 **GLIM**；通过**参数**弹窗查看并覆盖分层 SLAM 参数；在 3D 视图中流畅观察体素地图增长；支持屏幕摇杆 / WASD 遥控或自动航点巡航，巡航中可实时调速；一键保存 3D + 2D 地图 |
 | **02 数据回放** | 回放 rosbag2 数据包（整包或指定时间段，`0.5×–8×`）至 FAST-LIO2、GLIM 或 GLIM（仅激光）；通过网页内**传感器配置**自动探测话题、逐点时间字段/单位、IMU 加速度单位与外参；支持 `start_offset` 跳过启动抖动段；可开启**保存原始扫描**供后续回环优化、去动态与逐帧证据投影使用；浏览器内上传与回收站管理 |
 | **03 地图管理** | 3D 点云与 2D 占据栅格并排预览；导入纯 3D `.pcd` 时默认自动投影生成可导航 2D 栅格；支持按点云或**逐帧证据（Scan evidence）**重投影栅格；支持在页面直接发起**回环优化**并预览结果后另存；支持画笔编辑栅格及回收站恢复 |
 | **04 导航** | 载入任意地图，启动仿真与 Nav2（可选 **NavFn / Smac / Theta\*** 规划器 × **DWB / MPPI** 控制器变体，支持 **AMCL / 真值定位**切换）；在 2D 地图上点击设初始位姿与多航点目标；叠加全局/局部代价地图、调节仿真倍速、切换点云/实体场景；实车回放地图可绑定场景或由栅格自动生成仿真墙体场景 |
 | **05 实验评估** | 区分**建图、导航、回放**三类运行记录；计算 `evo` ATE / RPE、单目标点导航指标、回放首尾闭合/高度漂移/参考里程计偏差与 SLAM 滞后；支持**左右分栏 / 上下排列**视图；内置**批量建图**与**批量导航**重复实验（统计均值 ± 标准差）、用户改参标记、同片段相对轨迹对比以及 CSV / PNG 导出 |
 | **系统监控** | 展示控制台管理的进程组状态、话题实际/期望频率、TF 变换链、活跃节点列表以及进程退出原因 |
-| **插件** | **已安装 / 插件市场**双标签管理：开关启停（重启生效）、清单驱动设置表单、插件独立 Python 虚拟环境与后台作业队列；支持从 [`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins) 在线安装/更新（SHA-256 校验）或上传本地 `.zip`；市场升级平滑覆盖内置副本而不产生冲突 |
+| **插件** | **已安装 / 插件市场**双标签管理：开关启停（重启生效）、清单驱动设置表单、插件独立 Python 虚拟环境与后台作业队列；支持从 [`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins) 在线安装/更新（SHA-256 校验）或上传本地 `.zip`；更新后重启控制台生效 |
 | **设置** | 集中管理浏览器偏好与本机配置（`/settings`）：**通用**（语言、明暗/跟随系统/插件主题、紧凑/舒适密度、界面缩放、动效减弱、默认起始页、任务完成提醒）、**数据与存储**（数据目录路径、占用空间统计、配置导入/导出/恢复默认）、**实验默认参数**（`evo` 容差、批量超时、导航与回放默认值）、**遥控与安全**（速度上限、断联停机、急停零速时长）、**网络与连接**（端口、GitHub/pip 代理与连通性测试）及**关于**（版本检测与运行环境诊断） |
 
 2D 重投影、离线回环优化、`evo` 评估、相对轨迹对比与报告导出等耗时操作均接入页头**后台任务**抽屉，切换页面或刷新后仍可持续追踪进度、找回结果、重试或清理记录。
@@ -83,7 +83,7 @@ Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定�
 
 ### 3. 地图后处理工具插件（DUFOMap 与 Patchwork++）
 
-内置工具插件可在网页中直接清理实车地图，并通过 `POST /api/maps/{name}/derive` 非破坏性地另存为新版本地图：
+可选工具插件可在网页中直接清理实车地图，并通过 `POST /api/maps/{name}/derive` 非破坏性地另存为新版本地图：
 
 - **动态物体去除（`dynamic_removal`）**：利用 DUFOMap 结合逐帧原始扫描空闲空间，自动剔除行人、车辆留下的“鬼影”点（下左：M3DGR `Occlusion01` 共 `1,422` 帧耗时 `2.9 s`，标出并剔除 `0.48%` 动态残留点）。
 - **地面分割（`ground_seg`）**：基于 Patchwork++ 分离局部地面与障碍物，按点云相对当地地面的高度重建 2D 栅格，修复倾斜或带高度漂移的地图（下右：M3DGR 倾斜点云图 `2.3 s` 重建出清晰可导航的房间栅格）。
@@ -114,20 +114,21 @@ Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定�
 
 ## 插件生态（内置 + 市场统一上架）
 
-所有插件基于统一的 **Plugin Interface v1**（`plugin.yaml`、`/api/ext/<id>`、`window.RobotConsole` SDK、独立 Python venv、默认停用信任模型）。核心插件既随控制台预装保证离线可用，又同步上架到公开市场索引 [`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins)，在一个目录中统一浏览，且支持直接在线升级覆盖内置版：
+所有插件基于统一的 **Plugin Interface v1**（`plugin.yaml`、`/api/ext/<id>`、`window.RobotConsole` SDK、独立 Python venv、默认停用信任模型）。控制台仅预装 AI 助手和 Hello 示例。数据包转换、动态物体去除、地面分割和护眼主题需从[插件市场](https://github.com/Leonhart999/slam-console-plugins)安装，启用后重启控制台生效。
 
 | 插件 | 分发方式 | 核心依赖 | 功能说明 |
 |---|---|---|---|
 | **`ai_assistant`** AI 助手（`0.6.0`） | 内置 + 市场 | OpenAI 兼容 / Anthropic 接口、内置 CPA OAuth 引擎 | 可自由拖拽调尺寸的页头聊天抽屉，支持玻璃（液态玻璃/边沿流光）与经典双外观及面板内设置页、SQLite 历史对话检索/置顶/导出、Token 用量与费用估算图表（支持从 `models.dev` 同步模型定价）、OAuth 订阅账号登录、只读查询控制台数据及带审批的实验/评估执行工具 |
-| **`bag_convert`** 数据包转换 | 内置 + 市场 | [rosbags](https://gitlab.com/ternaris/rosbags)（Apache-2.0） | 将 ROS 1 `.bag` 转为 ROS 2（`sqlite3` / `MCAP`），支持话题筛选与 Livox `CustomMsg` → `PointCloud2` 转换 |
-| **`dynamic_removal`** 动态物体去除 | 内置 + 市场 | [DUFOMap](https://github.com/KTH-RPL/dufomap)（BSD-3） | 利用原始扫描空闲空间剔除行人/车辆残留鬼影点，并派生新版本地图 |
-| **`ground_seg`** 地面分割 | 内置 + 市场 | [Patchwork++](https://github.com/url-kaist/patchwork-plusplus)（BSD-2） | 分离局部地面与障碍物点云，按相对地面高度重建 Nav2 2D 占据栅格 |
-| **`eye_care_ui`** 护眼防蓝光 UI | 内置 + 市场 | 插件主题扩展 API v1 | 提供暖琥珀低蓝光外观主题、页头快捷切换开关以及实时蓝光过滤强度 / 色温暖度 / 对比度调节 |
+| **`hello_console`** Hello 示例 | 内置 | 插件 API v1 | 演示如何注册插件页面与后端接口 |
+| **`bag_convert`** 数据包转换 | 市场 | [rosbags](https://gitlab.com/ternaris/rosbags)（Apache-2.0） | 将 ROS 1 `.bag` 转为 ROS 2（`sqlite3` / `MCAP`），支持话题筛选与 Livox `CustomMsg` → `PointCloud2` 转换 |
+| **`dynamic_removal`** 动态物体去除 | 市场 | [DUFOMap](https://github.com/KTH-RPL/dufomap)（BSD-3） | 利用原始扫描空闲空间剔除行人/车辆残留鬼影点，并派生新版本地图 |
+| **`ground_seg`** 地面分割 | 市场 | [Patchwork++](https://github.com/url-kaist/patchwork-plusplus)（BSD-2） | 分离局部地面与障碍物点云，按相对地面高度重建 Nav2 2D 占据栅格 |
+| **`eye_care_ui`** 护眼防蓝光 UI | 市场 | 插件主题扩展 API v1 | 提供暖琥珀低蓝光外观主题、页头快捷切换开关以及实时蓝光过滤强度 / 色温暖度 / 对比度调节 |
 | **`map_eval`** 地图质量评估 | 市场 | [small_gicp](https://github.com/koide3/small_gicp)（MIT） | 将估计地图与参考点云（另一张地图或 PCD/PLY）配准，计算 MapEval 精度、完整度、准确率、F 值、倒角距离及误差直方图与俯视图 |
 | **`loop_closures`** 回环检查 | 市场 | [MapClosures](https://github.com/PRBonn/MapClosures) + [KISS-ICP](https://github.com/PRBonn/kiss-icp)（MIT） | 在带原始扫描的地图中自动检出重访回环，无真值条件下量化里程计平面/高度/航向漂移 |
 | **`map_merge`** 地图拼接配准 | 市场 | [KISS-Matcher](https://github.com/MIT-SPARK/KISS-Matcher) + [small_gicp](https://github.com/koide3/small_gicp)（MIT） | 无需初始位姿全局 6-DoF 配准两张 3D 地图，GICP/VGICP 精配准、重叠预览并导出体素合并地图 |
 
-想要编写自己的插件？请参考 [robot_console/docs/plugins.md](robot_console/docs/plugins.md)、[robot_console/docs/plugin-guidelines.md](robot_console/docs/plugin-guidelines.md)、示例插件 `robot_console/examples/plugins/hello_console`，以及插件市场仓库的 [`CONTRIBUTING.md`](https://github.com/Leonhart999/slam-console-plugins/blob/main/CONTRIBUTING.md)。
+想要编写自己的插件？请参考 [robot_console/docs/plugins.md](robot_console/docs/plugins.md)、[robot_console/docs/plugin-guidelines.md](robot_console/docs/plugin-guidelines.md)、示例插件 `robot_console/plugins/hello_console`，以及插件市场仓库的 [`CONTRIBUTING.md`](https://github.com/Leonhart999/slam-console-plugins/blob/main/CONTRIBUTING.md)。
 
 ## 典型使用流程
 
@@ -144,7 +145,7 @@ Nav2 闭环导航在 Gazebo Fortress 中运行（实车建出的地图可绑定�
 <details>
 <summary><strong>流程 B：实车数据集 → 去噪与回环闭环 → 虚拟场景导航验证</strong></summary>
 
-1. 若原始数据是 ROS 1 `.bag`（含 Livox `CustomMsg`），先在**插件**页启用**数据包转换**插件转为 ROS 2 数据包；逐帧 PCD 可用 `robot_console/tools/pcd_frames_to_bag.py` 转换。
+1. 若原始数据是 ROS 1 `.bag`（含 Livox `CustomMsg`），先在**插件**页安装并启用**数据包转换**插件转为 ROS 2 数据包；逐帧 PCD 可用 `robot_console/tools/pcd_frames_to_bag.py` 转换。
 2. 进入**数据回放**页选择数据包，点开**传感器配置**自动探测话题、逐点时间字段、IMU 加速度单位与外参；勾选**保存原始扫描**（轮式小车建议同时开启**地面车辆约束**），以 `1×–4×` 回放建图。
 3. 保存地图后进入**地图管理**页：运行**回环优化**闭合平面漂移，或通过**动态物体去除**与**地面分割**插件清理行人和倾斜地面并另存派生版本。
 4. 在**导航**页打开清理后的地图，由其 2D 栅格一键生成仿真墙体场景，即可对实车环境布局进行 Nav2 闭环导航验证。
@@ -239,7 +240,7 @@ docker compose up -d
 
 ## 发布说明
 
-- [v0.6.4 发布说明](RELEASE_NOTES_v0.6.4.md)
+- [v0.7.0 发布说明](RELEASE_NOTES_v0.7.0.md)
 - [变更日志](CHANGELOG.md)
 
 ## 第三方组件

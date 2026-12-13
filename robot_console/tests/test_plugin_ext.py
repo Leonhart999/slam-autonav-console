@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 import tempfile
 import textwrap
+import threading
 import time
 import unittest
 from unittest import mock
@@ -207,6 +208,24 @@ class JobTests(Base):
             time.sleep(0.05)
         self.fail(f'job {jid} still {job["state"]}')
 
+    def test_job_write_failure_does_not_leave_a_finished_worker_running(self):
+        self.make('jobs', backend=self.BACKEND, files={'worker.py': WORKER})
+        manager, app = self.start(enable=['jobs'])
+        jobs = manager.get('jobs').context.jobs
+        write = jobs._write
+
+        def fail_after_queue(job):
+            if job['state'] != 'queued':
+                raise OSError('disk full')
+            write(job)
+
+        with mock.patch.object(jobs, '_write', side_effect=fail_after_queue):
+            done = self.wait(app, jobs.submit('echo', {'x': 1})['id'])
+        self.assertEqual(done['state'], 'succeeded')
+        self.assertEqual(done['persistence_error'], 'disk full')
+        self.assertEqual(done['result']['echo'], {'x': 1})
+        self.assertEqual(self.wait(app, jobs.submit('echo', {})['id'])['state'], 'succeeded')
+
     def test_job_runs_reports_progress_result_files_and_log(self):
         self.make('jobs', backend=self.BACKEND, files={'worker.py': WORKER})
         manager, app = self.start(enable=['jobs'])
@@ -271,6 +290,33 @@ class JobTests(Base):
         manager, app = self.start(enable=['envjob'])
         self.assertEqual(call(app, 'POST', '/api/ext/envjob/start')[1]['detail']['code'], 'plugin_python_missing')
         self.assertEqual(call(app, 'GET', '/api/ext/envjob/jobs')[1]['python']['state'], 'missing')
+
+    def test_cancel_after_dequeue_does_not_spawn_worker(self):
+        self.make('race', backend=self.BACKEND, files={'worker.py': WORKER})
+        manager, app = self.start(enable=['race'])
+        jobs = manager.records['race'].context.jobs
+        run = jobs._run
+        finished = threading.Event()
+        observed = []
+
+        def cancel_before_run(job):
+            try:
+                observed.append(jobs.cancel(job['id'])['state'])
+                run(job)
+                observed.append(job['state'])
+            finally:
+                finished.set()
+
+        try:
+            with mock.patch.object(jobs, '_run', side_effect=cancel_before_run), \
+                    mock.patch.object(plugins.subprocess, 'Popen') as popen:
+                job = call(app, 'POST', '/api/ext/race/start', {'x': 1})[1]
+                self.assertTrue(finished.wait(5))
+                popen.assert_not_called()
+            self.assertEqual(observed, ['cancelled', 'cancelled'])
+            self.assertEqual(jobs.get(job['id'])['state'], 'cancelled')
+        finally:
+            manager.shutdown()
 
     def test_cancel_while_spawning_kills_process(self):
         self.make('race', backend=self.BACKEND, files={'worker.py': WORKER})

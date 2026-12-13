@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here.
 
+## [0.7.0] - 2026-12-13
+
+### Added
+
+- Adjust the maximum speed of an automated waypoint run on the Mapping page before or during the run. Mapping batches start with the configured default.
+- Included the Windows launcher, installer sources and release build workflow in the tagged source tree. The installer supports download mirrors with a direct GitHub fallback.
+
+### Changed
+
+- Separated mapping, simulation and navigation services from HTTP routes. Split plugin management and settings into smaller modules while retaining the existing entry points. See [Backend layout](robot_console/docs/backend-layout.md).
+- Only the AI assistant and Hello example are bundled. Install Bag converter, Dynamic object removal, Ground segmentation and Eye-care UI from the plugin market. Restart the console to apply plugin updates.
+- The installer now rebuilds the web interface when build inputs change instead of assuming an existing build is current.
+
+### Fixed
+
+- Coordinate emergency stop, manual commands and batches so canceled work cannot start late. Clean up child processes and retire navigation sessions even when no browser is polling.
+- Publish completed maps without overwriting existing maps. Report recording and scan retention errors separately from the map save result.
+- Keep sensor observations specific to each recording and protect malformed configuration files from accidental overwrites.
+- Keep running plugins on one version across backend, UI and workers. Preserve actual job status on write failures and reject non-boolean assistant approvals.
+
 ## [0.6.4] - 2026-12-10
 
 ### Fixed

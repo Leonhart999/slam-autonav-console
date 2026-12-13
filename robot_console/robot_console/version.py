@@ -1,2 +1,2 @@
-VERSION = '0.6.4'
+VERSION = '0.7.0'
 REPO = 'Leonhart999/slam-autonav-console'

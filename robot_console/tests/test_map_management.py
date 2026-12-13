@@ -12,6 +12,7 @@ import threading
 import time
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
@@ -111,6 +112,25 @@ class ManagementTests(unittest.TestCase):
         self.assertEqual(code, 200)
         self.assertTrue(detail['navigable'])
         self.assertTrue((self.root / 'auto' / 'map.yaml').exists())
+
+    def test_regrid_name_collision_preserves_competitor_and_preview(self):
+        from robot_console.atomic_rename import rename_noreplace
+        self.upload_cloud()
+        preview = self.project(res=.1)
+        url = f"/api/maps/regrid/{preview['token']}/save"
+
+        def compete(stage, dest):
+            self.assertTrue((stage / 'map.yaml').is_file())
+            self.assertTrue((stage / 'meta.json').is_file())
+            self.assertFalse(dest.exists())
+            dest.mkdir()
+            rename_noreplace(stage, dest)
+
+        with patch('robot_console.map_regrid.rename_noreplace', side_effect=compete):
+            self.assertEqual(self.request('POST', url, {'name': 'taken'})[0], 409)
+        self.assertEqual(list((self.root / 'taken').iterdir()), [])
+        self.assertEqual(list(self.root.glob('.regrid_*')), [])
+        self.assertEqual(self.request('POST', url, {'name': 'free'})[0], 200)
 
     def test_cloud_import_preview_save_and_recycle(self):
         result = self.upload_cloud()

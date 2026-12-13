@@ -10,6 +10,8 @@
     下次启动时按记录把它们停掉。
     2026-11-04 就出过这个问题：上次残留的 FAST-LIO 和新启动的同时发布 /Odometry，建图页的地图来回跳。
 """
+from concurrent.futures import Future, TimeoutError
+from contextlib import ExitStack
 import json
 import os
 import signal
@@ -18,7 +20,15 @@ import threading
 import time
 
 
+_TERM_WAIT = 5
+_KILL_WAIT = 2
+_REAP_WAIT = 5
+_HOOK_GRACE = 30
+
+
 def _group_alive(pgid):
+    if pgid <= 1 or pgid == os.getpgrp():
+        return False
     try:
         os.killpg(pgid, 0)          # 信号 0 不做任何事，只检查进程组里还有没有进程
         return True
@@ -35,15 +45,17 @@ def _signal_group(pgid, finished, result=None, sigint_wait=10):
     or None when the group was already gone before the first signal.
     sigint_wait: seconds to wait after SIGINT (stacks.yaml stop_timeout; GLIM optimizes and writes its map then)."""
     msgs = []
-    for sig, wait in ((signal.SIGINT, sigint_wait), (signal.SIGTERM, 5), (signal.SIGKILL, 2)):
+    for sig, wait in ((signal.SIGINT, sigint_wait), (signal.SIGTERM, _TERM_WAIT), (signal.SIGKILL, _KILL_WAIT)):
+        if finished():  # The group may have gone away during the hook or between stages.
+            break
         try:
             os.killpg(pgid, sig)
         except ProcessLookupError:
             break
         if result is not None:
             result['stage'] = signal.Signals(sig).name.lower()
-        deadline = time.time() + wait
-        while time.time() < deadline:
+        deadline = time.monotonic() + wait
+        while time.monotonic() < deadline:
             if finished():
                 break
             time.sleep(0.2)
@@ -64,8 +76,10 @@ def _is_our_group(pgid, cmd):
     try:
         with open(f'/proc/{pgid}/cmdline', 'rb') as f:
             actual = f.read().decode(errors='replace').split('\0')[:-1]
-    except OSError:
+    except FileNotFoundError:
         return True
+    except OSError:
+        return False
     tail = cmd[1:]
     return (not tail or actual[-len(tail):] == tail) and \
         any(os.path.basename(a) == os.path.basename(cmd[0]) for a in actual)
@@ -107,7 +121,8 @@ class Stack:
         self.instance_lock = threading.RLock()
         self.exit_code = None
         self.log_path = None
-        self.stopping = False
+        self.stop_future = None
+        self._retired_proc = None
         # 最近一次停止时的结果（例如存图结果），每条是 {'code': ..., 'params': {...}}，由网页翻译成当前语言
         self.messages = []
         # Last stop requested from the console for the current run: {'duration', 'stage', 'exit_code'}.
@@ -115,13 +130,35 @@ class Stack:
         # mean the process had to be forced.
         self.last_stop = None
 
+    @property
+    def stopping(self):
+        return self.stop_future is not None
+
+    def group_alive(self):
+        proc = self.proc
+        if proc is None or self._retired_proc is proc:
+            return False
+        if proc.poll() is None:
+            return True
+        # poll() has reaped our session leader. Its PGID stays reserved while
+        # children remain; a new process at that PID means it was reused.
+        if _group_alive(proc.pid):
+            try:
+                os.getpgid(proc.pid)
+            except ProcessLookupError:
+                return True
+        self._retired_proc = proc  # Never rediscover this PGID after it disappears.
+        return False
+
     def state(self):
         if self.proc is None:
             return 'idle'
-        if self.proc.poll() is None:
-            return 'stopping' if self.stopping else 'running'
+        if self.stopping:
+            return 'stopping'
+        if self.group_alive():
+            return 'running'
         self.exit_code = self.proc.returncode
-        return 'stopping' if self.stopping else 'exited'
+        return 'exited'
 
     def info(self):
         st = self.state()
@@ -163,9 +200,11 @@ class ProcessManager:
         self._closed = False
         self._after_stop = {}       # stack name -> [fn(stack)], run in stop() after the process group is gone
         self._before_start = {}     # stack name -> fn(extra_args, preset) -> extra_args, see on_start()
+        self._launch_contexts = {}
         self._exclusive_groups = []
         os.makedirs(log_dir, exist_ok=True)
         self._state_path = os.path.join(log_dir, state_file)
+        self._unreaped = {}  # Previous console's groups still alive after cleanup.
 
     def close(self):
         """Reject new stack starts while the console is shutting down or restarting."""
@@ -181,6 +220,10 @@ class ProcessManager:
         a batch): e.g. write the SLAM's parameter file and point the command at it. An exception aborts the
         start."""
         self._before_start[name] = fn
+
+    def on_launch(self, name, context):
+        """实例通过互斥检查后进入上下文；启动失败时回滚，成功后在实例锁内提交。"""
+        self._launch_contexts[name] = context
 
     def get(self, name):
         return self._stacks.get(name)
@@ -198,24 +241,38 @@ class ProcessManager:
 
     # ---------------- 启动 ----------------
 
-    def start(self, name, extra_args=None, preset=None, origin=None):
+    def _busy(self, name):
+        if name in self._unreaped:
+            rec = self._unreaped[name]
+            pgid = int(rec['pgid'])
+            if _group_alive(pgid) and _is_our_group(pgid, rec['cmd']):
+                return True
+            del self._unreaped[name]
+        return self._stacks[name].state() in ('running', 'stopping')
+
+    def start(self, name, extra_args=None, preset=None, origin=None, *, before_launch=None):
         s = self._stacks[name]
-        with s.instance_lock, self._lock:
+        with s.instance_lock, ExitStack() as launch, self._lock:
             if self._closed:
                 raise StackClosing(name)
-            if s.state() in ('running', 'stopping'):
+            if self._busy(name):
                 raise StackRunning(name)
             for group in self._exclusive_groups:
                 if name in group:
                     for other in sorted(group - {name}):
-                        if self._stacks[other].state() in ('running', 'stopping'):
+                        if self._busy(other):
                             raise StackRunning(other)
             if name in self._before_start:
                 extra_args = self._before_start[name](list(extra_args or []), preset)
+            if name in self._launch_contexts:
+                extra_args = launch.enter_context(self._launch_contexts[name](s, list(extra_args or [])))
             stamp = time.strftime('%Y%m%d_%H%M%S')
-            s.log_path = os.path.join(self._log_dir, f'{name}_{stamp}.log')
+            log_path = os.path.join(self._log_dir, f'{name}_{stamp}.log')
             env = dict(os.environ, RCUTILS_COLORIZED_OUTPUT='0', PYTHONUNBUFFERED='1')
             cmd = merge_args(s.cmd, extra_args)
+            if before_launch is not None:
+                before_launch()
+            s.log_path = log_path
             with open(s.log_path, 'wb') as log:
                 s.proc = subprocess.Popen(
                     cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
@@ -226,7 +283,6 @@ class ProcessManager:
             s.started_at = time.time()
             s.generation += 1
             s.exit_code = None
-            s.stopping = False
             s.last_stop = None
             s.messages = []
             self._save_state()
@@ -234,67 +290,109 @@ class ProcessManager:
 
     # ---------------- 停止 ----------------
 
+    def request_stop(self, name, *, expected_generation=None):
+        """Register a stop now and return its status snapshot without waiting for shutdown."""
+        info, _ = self._begin_stop(name, expected_generation)
+        return info
+
     def stop(self, name, *, expected_generation=None):
-        """Stop a process; a delayed map save must never stop a newer instance."""
+        """Wait for this generation's stop, including one already requested by the UI."""
+        info, done = self._begin_stop(name, expected_generation)
+        return done.result() if done is not None else info
+
+    def _begin_stop(self, name, expected_generation=None):
         s = self._stacks[name]
+        generation = s.generation if expected_generation is None else expected_generation
         with s.instance_lock, self._lock:
-            if (expected_generation is not None and s.generation != expected_generation) or s.state() != 'running':
-                return s.info()
-            s.stopping = True
+            if s.generation != generation:
+                return s.info(), None
+            if s.state() != 'running':
+                return s.info(), s.stop_future
+            # Pin this generation until the worker publishes its result. Starting
+            # another instance is forbidden even if the leader exits meanwhile.
+            done = s.stop_future = Future()
+            try:
+                threading.Thread(target=self._stop_group, args=(s, s.proc, done), daemon=True).start()
+            except Exception:
+                s.stop_future = None
+                raise
+            return s.info(), done
+
+    def _stop_group(self, s, proc, done):
         msgs = []
         t0 = time.monotonic()
         result = {'stage': None}
         try:
-            # 1. 停止前的服务调用（例如存地图）
-            if s.before_stop:
+            try:
+                self._terminate(s, proc, msgs, result)
+            finally:
+                with self._lock:
+                    s.stop_future = None
+                    s.messages = msgs
+                    s.last_stop = {'duration': round(time.monotonic() - t0, 2), 'stage': result['stage'],
+                                   'exit_code': proc.poll(), 'at': time.time()}
+                    self._save_state()
+                    info = s.info()
+        except Exception as e:
+            done.set_exception(e)
+            self._node.get_logger().warn(f'{s.name}: stop failed: {e}')
+        else:
+            done.set_result(info)
+
+    def _terminate(self, s, proc, msgs, result):
+        # 1. 停止前的服务调用（例如存地图）
+        if s.before_stop:
+            try:
                 msgs.append(self._node.call_trigger(
                     s.before_stop['service'], float(s.before_stop.get('timeout', 15))))
+            except Exception as e:
+                msgs.append({'code': 'service_failed', 'params': {
+                    'service': s.before_stop.get('service', ''), 'text': str(e)}})
 
-            # 2. SIGINT → SIGTERM → SIGKILL，每一步都发给整个进程组
-            pgid = s.proc.pid       # start_new_session=True 时进程组号就是它的 pid
-            msgs += _signal_group(pgid, lambda: s.proc.poll() is not None and not _group_alive(pgid), result,
-                                  s.stop_timeout)
+        # 2. SIGINT → SIGTERM → SIGKILL，每一步都发给整个进程组
+        msgs += _signal_group(proc.pid, lambda: not s.group_alive(), result, s.stop_timeout)
+        try:
+            proc.wait(timeout=_REAP_WAIT)
+        except subprocess.TimeoutExpired:
+            pass
+        if s.group_alive():
+            msgs.append({'code': 'not_exited', 'params': {}})
+            self._node.get_logger().warn(f'{s.name}: process group {proc.pid} did not exit')
+            return
+        for fn in self._after_stop.get(s.name, []):
             try:
-                s.proc.wait(timeout=5)
-            except subprocess.TimeoutExpired:
-                msgs.append({'code': 'not_exited', 'params': {}})
-            for fn in self._after_stop.get(name, []):
-                try:
-                    m = fn(s)
-                    if m:
-                        msgs.append(m)
-                except Exception as e:      # a failing hook must not leave the stack in 'stopping'
-                    msgs.append({'code': 'after_stop_failed', 'params': {'reason': repr(e)}})
-        finally:
-            with self._lock:
-                s.stopping = False
-                s.messages = msgs
-                s.last_stop = {'duration': round(time.monotonic() - t0, 2), 'stage': result['stage'],
-                               'exit_code': s.proc.poll(), 'at': time.time()}
-                self._save_state()
-        return s.info()
+                m = fn(s)
+                if m:
+                    msgs.append(m)
+            except Exception as e:      # a failing hook must not leave the stack in 'stopping'
+                msgs.append({'code': 'after_stop_failed', 'params': {'reason': repr(e)}})
 
     def stop_all(self):
         """控制台退出时停掉所有还在运行的进程。"""
-        threads = [threading.Thread(target=self.stop, args=(n,))
-                   for n, s in self._stacks.items() if s.state() == 'running']
-        for t in threads:
-            t.start()
-        for t in threads:
-            t.join()
-        # Stops started from the web page run in daemon threads; if the console exits while one is still
-        # escalating SIGINT -> SIGTERM -> SIGKILL, that thread dies and leaves the process group behind
-        # (seen with Nav2's component container, which can hang on SIGINT). Wait for them to finish.
-        deadline = time.time() + 40
-        while time.time() < deadline and any(s.stopping for s in self._stacks.values()):
-            time.sleep(0.2)
+        pending = []
+        for name, s in self._stacks.items():
+            _, done = self._begin_stop(name)
+            if done is not None:
+                # Service discovery + call, SIGINT (90 s for GLIM), TERM, KILL,
+                # wait() and slack for post-stop hooks. All workers run in parallel.
+                service = 2 + float(s.before_stop.get('timeout', 15)) if s.before_stop else 0
+                budget = service + s.stop_timeout + _TERM_WAIT + _KILL_WAIT + _REAP_WAIT + _HOOK_GRACE
+                pending.append((s, done, time.monotonic() + budget))
+        for s, done, deadline in pending:
+            try:
+                done.result(timeout=max(0, deadline - time.monotonic()))
+            except TimeoutError:
+                self._node.get_logger().warn(f'{s.name}: timed out waiting for stop; check {self._state_path}')
+            except Exception as e:
+                self._node.get_logger().warn(f'{s.name}: stop failed: {e}')
 
     # ---------------- 残留进程 ----------------
 
     def _save_state(self):
         """把正在运行的进程组写进状态文件（调用者持有锁）。"""
-        data = {n: {'pgid': s.proc.pid, 'cmd': s.run_cmd, 'started_at': s.started_at}
-                for n, s in self._stacks.items() if s.proc is not None and s.proc.poll() is None}
+        data = dict(self._unreaped)
+        data.update({n: {'pgid': s.proc.pid, 'cmd': s.run_cmd, 'started_at': s.started_at}
+                     for n, s in self._stacks.items() if s.group_alive()})
         tmp = self._state_path + '.tmp'
         try:
             with open(tmp, 'w', encoding='utf-8') as f:
@@ -317,14 +415,23 @@ class ProcessManager:
             if not _group_alive(pgid) or not cmd or not _is_our_group(pgid, cmd):
                 continue
             log.warn(f'发现上次没有退出的进程 {name}（进程组 {pgid}），正在停止……')
-            _signal_group(pgid, lambda: not _group_alive(pgid))
-            cleaned.append(name)
+            def finished():
+                return not _group_alive(pgid) or not _is_our_group(pgid, cmd)
+
+            _signal_group(pgid, finished)
+            if not _group_alive(pgid):
+                cleaned.append(name)
+            elif _is_our_group(pgid, cmd):
+                self._unreaped[name] = rec
+                log.warn(f'{name}: process group {pgid} did not exit; retaining recovery record')
         with self._lock:
             self._save_state()
         return cleaned
 
     def estop_names(self):
-        return [n for n, s in self._stacks.items() if s.stop_on_estop and s.state() == 'running']
+        # 与 Popen 和代次登记同步，确保停止快照不会漏掉已通过最后检查的启动。
+        with self._lock:
+            return [n for n, s in self._stacks.items() if s.stop_on_estop and s.state() == 'running']
 
     # ---------------- 日志 ----------------
 

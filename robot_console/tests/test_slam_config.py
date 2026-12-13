@@ -226,6 +226,31 @@ class Stacks(unittest.TestCase):
         d = c.set_user('mapping_fastlio', 'sensor:heu61', {})               # reset
         self.assertEqual((d['modified'], c.overrides.get('mapping_fastlio', 'sensor:heu61')), (False, {}))
 
+    def test_invalid_overrides_are_not_replaced_by_an_edit_or_reset(self):
+        path = Path(self.configs.overrides.path)
+        for raw in (b'bad: [', b'\xff', b'[]', b'null', b'mapping_fastlio: []', b'other: {sim: 42}'):
+            with self.subTest(raw=raw):
+                path.write_bytes(raw)
+                for values in ({'point_filter_num': 2}, {}):
+                    with self.assertRaises(sc.SlamConfigError):
+                        self.configs.set_user('mapping_fastlio', 'office', values)
+                    self.assertEqual(path.read_bytes(), raw)
+        path.write_text('{}')
+        self.configs.set_user('mapping_fastlio', 'office', {'point_filter_num': 2})
+        self.assertEqual(self.configs.overrides.get('mapping_fastlio', 'sim'), {'point_filter_num': 2})
+
+    def test_unreadable_overrides_are_not_treated_as_missing(self):
+        path = Path(self.configs.overrides.path)
+        path.mkdir()
+        with self.assertRaises(sc.SlamConfigError):
+            self.configs.overrides.set('mapping_fastlio', 'sim', {})
+        self.assertTrue(path.is_dir())
+        path.rmdir()
+        path.symlink_to(path.with_name('missing.yaml'))
+        with self.assertRaises(sc.SlamConfigError):
+            self.configs.overrides.set('mapping_fastlio', 'sim', {})
+        self.assertTrue(path.is_symlink())
+
     def test_stale_stored_value_is_ignored(self):
         c = self.configs
         c.overrides.set('mapping_fastlio', 'sim', {'no.such.key': 1, 'point_filter_num': 999, 'max_iteration': 5})
@@ -270,6 +295,38 @@ class Stacks(unittest.TestCase):
         self.assertEqual(c.plan('mapping_fastlio', 'office')['params']['preprocess.scan_line'], 16)
         self.assertIsNone(c.plan('mapping_fastlio', 'office')['facts'])
         self.assertEqual(c.plan('mapping_fastlio', 'sensor:other')['params']['preprocess.scan_line'], 128)
+
+    def test_bag_measurement_is_bound_to_its_request(self):
+        from unittest.mock import Mock
+        from robot_console.sensor_profiles import SensorProfiles
+        c = self.configs
+        profiles = SensorProfiles.__new__(SensorProfiles)
+        profiles.pb = Mock(profiles={'shared': {'points': '/scan'}})
+        profiles._probe = Mock(return_value={'clouds': {}})
+
+        def bag(path):
+            return {'path': str(path), 'duration': 10, 'topics': [
+                {'name': '/scan', 'type': 'sensor_msgs/msg/PointCloud2',
+                 'count': int((path / 'metadata.yaml').read_text())}]}
+
+        profiles.pb._find.side_effect = bag
+        a, b = (Path(self.tmp.name) / name for name in ('a', 'b'))
+        for d, count in [(a, '100'), (b, '200')]:
+            d.mkdir()
+            (d / 'metadata.yaml').write_text(count)
+        first = profiles.facts(a, c.facts)
+        self.assertEqual(profiles.facts(a, c.facts), first)
+        preset = 'sensor:shared'
+        with c.observation(preset, first):
+            second = profiles.facts(b, c.facts)
+            self.assertEqual(second['scan_rate'], 20)
+            self.assertEqual(c.plan('mapping_fastlio', preset)['facts']['scan_rate'], 10)
+            with c.observation(preset, None):
+                self.assertIsNone(c.describe('mapping_fastlio', preset)['facts'])
+            self.assertEqual(c.describe('mapping_fastlio', preset)['facts']['bag'], 'a')
+        self.assertEqual(profiles._probe.call_count, 2)
+        (b / 'metadata.yaml').write_text('1000')
+        self.assertEqual(profiles.facts(b, c.facts)['scan_rate'], 100)
 
     def test_rules(self):
         self.assertEqual(sc.RULES['rings']({'rings': 32}, {}), 32)

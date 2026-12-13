@@ -476,6 +476,29 @@ class AssistantTests(unittest.TestCase):
         self.assertEqual(app.state.calls[-1][1]['goals'], [{'x': 1.0, 'y': 2.0, 'yaw': 0.0}])
         self.assertEqual(len(app.state.calls), 2)
 
+    def test_confirmation_requires_a_boolean_and_accepts_only_the_first_answer(self):
+        manager, app = self.start()
+        router = manager.get('ai_assistant').context.router
+        endpoint = next(r.endpoint for r in router.routes if r.name == 'chat_confirm')
+        waiting = inspect.getclosurevars(endpoint).nonlocals['waiting']
+        key = ('a' * 32, 'call_0')
+        # Hold the entry until both replies arrive, as if the worker has not woken up yet.
+        entry = waiting[key] = {'event': threading.Event(), 'approve': None}
+
+        def reply(**fields):
+            return self.call(app, 'POST', self.API + '/chat/confirm', {'session': key[0], 'id': key[1], **fields})
+
+        for fields in ({}, {'approve': None}, {'approve': 'false'}, {'approve': 0}, {'approve': 1}, {'approve': []}):
+            status, body = reply(**fields)
+            self.assertEqual(status, 400, fields)
+            self.assertEqual(body['detail'], {'code': 'plugin.ai_assistant.session_invalid', 'params': {'field': 'approve'}})
+            self.assertFalse(entry['event'].is_set())
+            self.assertIsNone(entry['approve'])
+        self.assertEqual(reply(approve=False), (200, {'ok': True}))
+        self.assertTrue(entry['event'].is_set())
+        self.assertEqual(reply(approve=True)[0], 404)
+        self.assertIs(entry['approve'], False)
+
     def test_ask_waits_for_the_users_answer(self):
         _, app = self.start(provider='openai', base_url=self.model.url, model='m')
         self.model.script = [openai_answer('hello')]

@@ -22,7 +22,8 @@ from pathlib import Path
 from fastapi import Body, HTTPException
 
 from .map_library import SaveError
-from .process_manager import StackClosing, StackRunning, _group_alive
+from .experiments import Aborted, BatchGate, RunFailed, checkpoint
+from .process_manager import StackClosing, StackRunning
 
 WAYPOINT_RE = re.compile(r'到达航点 (\d+)/(\d+)')    # waypoint_driver's Chinese log, same as server.py
 TOTAL_RE = re.compile(r'共 (\d+) 个航点')
@@ -38,16 +39,6 @@ class BatchError(Exception):
         self.code, self.status, self.params = code, status, params
 
 
-class Aborted(Exception):
-    pass
-
-
-class RunFailed(Exception):
-    def __init__(self, code, **params):
-        super().__init__(code)
-        self.code, self.params = code, params
-
-
 def _mean_std(vals):
     vals = [v for v in vals if v is not None]
     if not vals:
@@ -59,7 +50,7 @@ def _mean_std(vals):
 
 
 class BatchRunner:
-    def __init__(self, cfg, node, procs, mapping, library, evaluation):
+    def __init__(self, cfg, node, procs, mapping, library, evaluation, *, gate=None):
         b = cfg.get('batch') or {}
         self.cfg = cfg
         self.node, self.procs, self.mapping, self.library, self.evaluation = node, procs, mapping, library, evaluation
@@ -79,6 +70,8 @@ class BatchRunner:
                                          (cfg.get('playback') or {}).get('stack', 'playback'))
                              if n and procs.get(n)})
         self.lock = threading.Lock()
+        self.gate = gate or BatchGate()
+        self.abort_reason = None
         self.abort_evt = threading.Event()
         self.thread = None
         self.batch = None          # dict written to batch.json
@@ -132,13 +125,20 @@ class BatchRunner:
     # ---------------- start / abort ----------------
 
     def start(self, preset, slam, n, save_maps=False, speed=1.0):
-        if preset not in self.presets or self.presets[preset].get('waypoints') is False:
+        with self.gate.reserve(self, BatchError):
+            self._prepare(preset, slam, n, save_maps, speed)
+        return self.status()
+
+    def _prepare(self, preset, slam, n, save_maps, speed):
+        if not isinstance(preset, str) or preset not in self.presets or self.presets[preset].get('waypoints') is False:
             raise BatchError('batch_invalid', field='preset', value=str(preset))
         if slam not in self.slam_stacks:
             raise BatchError('batch_invalid', field='slam', value=str(slam))
-        if not isinstance(n, int) or not 1 <= n <= self.max_runs:
+        if type(save_maps) is not bool:
+            raise BatchError('batch_invalid', field='save_maps', value=str(save_maps))
+        if type(n) is not int or not 1 <= n <= self.max_runs:
             raise BatchError('batch_invalid', field='n', value=str(n))
-        if not isinstance(speed, (int, float)) or float(speed) not in self.speeds:
+        if type(speed) not in (int, float) or speed not in self.speeds:
             raise BatchError('batch_invalid', field='speed', value=str(speed))
         with self.lock:
             if self.running():
@@ -150,7 +150,6 @@ class BatchRunner:
             batch_id, k = f'batch_{stamp}', 2
             while (self.runs_dir / batch_id).exists():
                 batch_id, k = f'batch_{stamp}_{k}', k + 1
-            self.abort_evt.clear()
             self.batch = {'id': batch_id, 'type': 'batch_mapping', 'created': time.strftime('%Y-%m-%d %H:%M:%S'),
                           'ended': None, 'state': 'running', 'preset': preset, 'slam': slam, 'n': n,
                           'save_maps': bool(save_maps), 'speed': float(speed), 'run_timeout': self.run_timeout,
@@ -162,19 +161,13 @@ class BatchRunner:
             except OSError as e:
                 self.batch = None
                 raise BatchError('batch_failed', 500, reason=str(e))
-            self._write()
-            self.thread = threading.Thread(target=self._main, daemon=True)
-            self.thread.start()
-        return self.status()
+            self.gate.launch(self, BatchError)
 
     def abort(self, reason='canceled'):
-        """Cancel button and E-STOP. Returns at once; the batch thread cleans up."""
-        if self.running():
-            with self.lock:
-                self.batch['reason'] = reason
-            self.abort_evt.set()
-            return True
-        return False
+        return self.gate.abort(self, reason)
+
+    def _check(self, delay=0):
+        checkpoint(self.abort_evt, delay)
 
     # ---------------- batch thread ----------------
 
@@ -193,8 +186,7 @@ class BatchRunner:
         """Poll cond() until true. Raises Aborted, or RunFailed(fail_code) / RunFailed('run_timeout')."""
         end = time.monotonic() + timeout
         while True:
-            if self.abort_evt.is_set():
-                raise Aborted()
+            self._check()
             if cond():
                 return
             now = time.monotonic()
@@ -202,7 +194,7 @@ class BatchRunner:
                 raise RunFailed('run_timeout', seconds=int(self.run_timeout))
             if now > end:
                 raise RunFailed(fail_code, seconds=int(timeout))
-            time.sleep(POLL)
+            self._check(POLL)
 
     def _topic_live(self, name):
         snap = self.node.snapshot()
@@ -213,7 +205,8 @@ class BatchRunner:
     def _start(self, name, preset):
         args = self.presets[preset]['args'].get(name, [])
         try:
-            self.procs.start(name, args, preset, 'batch')
+            self._check()
+            self.procs.start(name, args, preset, 'batch', before_launch=self._check)
         except StackClosing:
             if self.abort_evt.is_set():
                 raise Aborted()
@@ -265,7 +258,7 @@ class BatchRunner:
         slam = self.batch['slam']
         for name in (self.waypoints, slam, self.sim):
             s = self.procs.get(name)
-            if s is not None and s.state() == 'running':
+            if s is not None and s.state() in ('running', 'stopping'):
                 self.procs.stop(name)
         end = time.monotonic() + 30
         while time.monotonic() < end:
@@ -277,9 +270,7 @@ class BatchRunner:
 
     def _alive(self, name):
         s = self.procs.get(name)
-        if s is None or s.proc is None:
-            return False
-        return s.proc.poll() is None or _group_alive(s.proc.pid)
+        return s is not None and s.state() in ('running', 'stopping')
 
     def _sim_time(self):
         clock = self.node.snapshot().get('clock')
@@ -310,6 +301,7 @@ class BatchRunner:
             self._phase('wait_sim')
             self._wait(lambda: self._topic_live(self.gt_topic), self.ready_timeout, 'sim_not_ready', deadline)
             if b.get('speed', 1.0) != 1.0:
+                self._check()
                 self._set_speed(b['speed'], preset)
             self._phase('start_slam')
             self._start(slam, preset)
@@ -317,9 +309,12 @@ class BatchRunner:
             self.mapping.reset()                # same as the mapping page: every SLAM start begins a new map
             self._phase('wait_slam')
             self._wait(lambda: self.mapping.status()['initialized'], self.ready_timeout, 'slam_not_ready', deadline)
-            time.sleep(2.0)                     # let FAST-LIO settle after IMU init before the robot moves
+            self._check(2.0)                     # let FAST-LIO settle after IMU init before the robot moves
             self._phase('drive')
             drive0 = (self._sim_time(), time.monotonic())
+            # Reset live speed topic to the route's default so a prior manual mapping speed does not bleed into a batch
+            if hasattr(self.node, 'set_waypoint_speed'):
+                self.node.set_waypoint_speed(float((self.cfg.get('waypoints') or {}).get('default_speed', 0.5)))
             self._start(self.waypoints, preset)
             wp = self.procs.get(self.waypoints)
 
@@ -340,6 +335,7 @@ class BatchRunner:
                 self._phase('save_map')
                 name = f'{b["id"].replace("batch_", "b")}_{i}'
                 try:
+                    self._check()
                     self.library.start_save(name)
                     self._wait(lambda: self.library.status().get('state') != 'running', 120, 'save_timeout')
                     st = self.library.status()
@@ -375,20 +371,21 @@ class BatchRunner:
                     with self.lock:
                         b['reason'] = 'leftover_processes'
                     break
-                time.sleep(3.0)                 # let Gazebo's transport and DDS forget the old processes
+                self._check(3.0)                 # let Gazebo's transport and DDS forget the old processes
             else:
                 self._evaluate()
                 with self.lock:
                     b['state'] = 'finished'
         except Aborted:
             with self.lock:
+                b['reason'] = self.abort_reason or 'canceled'
                 last = b['runs'][-1] if b['runs'] else None
                 if last and not last['ok'] and last['code'] is None:
                     last['code'] = b.get('reason') or 'canceled'
                     last['run_id'] = last['run_id'] or self.mapping.status()['run']
             self.mapping.reset()
             self._cleanup()
-            self._evaluate()
+            self._summarize()
             with self.lock:
                 b['state'] = 'canceled'
         except Exception as e:                  # Unexpected: record it and leave nothing running
@@ -409,6 +406,7 @@ class BatchRunner:
     def _evaluate(self):
         self._phase('evaluate')
         for rec in self.batch['runs']:
+            self._check()
             if not rec.get('run_id'):
                 continue
             try:
@@ -419,6 +417,10 @@ class BatchRunner:
                 rec['duration'] = ev['duration']
             except Exception as e:              # EvalError or a run that never got written
                 rec['eval_error'] = getattr(e, 'params', {}).get('reason') or getattr(e, 'code', str(e))
+        self._check()
+        self._summarize()
+
+    def _summarize(self):
         ok = [r for r in self.batch['runs'] if r['ok']]
         with self.lock:
             self.batch['summary'] = {
@@ -432,8 +434,8 @@ class BatchRunner:
             }
 
 
-def register_batch_routes(app, cfg, node, procs, mapping, library, evaluation):
-    runner = BatchRunner(cfg, node, procs, mapping, library, evaluation)
+def register_batch_routes(app, cfg, node, procs, mapping, library, evaluation, *, gate=None):
+    runner = BatchRunner(cfg, node, procs, mapping, library, evaluation, gate=gate)
 
     def fail(e):
         return HTTPException(e.status, detail={'code': e.code, 'params': e.params})
@@ -460,11 +462,8 @@ def register_batch_routes(app, cfg, node, procs, mapping, library, evaluation):
     @app.post('/api/batch/start')
     def batch_start(body: dict = Body(...)):
         try:
-            n = body.get('n')
-            speed = body.get('speed', 1.0)
-            return runner.start(body.get('preset'), body.get('slam'), int(n) if isinstance(n, (int, float)) else n,
-                                bool(body.get('save_maps', False)),
-                                float(speed) if isinstance(speed, (int, float)) and not isinstance(speed, bool) else speed)
+            return runner.start(body.get('preset'), body.get('slam'), body.get('n'),
+                                body.get('save_maps', False), body.get('speed', 1.0))
         except BatchError as e:
             raise fail(e)
 

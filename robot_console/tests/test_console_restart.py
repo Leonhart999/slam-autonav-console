@@ -83,6 +83,9 @@ class _FakeLibrary:
 
 
 class _FakeNavData:
+    def reset(self, enabled=False):
+        pass
+
     def set_speed_limit(self, _v):
         pass
 
@@ -125,7 +128,7 @@ class ConsoleRestartTests(unittest.TestCase):
             sim: {cmd: [sleep, '30']}
             fastlio: {cmd: [sleep, '30']}
             waypoints: {cmd: [sleep, '30'], stop_on_estop: true}
-            navigation: {cmd: [sleep, '30']}
+            navigation: {cmd: [python3, '-c', 'import time; time.sleep(30)']}
         """, encoding='utf-8')
         (root / 'presets.yaml').write_text("office: {label: Office}\n", encoding='utf-8')
         self.cfg = config.load(str(root / 'console.yaml'))

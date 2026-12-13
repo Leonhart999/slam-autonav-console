@@ -8,21 +8,18 @@ Map layouts that are recognized:
   ~/maps/<name>/      folder map (saved by the mapping page or imported): map.yaml, map.pcd, meta.json, ...
   ~/maps/<name>.yaml  legacy flat map (2D only, written by pcd_to_grid before the console existed)
 """
-import json
 import math
 import os
 import time
 from pathlib import Path
 
 import numpy as np
-import yaml
-from PIL import Image
 
 from .map_library import NAME_RE, pcd_points
+from .map_store import preview_cloud, read_grid, read_metadata
 
 # Linux path of the WSL home as seen from Windows Explorer (shown so files are easy to find)
 WSL_DISTRO = os.environ.get('WSL_DISTRO_NAME', 'Ubuntu-22.04')
-CLOUD_FILES = ('map_voxel.pcd', 'map.pcd')
 PREVIEW_POINTS = 200000
 
 # Known files and folders in a map folder; the description is translated by the web page
@@ -132,34 +129,22 @@ class MapCatalog:
     def _grid(self, yaml_path):
         """Grid info from a map_server YAML; (grid, error)."""
         try:
-            info = yaml.safe_load(yaml_path.read_text(encoding='utf-8'))
-            image = (yaml_path.parent / info['image']).resolve()
-            if not image.is_relative_to(self.root) or not image.is_file():
-                raise ValueError(f"image {info['image']} not found")
-            res = float(info['resolution'])
-            origin = [float(v) for v in info['origin']]
-            if res <= 0 or len(origin) != 3 or not all(math.isfinite(v) for v in origin):
-                raise ValueError('invalid resolution or origin')
-            with Image.open(image) as im:
-                w, h = im.size
-            return {'resolution': res, 'width': w, 'height': h, 'origin': origin,
-                    'size_m': [round(w * res, 2), round(h * res, 2)], 'image': image.name}, None
-        except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as e:
+            grid, image = read_grid(yaml_path, self.root)
+            size = [round(grid[k] * grid['resolution'], 2) for k in ('width', 'height')]
+            return {**grid, 'size_m': size, 'image': image.name}, None
+        except (OSError, ValueError, RuntimeError) as e:
             return None, str(e)
 
     def _summary(self, name, kind, path):
         folder = path if kind == 'folder' else None
-        meta, meta_error = {}, None
-        if folder and (folder / 'meta.json').is_file():
-            try:
-                meta = json.loads((folder / 'meta.json').read_text(encoding='utf-8'))
-                if not isinstance(meta, dict):
-                    meta, meta_error = {}, 'meta.json is not an object'
-            except (OSError, ValueError) as e:
-                meta_error = str(e)
+        meta_error = None
+        try:
+            meta = read_metadata(folder)
+        except (OSError, ValueError) as e:
+            meta, meta_error = {}, str(e)
         yaml_path = folder / 'map.yaml' if folder else path
         grid, grid_error = (self._grid(yaml_path) if yaml_path.is_file() else (None, None))
-        cloud = next((folder / f for f in CLOUD_FILES if (folder / f).is_file()), None) if folder else None
+        cloud = preview_cloud(folder, self.root)
         dense = folder / 'map.pcd' if folder and (folder / 'map.pcd').is_file() else None
         points = meta.get('points')
         if points is None and dense is not None:
@@ -199,7 +184,7 @@ class MapCatalog:
             'voxels': meta.get('voxels'), 'has_grid': grid is not None, 'has_cloud': cloud is not None,
             'has_scans': scan_source(folder, meta) is not None, 'has_trajectory': has_trajectory(folder),
             'has_solid': bool(self.solids and grid and kind == 'folder' and self.solids.get(preset)),
-            'grid': grid, 'extent': meta.get('extent'), 'navigable': grid is not None,
+            'grid': grid, 'extent': meta.get('extent'), 'navigable': grid is not None and not meta_error,
             'issues': issues,
             '_folder': folder, '_path': path, '_meta': meta, '_cloud': cloud,
         }

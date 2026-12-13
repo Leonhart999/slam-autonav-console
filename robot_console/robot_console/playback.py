@@ -47,7 +47,10 @@ A map saved from the run names the recording in meta.json (input_recording) and 
 data/scan_poses.tum; its 2D grid can then be rebuilt from scan evidence (map_regrid.py). A recording that no
 saved map names is deleted when the SLAM stops.
 """
+from contextlib import nullcontext
+import math
 import os
+import tempfile
 import shutil
 import threading
 import time
@@ -55,6 +58,7 @@ import time
 import yaml
 from fastapi import HTTPException
 
+from .scan_recordings import ScanRecordings
 from .process_manager import StackClosing, StackRunning
 
 PLAYER_NODE = '/rosbag2_player'
@@ -77,7 +81,6 @@ QOS_NAMES = {   # rmw enum numbers in metadata.yaml -> names accepted by --qos-p
     'durability': {0: 'system_default', 1: 'transient_local', 2: 'volatile'},
 }
 QOS_FILE = '/tmp/robot_console_playback_qos_{pid}.yaml'   # QoS overrides for the current playback
-SCANS_USED = 'used_by_maps.txt'   # written into a scan recording when a map is saved from it (map_library.py)
 
 
 class PlaybackError(Exception):
@@ -125,6 +128,8 @@ def read_bag(path):
     try:
         with open(os.path.join(path, 'metadata.yaml'), encoding='utf-8') as f:
             info = (yaml.safe_load(f) or {})['rosbag2_bagfile_information']
+        if not isinstance(info, dict):
+            return None
         entries = info.get('topics_with_message_count') or []
         topics = [{'name': t['topic_metadata']['name'], 'type': t['topic_metadata']['type'],
                    'count': int(t.get('message_count', 0))} for t in entries]
@@ -149,7 +154,7 @@ def read_bag(path):
             'topics': sorted(topics, key=lambda t: t['name']),
             'qos_fix': qos_fix,
         }
-    except (OSError, KeyError, TypeError, ValueError, yaml.YAMLError):
+    except (OSError, KeyError, TypeError, ValueError, OverflowError, AttributeError, yaml.YAMLError):
         return None
 
 
@@ -275,6 +280,9 @@ class Playback:
         self.user_profiles = set()  # names of the profiles made on the page (sensor_profiles.py)
         self._node, self._procs, self._mapping = node, procs, mapping
         self._lock = threading.Lock()
+        self._lifecycle = threading.Lock()
+        self._stop_epoch = 0
+        self.recordings = ScanRecordings()
         self._cur = None            # the current / last playback, see start()
         self._played = None         # (SLAM name, its started_at) that has already received a playback
         self._ready = (0.0, None)   # (monotonic time, subscriber count) cache for status()
@@ -384,8 +392,10 @@ class Playback:
         Own clock: /clock - bag start. Recorded clock (simulation time, unknown offset): the first /clock seen
         is anchored to the wall-time estimate, later positions follow /clock, so a player that cannot reach
         the requested rate (8x) is not shown ahead of where it is."""
+        if cur['paused']:
+            return cur['last_pos']
         now = time.monotonic() if now is None else now
-        estimate = cur['pos0'] + (0.0 if cur['paused'] else (now - cur['wall0']) * cur['rate'])
+        estimate = cur['pos0'] + (now - cur['wall0']) * cur['rate']
         clock = self._node.sim_now()
         if cur['own_clock']:
             if clock is not None and clock >= cur['start'] - 1.0:
@@ -400,9 +410,9 @@ class Playback:
         return min(max(pos, 0.0), cur['duration'])
 
     def _rebase(self, cur):
-        """Before changing pause / rate: fold the elapsed time into pos0 (the wall-time estimate)."""
+        """Anchor the wall-time estimate to the current position before changing pause or rate."""
         now = time.monotonic()
-        cur['pos0'] = cur['pos0'] + (0.0 if cur['paused'] else (now - cur['wall0']) * cur['rate'])
+        cur['last_pos'] = cur['pos0'] = self._position(cur, now)
         cur['wall0'] = now
 
     def status(self):
@@ -411,9 +421,10 @@ class Playback:
         slam, ss = self._running_slam()
         clock = self._node.sim_now() if state == 'running' else None
         with self._lock:
-            if self._cur and clock is not None:
+            if self._cur and not self._cur['paused'] and clock is not None:
                 self._cur['clock_last'] = clock      # last /clock of the playback, kept after it ends
-            cur = dict(self._cur) if self._cur else None
+            session = self._cur
+            cur = dict(session) if session else None
             finished = False
             if cur:
                 pos = self._position(self._cur)
@@ -437,9 +448,10 @@ class Playback:
             # run record of this playback (Evaluation page link); kept after the SLAM stopped. None until the
             # estimate moved 0.5 m (runs.py)
             rid = getattr(getattr(self._mapping, 'recorder', None), 'run_id', None)
-            if rid and slam == cur['slam'] and self._cur is not None and self._cur.get('path') == cur['path']:
-                self._cur['run'] = rid
-            out['run'] = (self._cur or {}).get('run')
+            with self._lock:
+                if rid and slam == cur['slam'] and self._cur is session:
+                    session['run'] = rid
+                out['run'] = session.get('run')
             # How far the SLAM's odometry is behind the playback clock: a heavy SLAM at 2x falls behind and
             # keeps working on queued scans after the bag has ended (saving then would cut the map short)
             stamp = self._mapping.last_stamp()
@@ -486,9 +498,45 @@ class Playback:
 
     # ---------------- commands ----------------
 
-    def start(self, path, rate=1.0, begin=0.0, end=None, save_scans=False):
+    def start(self, path, rate=1.0, begin=0.0, end=None, save_scans=False, *, before_launch=None):
         """Play the part [begin, end] (s into the bag; end None = to the end) at `rate` into the running SLAM.
         save_scans: also record the SLAM's body-frame scans and poses (see the module doc)."""
+        with self._lock:
+            epoch = self._stop_epoch
+
+        def verify():
+            with self._lock:
+                if self._stop_epoch != epoch:
+                    raise PlaybackError('playback_not_running', 409)
+            if before_launch:
+                before_launch()
+
+        with self._lifecycle:
+            verify()
+            return self._start(path, rate, begin, end, save_scans, verify)
+
+    def request_stop(self):
+        with self._lock:
+            self._stop_epoch += 1
+        # 最后一轮检查后可能已经进入 Popen；待该实例登记完成再取代次。
+        with self._player().instance_lock:
+            return self._procs.request_stop(self.stack)
+
+    def _launch(self, name, args, owned, verify):
+        stack = self._procs.get(name)
+        with stack.instance_lock:
+            info = self._procs.start(name, args, None, 'playback', before_launch=verify)
+            owned[name] = stack.generation
+            return info
+
+    def _stop_owned(self, name, owned):
+        if name not in owned:
+            return
+        stack = self._procs.get(name)
+        if stack.generation == owned[name] and stack.state() in ('running', 'stopping'):
+            self._procs.stop(name, expected_generation=owned[name])
+
+    def _start(self, path, rate, begin, end, save_scans, verify):
         s = self._player()
         if s is None:
             raise PlaybackError('stack_not_found', 404, name=self.stack)
@@ -502,6 +550,8 @@ class Playback:
             raise PlaybackError('playback_bad_rate', 400, rate=rate)
         bag = self._find(path)
         begin = float(begin or 0.0)
+        if not math.isfinite(begin) or (end is not None and not math.isfinite(float(end))):
+            raise PlaybackError('playback_bad_range', 400, begin=str(begin), end=str(end))
         end = bag['duration'] if end is None else min(float(end), bag['duration'])
         if begin < 0 or end - begin < MIN_PART:
             raise PlaybackError('playback_bad_range', 400, begin=round(begin, 1), end=round(end, 1))
@@ -535,107 +585,135 @@ class Playback:
                                     ref['topic'] if ref else None)
         if begin > 0:
             args += ['--start-offset', f'{begin:g}']
-        scans = self._start_recorder(slam) if save_scans else None
+        slam_start = ss.started_at
+        owned = {}
+        scans = None
+
+        def verify_session():
+            verify()
+            if ss.state() != 'running' or ss.started_at != slam_start:
+                raise PlaybackError('playback_need_slam')
+
         try:
+            if save_scans:
+                scans = self._start_recorder(slam, owned, verify_session)
             if sensor:
-                self._start_adapter(sensor, plan)
-            try:
-                info = self._procs.start(self.stack, args, None, 'playback')
-            except Exception:
-                self._stop_adapter()
-                raise
+                self._start_adapter(sensor, plan, owned, verify_session)
+            info = self._launch(self.stack, args, owned, verify_session)
         except Exception:
-            self._drop_recording(scans)
+            try:
+                self._stop_owned(self.adapter_stack, owned)
+            finally:
+                self._drop_recording(scans, owned)
             raise
         with self._lock:
-            self._played = (slam, ss.started_at)
+            self._played = (slam, slam_start)
             self._cur = {'path': bag['path'], 'name': os.path.relpath(bag['path'], bag['root'])
                          if bag['path'] != bag['root'] else os.path.basename(bag['path']),
                          'rate': float(rate), 'paused': False, 'duration': bag['duration'], 'start': bag['start'],
                          'begin': begin, 'end': end, 'own_clock': own_clock,
                          'pos0': begin, 'wall0': time.monotonic(), 'last_pos': begin, 'plan': plan, 'slam': slam,
                          'sensor': sensor, 'has_gt': bool(self.gt_topic and self.gt_topic in names), 'ref': ref,
-                         'scans': scans}
+                         'scans': scans, 'owned': owned}
             cur = self._cur
-        threading.Thread(target=self._monitor, args=(cur,), daemon=True).start()
+        try:
+            threading.Thread(target=self._monitor, args=(cur,), daemon=True).start()
+        except RuntimeError:
+            # 播放器已收到输入，不能继续重用这一代 SLAM；扫描仍由停止钩子接管。
+            try:
+                self._stop_owned(self.stack, owned)
+            finally:
+                self._stop_owned(self.adapter_stack, owned)
+            raise
         return info
 
     # ---------------- raw scans ----------------
 
-    def _start_recorder(self, slam):
+    def _start_recorder(self, slam, owned, verify):
         """Start the scan recorder for `slam` and wait until it listens; returns the recording folder."""
         topic = self.scan_topics.get(slam)
         r = self._procs.get(self.scan_stack)
         if not topic or r is None:
             raise PlaybackError('playback_scans_unsupported', name=slam)
         if r.state() in ('running', 'stopping'):
-            self._procs.stop(self.scan_stack)
-        out = os.path.join(self.scan_dir, time.strftime('%Y%m%d_%H%M%S'))
+            verify()
+            self._stop_owned(self.scan_stack, (self._cur or {}).get('owned', {}))
         os.makedirs(self.scan_dir, exist_ok=True)
+        out = tempfile.mkdtemp(prefix=time.strftime('%Y%m%d_%H%M%S_'), dir=self.scan_dir)
         args = [out, '--cloud-topic', topic, '--odom-topic', self._mapping.profiles[slam]['odom_topic']]
-        self._procs.start(self.scan_stack, args, None, 'playback')
-        deadline = time.monotonic() + ADAPTER_READY
-        while self._node.count_subscribers(topic) == 0:
-            if r.state() != 'running' or time.monotonic() > deadline:
-                self._drop_recording(out)
-                raise PlaybackError('playback_recorder_failed', 500, name=self.scan_stack)
-            time.sleep(0.2)
-        return out
+        try:
+            self._launch(self.scan_stack, args, owned, verify)
+        except Exception:
+            shutil.rmtree(out, ignore_errors=True)
+            raise
+        try:
+            deadline = time.monotonic() + ADAPTER_READY
+            while self._node.count_subscribers(topic) == 0:
+                verify()
+                if r.state() != 'running' or time.monotonic() > deadline:
+                    raise PlaybackError('playback_recorder_failed', 500, name=self.scan_stack)
+                time.sleep(0.2)
+            return out
+        except Exception:
+            self._drop_recording(out, owned)
+            raise
 
-    def _drop_recording(self, folder):
-        """Stop the recorder and delete a recording of this console that is not going to be used."""
+    def _drop_recording(self, folder, owned):
         if not folder:
             return
+        self._stop_owned(self.scan_stack, owned)
         r = self._procs.get(self.scan_stack)
-        if r is not None and r.state() == 'running':
-            self._procs.stop(self.scan_stack)
+        if r.generation == owned.get(self.scan_stack) and r.state() in ('running', 'stopping'):
+            return
         if os.path.dirname(folder) == self.scan_dir and os.path.isdir(folder) and not os.path.islink(folder):
             shutil.rmtree(folder, ignore_errors=True)
 
-    def _recording_used(self, folder):
-        """Has a map been saved from this recording? (map_library.py leaves SCANS_USED in the folder)"""
-        return os.path.isfile(os.path.join(folder, SCANS_USED))
-
     def _slam_stopped(self, stack):
-        """After the SLAM stopped: end its scan recording; delete it when no saved map uses it."""
-        with self._lock:
-            cur = self._cur
-            folder = cur.get('scans') if cur and cur['slam'] == stack.name else None
-        if not folder:
-            return
-        r = self._procs.get(self.scan_stack)
-        if r is not None and r.state() == 'running':
-            self._procs.stop(self.scan_stack)
-        if not self._recording_used(folder):
-            self._drop_recording(folder)
+        with self._lifecycle:
             with self._lock:
-                cur['scans'] = None
+                cur = self._cur
+                if not cur or self._played != (stack.name, stack.started_at):
+                    return
+                folder = cur.get('scans')
+            if not folder:
+                return
+            recorder = self._procs.get(self.scan_stack)
+            if recorder is not None and recorder.state() in ('running', 'stopping'):
+                self._stop_owned(self.scan_stack, cur['owned'])
+                if (recorder.generation == cur['owned'].get(self.scan_stack)
+                        and recorder.state() in ('running', 'stopping')):
+                    return
 
-    def _start_adapter(self, sensor, plan):
+            def discard():
+                # 回调可能在另一次回放开始后执行，不按名称停止新进程。
+                if os.path.dirname(folder) == self.scan_dir and not os.path.islink(folder):
+                    shutil.rmtree(folder, ignore_errors=True)
+                with self._lock:
+                    cur['scans'] = None
+
+            self.recordings.stopped(folder, discard)
+
+    def _start_adapter(self, sensor, plan, owned, verify):
         """Start the sensor adapter and wait until it listens, so the first scans of the bag are not lost."""
         a = self._procs.get(self.adapter_stack)
         if a is None:
             raise PlaybackError('stack_not_found', 404, name=self.adapter_stack)
         if a.state() in ('running', 'stopping'):
-            self._procs.stop(self.adapter_stack)
+            verify()
+            self._stop_owned(self.adapter_stack, (self._cur or {}).get('owned', {}))
         params = {'profiles_file': self.profile_files.get(sensor, self.profiles_file), 'profile': sensor}
         for kind, p in plan.items():
             params[f'{kind}_in'] = p['via']
             if kind != 'points2':           # the second lidar goes into the same output as the first
                 params[f'{kind}_out'] = p['to']
         args = ['--ros-args', *[x for k, v in params.items() for x in ('-p', f'{k}:={v}')]]
-        self._procs.start(self.adapter_stack, args, None, 'playback')
+        self._launch(self.adapter_stack, args, owned, verify)
         deadline = time.monotonic() + ADAPTER_READY
         while self._node.count_subscribers(plan['points']['via']) == 0:
+            verify()
             if a.state() != 'running' or time.monotonic() > deadline:
-                self._stop_adapter()
                 raise PlaybackError('playback_adapter_failed', 500, name=self.adapter_stack)
             time.sleep(0.2)
-
-    def _stop_adapter(self):
-        a = self._procs.get(self.adapter_stack)
-        if a is not None and a.state() == 'running':
-            self._procs.stop(self.adapter_stack)
 
     def _monitor(self, cur):
         """While the player runs: keep the last /clock (for the SLAM lag) and stop the player at the end of the
@@ -643,8 +721,9 @@ class Playback:
         try:
             self._watch(cur)
         finally:
-            if self._cur is cur:
-                self._stop_adapter()
+            with self._lifecycle:
+                if self._cur is cur:
+                    self._stop_owned(self.adapter_stack, cur['owned'])
 
     def _watch(self, cur):
         stop_at_end = cur['end'] < cur['duration'] - 0.05
@@ -656,18 +735,22 @@ class Playback:
             clock = self._node.sim_now()
             now = time.monotonic()
             record_lag = getattr(self._mapping, 'record_lag', None)
-            if clock is not None and record_lag and now >= next_lag and self._mapping.stacks.get('slam') == cur['slam']:
-                next_lag = now + LAG_PERIOD
-                record_lag(clock)
             with self._lock:
-                if clock is not None:
+                paused = cur['paused']
+                if not paused and clock is not None:
                     cur['clock_last'] = clock
-                pos = self._position(cur)
-                done = stop_at_end and pos >= cur['end']
+                pos = self._position(cur, now)
+                done = not paused and stop_at_end and pos >= cur['end']
                 if done:
                     cur['stopped_at_end'] = True
+            if (not paused and clock is not None and record_lag and now >= next_lag
+                    and self._mapping.stacks.get('slam') == cur['slam']):
+                next_lag = now + LAG_PERIOD
+                record_lag(clock)
             if done:
-                self._procs.stop(self.stack)
+                with self._lifecycle:
+                    if self._cur is cur:
+                        self._stop_owned(self.stack, cur['owned'])
                 return
             time.sleep(MONITOR_PERIOD)
 
@@ -694,29 +777,41 @@ class Playback:
 
     def pause(self, paused):
         from rosbag2_interfaces.srv import Pause, Resume
-        self._require_running()
+        with self._lock:
+            self._require_running()
+            cur = self._cur
         if paused:
             self._call('pause', Pause, Pause.Request())
         else:
             self._call('resume', Resume, Resume.Request())
         with self._lock:
-            self._rebase(self._cur)
+            if self._cur is not cur:
+                raise PlaybackError('playback_not_running')
+            self._rebase(cur)
+            if paused:
+                clock = self._node.sim_now()
+                if clock is not None:
+                    self._cur['clock_last'] = clock
             self._cur['paused'] = bool(paused)
 
     def set_rate(self, rate):
         from rosbag2_interfaces.srv import SetRate
-        self._require_running()
+        with self._lock:
+            self._require_running()
+            cur = self._cur
         if float(rate) not in self.rates:
             raise PlaybackError('playback_bad_rate', 400, rate=rate)
         res = self._call('set_rate', SetRate, SetRate.Request(rate=float(rate)))
         if not res.success:
             raise PlaybackError('playback_service_failed', 500, service=f'{PLAYER_NODE}/set_rate')
         with self._lock:
-            self._rebase(self._cur)
+            if self._cur is not cur:
+                raise PlaybackError('playback_not_running')
+            self._rebase(cur)
             self._cur['rate'] = float(rate)
 
 
-def register_playback_routes(app, pb, procs):
+def register_playback_routes(app, pb, procs, *, admission=nullcontext):
 
     def fail(e):
         return HTTPException(e.status, detail={'code': e.code, 'params': e.params})
@@ -733,7 +828,8 @@ def register_playback_routes(app, pb, procs):
     def playback_start(bag: str, rate: float = 1.0, begin: float = 0.0, end: float | None = None,
                        save_scans: bool = False):
         try:
-            pb.start(bag, rate, begin, end, save_scans)
+            with admission() as verify:
+                pb.start(bag, rate, begin, end, save_scans, before_launch=verify)
         except PlaybackError as e:
             raise fail(e)
         except StackClosing:
@@ -763,5 +859,5 @@ def register_playback_routes(app, pb, procs):
 
     @app.post('/api/playback/stop')
     def playback_stop():
-        threading.Thread(target=procs.stop, args=(pb.stack,), daemon=True).start()
+        pb.request_stop()
         return pb.status()

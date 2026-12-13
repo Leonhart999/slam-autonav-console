@@ -159,11 +159,15 @@ def resolve_packaged(name, config_path):
 
 
 def shipped_plugins_dir():
-    """Folder of the plugins shipped with the console: share/robot_console/plugins when installed, else plugins/ of
-    the source tree (tests). None when neither exists."""
+    """选择内置插件根目录；链接安装使用同一包的源码目录，普通安装使用 share。"""
     candidates = []
     try:
-        candidates.append(os.path.join(get_package_share_directory('robot_console'), 'plugins'))
+        share = Path(get_package_share_directory('robot_console'))
+        marker = share / 'package.xml'
+        if marker.is_symlink() and marker.is_file():
+            # colcon 逐文件建立链接；从包标记定位完整目录，不放宽单个插件的路径校验。
+            candidates.append(str(marker.resolve().parent / 'plugins'))
+        candidates.append(str(share / 'plugins'))
     except PackageNotFoundError:
         pass
     candidates.append(str(Path(__file__).resolve().parents[1] / 'plugins'))

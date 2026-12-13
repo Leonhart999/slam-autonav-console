@@ -1,13 +1,11 @@
 """Navigation telemetry (pose, scan, paths, costmaps), goals, and validated saved-map assets."""
 import io
-import json
 import math
 import threading
 import time
 from pathlib import Path
 
 import numpy as np
-import yaml
 from PIL import Image
 from action_msgs.msg import GoalStatus
 from geometry_msgs.msg import PoseWithCovarianceStamped
@@ -24,6 +22,7 @@ from sensor_msgs.msg import LaserScan
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from .map_library import NAME_RE
+from .map_store import preview_cloud, read_grid, read_metadata
 
 
 class NavigationError(Exception):
@@ -42,38 +41,23 @@ class NavigationMaps:
             raise NavigationError('invalid_map_name', name=name)
         folder = self.root / name
         path = folder / 'map.yaml' if folder.is_dir() else self.root / (name + '.yaml')
-        if not path.is_file() or not path.resolve().is_relative_to(self.root):
+        if folder.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(self.root):
             raise NavigationError('map_not_found', name=name)
         return path.resolve()
 
     def assets(self, name):
         path = self.resolve(name)
         try:
-            info = yaml.safe_load(path.read_text(encoding='utf-8'))
-            image = (path.parent / info['image']).resolve()
-            if not image.is_relative_to(self.root) or not image.is_file():
-                raise ValueError('Map image must be inside the map library')
-            resolution = float(info['resolution'])
-            origin = [float(v) for v in info['origin']]
-            if resolution <= 0 or len(origin) != 3 or not np.isfinite([resolution, *origin]).all():
-                raise ValueError('Invalid resolution or origin')
-            with Image.open(image) as im:
-                w, h = im.size
-            meta_path = path.parent / 'meta.json' if path.name == 'map.yaml' else None
-            meta = json.loads(meta_path.read_text()) if meta_path and meta_path.is_file() else {}
-            cloud = None
-            if path.name == 'map.yaml':
-                for filename in ('map_voxel.pcd', 'map.pcd'):
-                    p = path.parent / filename
-                    if p.is_file() and p.resolve().is_relative_to(self.root):
-                        cloud = p
-                        break
-            has_solid = bool(self.solids and path.name == 'map.yaml' and self.solids.get(meta.get('preset')))
-            return {'name': name, 'has_cloud': cloud is not None, 'has_solid': has_solid, 'preset': meta.get('preset'),
-                    'scene_source': meta.get('scene_source'), 'from_bag': bool(meta.get('bag')),
-                    'grid': {'resolution': resolution, 'width': w, 'height': h, 'origin': origin},
+            grid, image = read_grid(path, self.root)
+            folder = path.parent if path.name == 'map.yaml' and path.parent != self.root else None
+            meta = read_metadata(folder)
+            cloud = preview_cloud(folder, self.root)
+            has_solid = bool(self.solids and folder and self.solids.get(meta.get('preset')))
+            return {'name': name, 'has_cloud': cloud is not None, 'has_solid': has_solid,
+                    'preset': meta.get('preset'), 'scene_source': meta.get('scene_source'),
+                    'from_bag': bool(meta.get('bag')), 'grid': grid,
                     '_yaml': path, '_image': image, '_cloud': cloud}
-        except (OSError, ValueError, TypeError, KeyError, yaml.YAMLError) as exc:
+        except (OSError, ValueError, RuntimeError) as exc:
             raise NavigationError('navigation_map_invalid', reason=str(exc), name=name) from exc
 
     def list(self):
@@ -264,7 +248,7 @@ class NavigationData:
         with self.lock:
             self.amcl = None                  # wait for AMCL to report the new estimate
 
-    def send_goal(self, x, y, yaw, on_done=None):
+    def send_goal(self, x, y, yaw, on_done=None, *, aborted=None):
         """Send a NavigateToPose goal. Explicitly cancel its predecessor, even if this goal never runs.
 
         on_done(state, goal) is called once when this goal ends (succeeded / aborted / canceled / rejected),
@@ -358,7 +342,7 @@ class NavigationData:
             with self.lock:
                 if not current():
                     return
-                canceled = self.cancel_requested
+                canceled = self.cancel_requested or (aborted is not None and aborted())
                 if not canceled:
                     future = self.action.send_goal_async(goal, feedback_callback=on_feedback)
             if canceled:

@@ -193,6 +193,7 @@ const en: MessageSchema = {
       params: 'Parameters of the selected algorithm. The console starts from a validated base configuration, sets what follows from the data source and the switches above by itself, and then applies the values you change here. Your values are kept per algorithm variant and data source, and are recorded with every run.',
       speed: 'Maximum linear speed for manual driving; the recommended band is marked under the slider. Drive too fast and the SLAM may lose track and blur the map.',
       turn: 'Maximum turn rate for manual driving (rad/s). Fast turns on the spot change the cloud the most; slow down while mapping.',
+      waypointSpeed: 'Maximum linear speed for automatic waypoints (m/s). You can set it before starting or adjust it live while driving. Driving too fast may cause the SLAM to lose track and blur the map.',
     },
     teleop: {
       hint: 'Drag the stick or use the keyboard; release to stop. If the page disconnects or loses focus, the robot stops within 0.5 s',
@@ -230,6 +231,7 @@ const en: MessageSchema = {
       teleop: 'Teleop',
       waypoints: 'Waypoints',
       waypointsHint: 'Drives one loop along the route of the chosen world',
+      wpSpeed: 'Drive speed',
       wpProgress: 'Reached {done} / {total} waypoints',
       wpDone: 'All {total} waypoints reached',
       wpTimeout: 'Timed out and stopped ({done} / {total} reached)',
@@ -278,6 +280,7 @@ const en: MessageSchema = {
       projectFailed: '2D projection failed (3D map was saved): {reason}',
       run: 'Run record: {runs}/{run} (estimated and ground-truth trajectories, used by the Evaluation page)',
       runLinkFailed: 'Map saved in the library, but the link to run {run} could not be recorded: {reason}',
+      scanLinkFailed: 'Map saved, but there was a problem retaining its raw scans: {reason}',
     },
   },
   // Playback page (views/PlaybackView.vue): recorded rosbag2 bags into a SLAM
@@ -1031,6 +1034,7 @@ const en: MessageSchema = {
     navigation_waypoints_running: 'Auto waypoints are running and would fight Nav2 for the robot; stop them first',
     navigation_no_goal: 'There is no navigation goal to cancel',
     navigation_speed_invalid: 'The speed multiplier must be between {lo} and {hi}',
+    waypoint_speed_invalid: 'Auto-waypoint speed must be between {lo} and {hi} m/s',
     navigation_sim_no_scene: 'Map {name} has no simulation scene; link one or generate one from the map on the Navigation page',
     map_scene_empty: 'The occupancy grid has no occupied cells, so no scene can be generated',
     map_scene_name: 'Could not derive a scene name for map {name}',

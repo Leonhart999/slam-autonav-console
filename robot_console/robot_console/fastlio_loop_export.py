@@ -11,6 +11,11 @@ import time
 
 import numpy as np
 
+if __package__:
+    from .atomic_rename import rename_noreplace
+else:  # 也支持直接运行这个导出脚本。
+    from atomic_rename import rename_noreplace
+
 
 def read_pcd(path):
     with open(path, 'rb') as stream:
@@ -149,24 +154,36 @@ def publish(result_dir, maps_dir, name, grid_python=None, grid_script=None, sour
                            'data/': 'Optimized and source trajectories, registration report, projection log',
                            'figures/': 'Before/after comparison figures', 'map.pgm / map.yaml': 'Nav2 occupancy grid'})
         (staging / 'meta.json').write_text(json.dumps(info, ensure_ascii=False, indent=2))
-        if dest.exists():
-            raise FileExistsError(dest)
-        staging.rename(dest)
-        published = True
         if run_dest:
-            run_dest.mkdir()
-            for item in ('est.tum', 'est_online.tum', 'ref.tum', 'gt.tum', 'lag.csv', 'loop_report.json'):
-                if (dest / 'data' / item).is_file():
-                    shutil.copy2(dest / 'data' / item, run_dest / item)
-            run_meta = {k: v for k, v in metadata.items() if k not in ('lag', 'slam_cmd', 'last_error')}
-            run_meta.update(id=run_id, maps=[name], algorithm=info['algorithm'], frame=info['frame'],
-                            source_run=metadata.get('id'), est_source='fastlio_planar_loop',
-                            provenance_note=PROVENANCE[provenance],
-                            slam='fastlio_planar_loop_offline', parent_slam_cmd=metadata.get('slam_cmd'),
-                            input_recording=report.get('input_recording'),
-                            started=time.strftime('%Y-%m-%d %H:%M:%S'), ended=time.strftime('%Y-%m-%d %H:%M:%S'),
-                            duration=info['duration'], length=info['length'], voxels=len(preview), extent=info['extent'])
-            (run_dest / 'run.json').write_text(json.dumps(run_meta, ensure_ascii=False, indent=2))
+            # 两个目录可能分属不同文件系统。先准备运行记录，最后以地图作为发布点。
+            run_dest.parent.mkdir(parents=True, exist_ok=True)
+            run_stage = Path(tempfile.mkdtemp(prefix=f'.{run_id}.', dir=run_dest.parent))
+            try:
+                for item in ('est.tum', 'est_online.tum', 'ref.tum', 'gt.tum', 'lag.csv', 'loop_report.json'):
+                    if (staging / 'data' / item).is_file():
+                        shutil.copy2(staging / 'data' / item, run_stage / item)
+                run_meta = {k: v for k, v in metadata.items() if k not in ('lag', 'slam_cmd', 'last_error')}
+                run_meta.update(id=run_id, maps=[name], algorithm=info['algorithm'], frame=info['frame'],
+                                source_run=metadata.get('id'), est_source='fastlio_planar_loop',
+                                provenance_note=PROVENANCE[provenance], slam='fastlio_planar_loop_offline',
+                                parent_slam_cmd=metadata.get('slam_cmd'), input_recording=report.get('input_recording'),
+                                started=time.strftime('%Y-%m-%d %H:%M:%S'), ended=time.strftime('%Y-%m-%d %H:%M:%S'),
+                                duration=info['duration'], length=info['length'], voxels=len(preview), extent=info['extent'])
+                (run_stage / 'run.json').write_text(json.dumps(run_meta, ensure_ascii=False, indent=2))
+                owner = run_stage.stat()
+                rename_noreplace(run_stage, run_dest)
+                try:
+                    rename_noreplace(staging, dest)
+                except BaseException:
+                    # 仅撤回本次创建的运行，不覆盖同名竞争者。
+                    if os.path.samestat(owner, run_dest.stat(follow_symlinks=False)):
+                        rename_noreplace(run_dest, run_stage)
+                    raise
+            finally:
+                shutil.rmtree(run_stage, ignore_errors=True)
+        else:
+            rename_noreplace(staging, dest)
+        published = True
         mark_recording_used(report.get('input_recording'), name)
         if not quiet:
             print(json.dumps({'map': str(dest), 'run': str(run_dest) if run_dest else None,

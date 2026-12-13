@@ -28,6 +28,7 @@ from fastapi import HTTPException, Request
 from fastapi.responses import Response
 from PIL import Image
 
+from .atomic_rename import rename_noreplace
 from .map_library import NAME_RE
 
 OCCUPIED, UNKNOWN, FREE = 0, 205, 254
@@ -135,30 +136,15 @@ class MapEditor:
 
             stage = self.root / f'.edit_{uuid.uuid4().hex}'
             stage.mkdir()
-            created = False
             try:
                 self._write(stage, folder, info, grid, name, new_name, counts, fix)
-                # Claim the name exclusively (the same way regrid and import do), then move the files in;
-                # map.yaml goes last because the catalog treats it as the publication marker.
-                dest.mkdir()
-                created = True
-                files = sorted((p for p in stage.iterdir()), key=lambda p: p.name == 'map.yaml')
-                for p in files:
-                    os.rename(p, dest / p.name)
-                stage.rmdir()
+                rename_noreplace(stage, dest)
             except FileExistsError:
-                shutil.rmtree(stage, ignore_errors=True)
                 raise EditError('map_exists', 409, name=new_name)
             except OSError as e:
-                shutil.rmtree(stage, ignore_errors=True)
-                if created:
-                    shutil.rmtree(dest, ignore_errors=True)
                 raise EditError('map_edit_failed', 500, reason=str(e))
-            except BaseException:
+            finally:
                 shutil.rmtree(stage, ignore_errors=True)
-                if created:
-                    shutil.rmtree(dest, ignore_errors=True)
-                raise
         return {'name': new_name, 'parent': name, 'changed': counts, 'width': w, 'height': h, **fix}
 
     @staticmethod

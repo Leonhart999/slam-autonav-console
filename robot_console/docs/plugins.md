@@ -2,7 +2,7 @@
 
 Plugins add backend routes, pages and settings to the console without changing its code. This guide describes
 **plugin interface v1** (`api: 1`). A complete, minimal plugin lives in
-[`examples/plugins/hello_console`](../examples/plugins/hello_console). For engineering rules, UI design standards,
+[`plugins/hello_console`](../plugins/hello_console). For engineering rules, UI design standards,
 and release checks, see [`plugin-guidelines.md`](plugin-guidelines.md).
 
 ## Trust model
@@ -24,16 +24,14 @@ There is no sandbox, so installing a plugin means trusting its author. To make t
 
 Plugins shipped with the console live in `plugins/` of this package (installed to
 `share/robot_console/plugins` and listed after `plugins.dirs` unless `plugins.shipped: false`); they also start
-disabled. At the moment these are the **AI assistant** (`plugins/ai_assistant`) and three tools built on open-source
-packages: **Bag converter** (`bag_convert`, rosbags), **Ground segmentation** (`ground_seg`, Patchwork++) and
-**Dynamic object removal** (`dynamic_removal`, DUFOMap); see [Shipped plugins](#shipped-plugins).
+disabled. Only the AI assistant (`ai_assistant`) and the example (`hello_console`) are bundled.
 
 Install plugins from the **Plugin market** tab (see [Plugin market](#plugin-market)), or copy other plugins into a plugin folder (default `~/robot_console_data/plugins`, the first entry of `plugins.dirs` in
 `config/console.yaml`; a plugin there overrides a shipped one with the same id), press *Rescan* on the *Plugins*
 page, enable it, and restart the console:
 
 ```bash
-cp -r examples/plugins/hello_console ~/robot_console_data/plugins/
+cp -r /path/to/your_plugin ~/robot_console_data/plugins/
 ```
 
 | Path (defaults) | Content |
@@ -302,7 +300,7 @@ plain language; the model answers by calling tools and the panel shows each tool
   events incl. `confirm`), `POST chat/confirm` (`{session, id, approve}`), `GET session/{id}`. Tests:
   `tests/test_ai_assistant.py` (fake model servers, no network), `web/tests/ai-markdown.test.mjs`.
 
-## Shipped plugins
+## Optional market plugins
 
 All start disabled: enable them, press **Install packages** (for tools with Python dependencies), restart the console. Forks of the upstream projects
 are kept at github.com/Leonhart999 (rosbags, patchwork-plusplus, dufomap).

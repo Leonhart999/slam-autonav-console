@@ -13,10 +13,11 @@ import os
 from pathlib import Path
 import queue
 import signal
+import subprocess
 import threading
 import time
 import uuid
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import asynccontextmanager, contextmanager, nullcontext
 
 from fastapi import HTTPException
 
@@ -24,6 +25,45 @@ ACTIVE = {'queued', 'running'}
 # Finished records kept on disk; equal to the list size, so every stored record is visible in the UI.
 KEEP_FINISHED = 100
 LOG = logging.getLogger(__name__)
+# Only queued handlers have an owner. Synchronous callers retain their own service locks.
+_worker_job = threading.local()
+
+
+def _signal_group(proc, sig):
+    try:
+        os.killpg(proc.pid, sig)
+    except ProcessLookupError:
+        pass
+
+
+@contextmanager
+def worker_commit():
+    """Serialize a short publication (or cancellation check) with interrupt_all()."""
+    tasks = getattr(_worker_job, 'tasks', None)
+    with tasks._lock if tasks is not None else nullcontext():
+        if tasks is not None and _worker_job.ident in tasks._interrupted:
+            # Not a domain error: don't cache it or continue with another trajectory.
+            raise InterruptedError('Task interrupted')
+        yield tasks
+
+
+def run_worker_process(cmd, *, env, timeout):
+    """Run an isolated file-based worker, tracking it only for durable background jobs."""
+    # Check before spawning; track_process also covers cancellation *during* Popen.
+    with worker_commit() as tasks:
+        track = tasks.track_process if tasks is not None else nullcontext
+    with subprocess.Popen(cmd, cwd='/tmp', env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                          stderr=subprocess.PIPE, text=True, start_new_session=True) as proc, track(proc):
+        try:
+            _, stderr = proc.communicate(timeout=timeout)
+            with worker_commit():
+                return subprocess.CompletedProcess(cmd, proc.returncode, stderr=stderr)
+        except BaseException:
+            # Includes timeout, cancellation and decoding errors. A descendant may
+            # still hold the pipe even when the group leader has already exited.
+            _signal_group(proc, signal.SIGKILL)
+            proc.wait()
+            raise
 
 
 def task_error(reason, status=400):
@@ -80,33 +120,39 @@ class Tasks:
         """Register an active worker subprocess so close() can terminate it before exec/restart."""
         with self._lock:
             self._procs.add(proc)
+            interrupted = getattr(_worker_job, 'ident', None) in self._interrupted
         try:
+            if interrupted:
+                self._terminate_procs((proc,))
             yield proc
         finally:
             with self._lock:
                 self._procs.discard(proc)
 
-    def _terminate_procs(self):
+    def _terminate_procs(self, procs=None):
+        if procs is None:
+            with self._lock:
+                procs = tuple(self._procs)
+        # interrupt_all() dispatches asynchronously: don't signal a stale snapshot
+        # after the worker has unregistered and the OS could have reused its pid.
         with self._lock:
-            procs = list(self._procs)
+            for proc in procs:
+                if proc in self._procs:
+                    _signal_group(proc, signal.SIGTERM)
+        deadline = time.monotonic() + 3
         for proc in procs:
             try:
-                if proc.poll() is None:
-                    os.killpg(proc.pid, signal.SIGTERM)
-            except OSError:
+                proc.wait(timeout=max(0, deadline - time.monotonic()))
+            except subprocess.TimeoutExpired:
                 pass
-        for proc in procs:
+            # The leader may have exited while its children still hold the pipes.
+            with self._lock:
+                if proc in self._procs:
+                    _signal_group(proc, signal.SIGKILL)
             try:
-                proc.wait(timeout=3)
-            except Exception:
-                try:
-                    os.killpg(proc.pid, signal.SIGKILL)
-                except OSError:
-                    pass
-                try:
-                    proc.wait(timeout=1)
-                except Exception:
-                    pass
+                proc.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                LOG.warning('Worker %s has not exited after SIGKILL', proc.pid)
 
     def _write(self, job):
         self.root.mkdir(parents=True, exist_ok=True)
@@ -177,33 +223,38 @@ class Tasks:
                             self._interrupted.discard(ident)
                             continue
                         self._update(job, state='running', phase='reading')
-                    result = handler(job['target'], copy.deepcopy(job['params']),
-                                     lambda phase: self._update(job, phase=phase))
+                    _worker_job.tasks, _worker_job.ident = self, ident
+                    try:
+                        result = handler(job['target'], copy.deepcopy(job['params']),
+                                         lambda phase: self._update(job, phase=phase))
+                    finally:
+                        del _worker_job.tasks, _worker_job.ident
+                    path = self.root / (ident + '.result.json')
+                    serialized = json.dumps(result, ensure_ascii=False, allow_nan=False)
                     with self._lock:
                         if ident in self._interrupted:
                             self._interrupted.discard(ident)
                             self._update(job, state='interrupted', phase='interrupted', finished=time.time(),
                                          error={'code': 'task_interrupted', 'params': {}})
-                            continue
-                    path = self.root / (ident + '.result.json')
-                    tmp = path.with_suffix('.tmp')
-                    tmp.write_text(json.dumps(result, ensure_ascii=False, allow_nan=False), encoding='utf-8')
-                    os.replace(tmp, path)
-                    self._update(job, state='succeeded', phase='done', finished=time.time())
+                        else:
+                            tmp = path.with_suffix('.tmp')
+                            tmp.write_text(serialized, encoding='utf-8')
+                            os.replace(tmp, path)
+                            self._update(job, state='succeeded', phase='done', finished=time.time())
             except Exception as exc:
-                with self._lock:
-                    was_interrupted = ident in self._interrupted
-                    self._interrupted.discard(ident)
                 try:
-                    if was_interrupted:
-                        self._update(job, state='interrupted', phase='interrupted', finished=time.time(),
-                                     error={'code': 'task_interrupted', 'params': {}})
-                    else:
-                        detail = getattr(exc, 'detail', None)
-                        if not isinstance(detail, dict) or not isinstance(detail.get('code'), str):
-                            code = getattr(exc, 'code', 'task_failed')
-                            detail = {'code': code, 'params': getattr(exc, 'params', {'reason': str(exc)})}
-                        self._update(job, state='failed', phase='failed', error=detail, finished=time.time())
+                    with self._lock:
+                        was_interrupted = ident in self._interrupted
+                        self._interrupted.discard(ident)
+                        if was_interrupted:
+                            self._update(job, state='interrupted', phase='interrupted', finished=time.time(),
+                                         error={'code': 'task_interrupted', 'params': {}})
+                        else:
+                            detail = getattr(exc, 'detail', None)
+                            if not isinstance(detail, dict) or not isinstance(detail.get('code'), str):
+                                code = getattr(exc, 'code', 'task_failed')
+                                detail = {'code': code, 'params': getattr(exc, 'params', {'reason': str(exc)})}
+                            self._update(job, state='failed', phase='failed', error=detail, finished=time.time())
                 except OSError:
                     # Keep the worker available even if persisting the failure also fails.
                     # The durable running record will become interrupted on the next start.
@@ -288,47 +339,50 @@ class Tasks:
                     LOG.warning('Cannot delete task record %s', job['id'], exc_info=True)
         return removed, failed
 
-    def interrupt_all(self):
-        """Interrupt queued and running background tasks without closing the worker pool."""
+    def _interrupt_jobs_locked(self):
         interrupted = []
-        with self._lock:
-            for job in self._jobs.values():
-                if job['state'] == 'queued':
-                    job.update(state='interrupted', phase='interrupted', finished=time.time(),
-                               error={'code': 'task_interrupted', 'params': {}})
-                    try:
-                        self._write(job)
-                    except OSError:
-                        LOG.warning('Cannot persist interrupted task %s', job['id'], exc_info=True)
-                    interrupted.append(job['id'])
-                elif job['state'] == 'running':
-                    self._interrupted.add(job['id'])
-                    interrupted.append(job['id'])
-            has_procs = bool(self._procs)
-        if has_procs:
-            threading.Thread(target=self._terminate_procs, daemon=True).start()
+        for job in self._jobs.values():
+            if job['state'] == 'queued':
+                try:
+                    self._update(job, state='interrupted', phase='interrupted', finished=time.time(),
+                                 error={'code': 'task_interrupted', 'params': {}})
+                except OSError:
+                    LOG.warning('Cannot persist interrupted task %s', job['id'], exc_info=True)
+                interrupted.append(job['id'])
+            elif job['state'] == 'running':
+                self._interrupted.add(job['id'])
+                interrupted.append(job['id'])
         return interrupted
 
-    def close(self, wait=False, terminate=False):
+    def interrupt_all(self):
+        """Interrupt queued and running background tasks without closing the worker pool."""
         with self._lock:
-            self._closed = True
-            for _ in self._threads:
-                self._queue.put(None)
+            interrupted = self._interrupt_jobs_locked()
+            procs = tuple(self._procs)
+        if procs:
+            threading.Thread(target=self._terminate_procs, args=(procs,), daemon=True).start()
+        return interrupted
+
+    def close(self, wait=False, terminate=False, *, interrupt=False):
+        with self._lock:
+            if terminate or interrupt:
+                self._interrupt_jobs_locked()
+            if not self._closed:
+                self._closed = True
+                for _ in self._threads:
+                    self._queue.put(None)
+            procs = tuple(self._procs) if interrupt else ()
         if terminate:
             self._terminate_procs()
+        elif procs:
+            threading.Thread(target=self._terminate_procs, args=(procs,), daemon=True).start()
         if wait:
             for thread in self._threads:
                 thread.join(timeout=5 if terminate else None)
-            # An interrupted in-flight job on disk must not stay 'running' across a clean restart
-            with self._lock:
-                for job in self._jobs.values():
-                    if job['state'] in ACTIVE:
-                        job.update(state='interrupted', phase='interrupted', finished=time.time(),
-                                   error={'code': 'task_interrupted', 'params': {}})
-                        try:
-                            self._write(job)
-                        except OSError:
-                            LOG.warning('Cannot persist interrupted task %s', job['id'], exc_info=True)
+                if thread.is_alive():
+                    # Only the worker can confirm exit and release its resource. A running
+                    # record left by a hard restart is recovered on the next startup.
+                    LOG.warning('Task thread %s has not stopped', thread.name)
 
 
 def tasks_for(app, cfg):
@@ -368,6 +422,6 @@ def tasks_for(app, cfg):
             try:
                 yield state
             finally:
-                tasks.close()
+                tasks.close(interrupt=True)
     app.router.lifespan_context = lifespan
     return tasks

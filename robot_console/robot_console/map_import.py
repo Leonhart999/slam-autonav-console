@@ -13,6 +13,7 @@ import yaml
 from PIL import Image
 
 from .map_library import write_xyz_pcd
+from .atomic_rename import rename_noreplace
 
 IMPORT_NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,48}$')
 MIB = 1024 * 1024
@@ -109,7 +110,7 @@ def read_cloud(path, *, max_binary_xyz_points=MAX_CLOUD_POINTS):
 
 def import_navigation(root, name, yaml_path, image_path, image_filename, cloud_path=None, preset=None,
                       auto_grid=None):
-    """Normalize uploads; publish map.yaml (2D) or meta.json (cloud-only) last.
+    """在隐藏目录中生成完整地图，再一次性发布。
 
     auto_grid: for a cloud without a YAML/image pair, callable(cloud, out_dir, (dx, dy)) that projects the cloud
     into out_dir/map.pgm + map.yaml and returns the projection record (map_regrid.run_worker). The map then has a
@@ -126,7 +127,6 @@ def import_navigation(root, name, yaml_path, image_path, image_filename, cloud_p
     dest = root / name
     if dest.exists() or (root / (name + '.yaml')).exists():
         raise MapImportError('import_exists', name=name)
-    published = False
     try:
         grid = None
         files = {}
@@ -222,26 +222,16 @@ def import_navigation(root, name, yaml_path, image_path, image_filename, cloud_p
             if cloud_path is not None:
                 meta['files'].update({'map.pcd': 'Imported XYZ cloud', 'map_voxel.pcd': 'Sampled cloud preview'})
             (stage / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
-            # mkdir 是互斥点：和保存地图并发时也不会替换另一个任务新建的目录。
+            # 同一文件系统内原子地发布完整目录；同名并发保存不能覆盖先发布的地图。
             try:
-                dest.mkdir()
+                rename_noreplace(stage, dest)
             except FileExistsError:
                 raise MapImportError('import_exists', name=name)
-            published = True
-            marker = 'map.yaml' if (stage / 'map.yaml').exists() else 'meta.json'
-            for file in stage.iterdir():
-                if file.name != marker:
-                    os.rename(file, dest / file.name)
-            os.rename(stage / marker, dest / marker)
         return {'name': name, 'has_cloud': cloud_path is not None, 'has_solid': False, 'preset': preset,
                 'grid': {k: v for k, v in grid.items() if k != 'size_m'} if grid is not None else None,
                 'auto_grid': auto}
     except MapImportError:
-        if published:
-            shutil.rmtree(dest, ignore_errors=True)
         raise
     except (OSError, ValueError, TypeError, KeyError, OverflowError, RecursionError,
             Image.DecompressionBombError, yaml.YAMLError) as exc:
-        if published:
-            shutil.rmtree(dest, ignore_errors=True)
         raise MapImportError('import_invalid', reason=str(exc)) from exc

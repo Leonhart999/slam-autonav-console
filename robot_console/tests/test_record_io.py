@@ -85,6 +85,75 @@ class BackgroundRecordingTests(unittest.TestCase):
         with self.assertRaises(IsADirectoryError):
             result.result(timeout=3)
 
+        (self.root / run / 'run.json.tmp').rmdir()
+        self.rec.add_map('candidate', run).result(timeout=3)
+        self.rec.end()
+        self.rec.add_map('candidate', run).result(timeout=3)
+        self.assertEqual(json.loads((self.root / run / 'run.json').read_text())['maps'], ['candidate'])
+
+    def test_cancelled_job_releases_backlog_and_writer_continues(self):
+        io = self.rec._io
+        io.max_bytes = 1
+        entered, resume, called = threading.Event(), threading.Event(), threading.Event()
+
+        def stall():
+            entered.set()
+            resume.wait(3)
+
+        running = io.submit('', stall)
+        try:
+            self.assertTrue(entered.wait(2))
+            self.assertFalse(running.cancel())
+            pending = io.submit('', called.set, size=1)
+            self.assertTrue(pending.cancel())
+        finally:
+            resume.set()
+        io.submit('', lambda: None).result(timeout=3)
+        self.assertFalse(called.is_set())
+        self.assertEqual(io.submit('', lambda: 42, size=1).result(timeout=3), 42)
+        self.assertFalse(self.log.warnings)
+
+    def test_failed_current_replacement_does_not_publish_glim_metadata(self):
+        run = self.start()
+        self.rec.flush()
+        folder = self.root / run
+        online = (folder / 'est.tum').read_text()
+        (folder / 'est.tum.tmp').mkdir()
+        changed = self.rec.replace_est(run, ['optimized\n'], 'GLIM', {'glim_submaps': 3})
+        with self.assertRaises(IsADirectoryError):
+            changed.result(timeout=3)
+        self.rec.end()
+        self.rec.flush()
+        info = json.loads((folder / 'run.json').read_text())
+        self.assertEqual((folder / 'est.tum').read_text(), online)
+        self.assertFalse((folder / 'est_online.tum').exists())
+        self.assertNotIn('est_online', info['files'])
+        self.assertNotIn('est_source', info)
+        self.assertNotIn('glim_submaps', info)
+        self.assertIn('recording_error', info)
+
+    def test_queued_end_keeps_confirmed_replacement_only_on_its_own_run(self):
+        run = self.start()
+        resume = threading.Event()
+        self.rec._io.submit('', resume.wait, 3)
+        try:
+            changed = self.rec.replace_est(run, ['optimized\n'], 'GLIM', {'glim_submaps': 3})
+            linked = self.rec.add_map('candidate', run)
+            self.rec.end()
+            other = self.start()
+        finally:
+            resume.set()
+        self.assertTrue(changed.result(timeout=3))
+        linked.result(timeout=3)
+        self.rec.flush()
+        info = json.loads((self.root / run / 'run.json').read_text())
+        self.assertTrue(info['ended'])
+        self.assertEqual(info['est_source'], 'GLIM')
+        self.assertEqual(info['glim_submaps'], 3)
+        self.assertIn('est_online', info['files'])
+        self.assertEqual(info['maps'], ['candidate'])
+        self.assertNotIn('est_source', json.loads((self.root / other / 'run.json').read_text()))
+
     def test_export_captures_only_preceding_samples(self):
         run = self.start()
         self.rec.update(force=True, length=1)

@@ -3,9 +3,9 @@
 # the staged tree is exported to a temp dir, so other sessions' uncommitted work cannot make it pass or fail.
 #
 # Stages (one PASS/FAIL/SKIP line each):
-#   python  py_compile of every robot_console/*.py and tests/*.py      (always)
-#   tests   pytest on tests/ in the console venv                       (when a .py or config file is staged)
-#   web     vue-tsc -b + vite build of web/, reusing web/node_modules  (when a web/ file is staged)
+#   python  check Python syntax in robot_console/, plugins/, tests/, tools/ and install/ (always)
+#   tests   pytest on tests/ in the console venv                       (when Python, config or plugin files change)
+#   web     Node unit tests + vue-tsc -b + vite build, reusing web/node_modules (for frontend changes)
 #   i18n    tools/check_i18n.py: keys in both locales, backend error codes translated
 #                                                                      (when web/ or robot_console/*.py is staged)
 #
@@ -39,8 +39,8 @@ git -C "$CONSOLE_DIR" diff --cached --relative --no-renames --name-only -z -- . 
 need_tests=$ALL; need_web=$ALL; need_i18n_backend=$ALL; count=0
 while IFS= read -r -d '' path; do
     ((count+=1))
-    case "$path" in *.py|config/*|tests/*) need_tests=1;; esac
-    case "$path" in web/*) need_web=1;; esac
+    case "$path" in *.py|config/*|tests/*|plugins/*) need_tests=1;; esac
+    case "$path" in web/*|plugins/ai_assistant/web/*) need_web=1;; esac
     case "$path" in robot_console/*.py) need_i18n_backend=1;; esac
 done < "$tmp/paths"
 
@@ -58,27 +58,30 @@ result() {  # result NAME STATUS DETAIL
 
 echo "robot_console pre-commit check ($count staged files)"
 
-# --- python: syntax of every module and test
+# --- python: syntax of packages, plugins and tools without importing them
 out=$(cd "$package" && python3 - <<'EOF' 2>&1
-import glob, py_compile, sys
+from pathlib import Path
+import sys
+
 bad = 0
-for pattern in ('robot_console/*.py', 'tests/*.py'):
-    files = sorted(glob.glob(pattern))
-    if not files:
-        sys.exit(f'No staged files match {pattern}')
-    for f in files:
+for directory in ('robot_console', 'plugins', 'tests', 'tools', 'install'):
+    paths = sorted(Path(directory).rglob('*.py'))
+    if directory in ('robot_console', 'tests') and not paths:
+        sys.exit(f'No staged Python files in {directory}')
+    for path in paths:
         try:
-            py_compile.compile(f, doraise=True)
-        except py_compile.PyCompileError as e:
-            print(e.msg); bad += 1
-sys.exit(1 if bad else 0)
+            compile(path.read_bytes(), str(path), 'exec')
+        except (OSError, SyntaxError, ValueError) as exc:
+            print(exc)
+            bad += 1
+sys.exit(bool(bad))
 EOF
 )
-if [ $? -eq 0 ]; then result python PASS "py_compile"; else result python FAIL "py_compile"; echo "$out" | sed 's/^/         /'; fi
+if [ $? -eq 0 ]; then result python PASS "Python syntax"; else result python FAIL "Python syntax"; printf '%s\n' "$out"; fi
 
 # --- tests: pytest in the console venv (fastapi, uvicorn). ament_index_python comes from ROS.
 if [ "$need_tests" -eq 0 ]; then
-    result tests SKIP "no .py/config staged"
+    result tests SKIP "no Python, config or plugin changes staged"
 elif [ ! -d "$package/tests" ]; then
     result tests FAIL "staged tree is missing tests/"
 else
@@ -94,7 +97,7 @@ else
     fi
 fi
 
-# --- web: type check and build with the existing node_modules
+# --- web: unit tests, type check and build with the existing node_modules
 if [ "$need_web" -eq 0 ]; then
     result web SKIP "no web/ file staged"
 elif [ ! -d "$WEB_NODE_MODULES" ]; then
@@ -102,11 +105,11 @@ elif [ ! -d "$WEB_NODE_MODULES" ]; then
 else
     export PATH="$HOME/opt/node/bin:$PATH"
     if out=$({ cd "$package/web" && ln -sT "$WEB_NODE_MODULES" node_modules &&
-               node_modules/.bin/vue-tsc -b && node_modules/.bin/vite build --outDir "$tmp/dist" --emptyOutDir --logLevel error; } 2>&1); then
-        result web PASS "vue-tsc -b + vite build"
+               npm test && node_modules/.bin/vue-tsc -b && node_modules/.bin/vite build --outDir "$tmp/dist" --emptyOutDir --logLevel error; } 2>&1); then
+        result web PASS "npm test + vue-tsc -b + vite build"
     else
-        result web FAIL "vue-tsc -b + vite build"
-        grep -E 'error|Error' <<< "$out" | head -20 | sed 's/^/         /'
+        result web FAIL "npm test + vue-tsc -b + vite build"
+        printf '%s\n' "$out" | tail -40
     fi
 fi
 

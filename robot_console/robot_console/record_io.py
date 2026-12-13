@@ -47,6 +47,12 @@ def replace_estimate_file(directory, lines):
                 pass
 
 
+def apply_estimate_info(directory, info, fields):
+    info.update(fields)
+    if os.path.isfile(os.path.join(directory, 'est_online.tum')):
+        info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
+
+
 def replace_est_files(directory, lines, fields):
     if not os.path.isdir(directory):
         return False
@@ -54,8 +60,7 @@ def replace_est_files(directory, lines, fields):
     path = os.path.join(directory, 'run.json')
     with open(path, encoding='utf-8') as f:
         info = json.load(f)
-    info.update(fields)
-    info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
+    apply_estimate_info(directory, info, fields)
     with open(path + '.tmp', 'w', encoding='utf-8') as f:
         json.dump(info, f, ensure_ascii=False, indent=2)
     os.replace(path + '.tmp', path)
@@ -72,6 +77,7 @@ class RecordIO:
         self.errors = {}
         self._queue = queue.SimpleQueue()
         self._files = set()
+        self._estimates = {}  # writer-only: successful replacements until the run's final snapshot
         self._closed = False
         self._thread = threading.Thread(target=self._run, name='run-writer', daemon=True)
         self._thread.start()
@@ -81,7 +87,8 @@ class RecordIO:
             first = directory not in self.errors
             self.errors[directory] = reason
         if first:
-            self.log.warn(f'运行记录不完整 {directory}：{reason}')
+            warn = getattr(self.log, 'warning', None) or self.log.warn
+            warn(f'运行记录不完整 {directory}：{reason}')
 
     def submit(self, directory, fn, *args, size=0, recording=True):
         future = Future()
@@ -108,6 +115,8 @@ class RecordIO:
                 break
             directory, fn, args, size, recording, future = job
             try:
+                if not future.set_running_or_notify_cancel():
+                    continue
                 future.set_result(fn(*args))
             except Exception as exc:
                 if recording:
@@ -130,10 +139,28 @@ class RecordIO:
     def open(self, path):
         return QueuedFile(self, path)
 
+    def replace_current_est(self, directory, lines, fields, info):
+        lines, fields, info = list(lines), copy.deepcopy(fields), copy.deepcopy(info)
+
+        def replace():
+            if not os.path.isdir(directory):
+                return False
+            replace_estimate_file(directory, lines)
+            # Even end() may already be queued. Only the writer knows which estimate won.
+            self._estimates[directory] = fields
+            self._metadata(directory, info)
+            return True
+
+        return self.submit(directory, replace)
+
     def metadata(self, directory, info):
         return self.submit(directory, self._metadata, directory, copy.deepcopy(info))
 
     def _metadata(self, directory, info):
+        if directory in self._estimates:
+            apply_estimate_info(directory, info, self._estimates[directory])
+            if info.get('ended'):
+                del self._estimates[directory]
         with self._lock:
             error = self.errors.get(directory)
         if error:

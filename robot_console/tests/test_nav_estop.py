@@ -41,8 +41,6 @@ def test_cancel_between_goals_finishes_without_sending_next(tmp_path):
     nav.cancel_goal.assert_not_called()
 
 
-
-
 def test_estop_gate_blocks_new_mission_until_repeated_requests_release(tmp_path):
     node = SimpleNamespace(create_subscription=Mock(), create_timer=Mock(), sim_now=lambda: None)
     nav = SimpleNamespace(send_goal=Mock(), cancel_goal=Mock())
@@ -62,20 +60,7 @@ def test_estop_gate_blocks_new_mission_until_repeated_requests_release(tmp_path)
     nav.send_goal.assert_called_once()
 
 
-def test_estop_request_does_not_wait_for_archive_lock(tmp_path):
-    node = SimpleNamespace(create_subscription=Mock(), create_timer=Mock(), sim_now=lambda: None)
-    nav = SimpleNamespace(send_goal=Mock(), cancel_goal=Mock())
-    mission = NavMission(node, nav, {'runs_dir': str(tmp_path)})
-    mission.lock.acquire()
-    try:
-        ticket = mission.request_estop()
-    finally:
-        mission.lock.release()
-    assert ticket == 1
-    mission.finish_estop(ticket)
-
-    import threading
-
+def test_cancel_before_executor_dispatch_does_not_send_ros_goal():
     executor = SimpleNamespace(create_task=Mock())
     nav = NavigationData.__new__(NavigationData)
     nav.node = SimpleNamespace(executor=executor)

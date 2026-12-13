@@ -178,7 +178,8 @@ class RunRecorder:
             return add_map_file(directory, name)
         self.commit()             # saving a map always keeps the run
         if self.run_id is not None:
-            self._info['maps'].append(name)
+            if name not in self._info['maps']:
+                self._info['maps'].append(name)
             return self._write(raise_on_error=True)
 
     def end(self, **fields):
@@ -212,17 +213,13 @@ class RunRecorder:
         fields = {'est_source': source, **(extra or {})}
         if self._io:
             from .record_io import replace_est_files
-            result = self._io.submit(d, replace_est_files, d, list(lines), fields)
             if current:
-                self._info.update(fields)
-                self._info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
-                self._write()
-            return result
-        from .record_io import replace_estimate_file
+                return self._io.replace_current_est(d, lines, fields, self._info)
+            return self._io.submit(d, replace_est_files, d, list(lines), fields)
+        from .record_io import apply_estimate_info, replace_estimate_file
         replace_estimate_file(d, lines)
         if current:
-            self._info.update(fields)
-            self._info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
+            apply_estimate_info(d, self._info, fields)
             self._write()
         else:
             path = os.path.join(d, 'run.json')
@@ -231,8 +228,7 @@ class RunRecorder:
                     info = json.load(f)
             except (OSError, ValueError):
                 info = {'id': run_id}
-            info.update(fields)
-            info.setdefault('files', {})['est_online'] = 'est_online.tum (online odometry)'
+            apply_estimate_info(d, info, fields)
             with open(path + '.tmp', 'w', encoding='utf-8') as f:
                 json.dump(info, f, ensure_ascii=False, indent=2)
             os.replace(path + '.tmp', path)

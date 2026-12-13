@@ -25,6 +25,7 @@ profile was made for. Profiles cannot change while a playback runs (the adapter 
 """
 import asyncio
 import copy
+import hashlib
 import json
 import math
 import os
@@ -385,10 +386,20 @@ class SensorProfiles:
         if not name:
             return None
         profile = self.pb.profiles[name]
+        # 同一型号的传感器在不同录制中可能改变频率、点数或线数。
+        path = Path(bag['path'])
+        parts = []
+        for part in sorted(path.iterdir()):
+            if part.name == 'metadata.yaml' or part.suffix in ('.db3', '.mcap'):
+                stat = part.stat()
+                parts.append((part.name, stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns))
+        key = json.dumps([str(path.resolve()), parts, profile], sort_keys=True, default=str)
+        signature = hashlib.sha256(key.encode()).hexdigest()
         cached = store.get(name)
-        if cached and cached.get('profile_updated') == profile.get('updated'):
+        if cached and cached.get('source_signature') == signature:
             return cached
         facts = measure_facts(bag, profile, self._probe(bag, wait=True))
+        facts['source_signature'] = signature
         store.set(name, facts)
         return facts
 

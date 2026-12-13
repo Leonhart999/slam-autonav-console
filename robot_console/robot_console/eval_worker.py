@@ -86,6 +86,7 @@ def evaluate(job):
     except Exception as e:      # Too short for one delta: keep APE, report why RPE is missing
         out['rpe_error'] = f'{type(e).__name__}: {e}'
     out['series'] = series
+    out['source_signature'] = job.get('source_signature')
     tmp = job['out'] + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False)

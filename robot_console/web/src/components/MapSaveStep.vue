@@ -126,6 +126,9 @@ const previewUrl = computed(() =>
         <span v-if="job.result.run_error" class="bad">
           {{ t('mapping.save.runLinkFailed', { run: job.result.run, reason: job.result.run_error }) }}
         </span>
+        <span v-if="job.result.scan_error" class="bad">
+          {{ t('mapping.save.scanLinkFailed', { reason: job.result.scan_error }) }}
+        </span>
       </div>
     </div>
     <p v-if="job.state === 'failed'" class="note bad">

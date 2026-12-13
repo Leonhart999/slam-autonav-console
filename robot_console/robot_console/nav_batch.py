@@ -20,9 +20,11 @@ from pathlib import Path
 
 from fastapi import Body, HTTPException
 
+from .nav_mission import NavMissionEstopError
 from .nav_eval import nav_metrics
 from .navigation import NavigationError
-from .process_manager import StackClosing, StackRunning, _group_alive
+from .experiments import Aborted, BatchGate, RunFailed, checkpoint
+from .process_manager import StackClosing, StackRunning
 
 NAV_BATCH_RE = re.compile(r'^nav_batch_[0-9_]{8,40}$')
 SET_POSE_RE = re.compile(r'^/world/[^/]+/set_pose$')
@@ -33,16 +35,6 @@ class NavBatchError(Exception):
     def __init__(self, code, status=400, **params):
         super().__init__(code)
         self.code, self.status, self.params = code, status, params
-
-
-class _Aborted(Exception):
-    pass
-
-
-class _RunFailed(Exception):
-    def __init__(self, code, **params):
-        super().__init__(code)
-        self.code, self.params = code, params
 
 
 def _mean_std(vals):
@@ -110,7 +102,7 @@ def summarize_nav_runs(runs):
 
 
 class NavBatchRunner:
-    def __init__(self, cfg, node, procs, nav_maps, navdata, mission, helpers):
+    def __init__(self, cfg, node, procs, nav_maps, navdata, mission, helpers, *, gate=None):
         nb = cfg.get('nav_batch') or {}
         b = cfg.get('batch') or {}
         self.cfg = cfg
@@ -125,6 +117,8 @@ class NavBatchRunner:
         self.max_runs = int(nb.get('max_runs', b.get('max_runs', 20)))
         self.ready_timeout = float(nb.get('ready_timeout', b.get('ready_timeout', 120)))
         self.lock = threading.Lock()
+        self.gate = gate or BatchGate()
+        self.abort_reason = None
         self.abort_evt = threading.Event()
         self.thread = None
         self.batch = None
@@ -184,6 +178,13 @@ class NavBatchRunner:
             raise NavBatchError('batch_not_found', 404, id=batch_id)
 
     def start(self, map_name, variant, localizer, goals_raw, n, speed_scale=1.0):
+        with self.gate.reserve(self, NavBatchError):
+            self._prepare(map_name, variant, localizer, goals_raw, n, speed_scale)
+        return self.status()
+
+    def _prepare(self, map_name, variant, localizer, goals_raw, n, speed_scale):
+        if not isinstance(map_name, str):
+            raise NavBatchError('invalid_map_name', 400, name=str(map_name))
         try:
             asset = self.nav_maps.assets(map_name)
         except NavigationError as e:
@@ -194,8 +195,10 @@ class NavBatchRunner:
 
         variants = self.h['variants']()
         variant = variant or self.h['default_variant']
-        if variant not in variants:
+        if not isinstance(variant, str) or variant not in variants:
             raise NavBatchError('navigation_variant_unknown', 400, name=str(variant))
+        if not isinstance(localizer, str):
+            raise NavBatchError('navigation_localizer_unknown', 400, name=str(localizer))
         localizer = (localizer or 'amcl').strip().lower()
         if localizer not in ('amcl', 'gt'):
             raise NavBatchError('navigation_localizer_unknown', 400, name=str(localizer))
@@ -203,7 +206,7 @@ class NavBatchRunner:
         if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= self.max_runs:
             raise NavBatchError('batch_invalid', 400, field='n', value=str(n))
         lo, hi = self.h['scale_range']
-        if not isinstance(speed_scale, (int, float)) or isinstance(speed_scale, bool) or not (lo <= float(speed_scale) <= hi):
+        if not isinstance(speed_scale, (int, float)) or isinstance(speed_scale, bool) or not (lo <= speed_scale <= hi):
             raise NavBatchError('navigation_speed_invalid', 400, lo=lo, hi=hi)
         speed_scale = round(float(speed_scale), 2)
 
@@ -211,7 +214,7 @@ class NavBatchRunner:
         if t_old is not None and t_old.is_alive() and (self.batch or {}).get('state') != 'running':
             t_old.join(timeout=2.0)
         with self.lock:
-            if self.running() or self.h['mapping_batch_running']():
+            if self.running():
                 raise NavBatchError('batch_running', 409, id=(self.batch or {}).get('id', 'batch'))
             busy = self.h['other_busy']()
             if busy:
@@ -221,7 +224,6 @@ class NavBatchRunner:
             batch_id, k = f'nav_batch_{stamp}', 2
             while (self.runs_dir / batch_id).exists():
                 batch_id, k = f'nav_batch_{stamp}_{k}', k + 1
-            self.abort_evt.clear()
             self.batch = {
                 'id': batch_id, 'type': 'batch_navigation',
                 'created': time.strftime('%Y-%m-%d %H:%M:%S'), 'ended': None, 'state': 'running',
@@ -237,21 +239,16 @@ class NavBatchRunner:
             except OSError as e:
                 self.batch = None
                 raise NavBatchError('batch_failed', 500, reason=str(e))
-            self._write()
             self._asset = asset
             self._params_src = variants[variant]
             self._goals = goals
-            self.thread = threading.Thread(target=self._main, daemon=True)
-            self.thread.start()
-        return self.status()
+            self.gate.launch(self, NavBatchError)
 
     def abort(self, reason='canceled'):
-        if self.running():
-            with self.lock:
-                self.batch['reason'] = reason
-            self.abort_evt.set()
-            return True
-        return False
+        return self.gate.abort(self, reason)
+
+    def _check(self, delay=0):
+        checkpoint(self.abort_evt, delay)
 
     # ---------------- internal helpers ----------------
 
@@ -269,13 +266,12 @@ class NavBatchRunner:
     def _wait(self, cond, timeout, fail_code):
         end = time.monotonic() + timeout
         while True:
-            if self.abort_evt.is_set():
-                raise _Aborted()
+            self._check()
             if cond():
                 return
             if time.monotonic() > end:
-                raise _RunFailed(fail_code, seconds=int(timeout))
-            time.sleep(POLL)
+                raise RunFailed(fail_code, seconds=int(timeout))
+            self._check(POLL)
 
     def _topic_live(self, name):
         snap = self.node.snapshot()
@@ -285,9 +281,7 @@ class NavBatchRunner:
 
     def _alive(self, name):
         s = self.procs.get(name)
-        if s is None or s.proc is None:
-            return False
-        return s.proc.poll() is None or _group_alive(s.proc.pid)
+        return s is not None and s.state() in ('running', 'stopping')
 
     def _stop_stack(self, name):
         s = self.procs.get(name)
@@ -296,9 +290,13 @@ class NavBatchRunner:
 
     def _cleanup(self):
         self._phase('stopping')
-        self.mission.stop()
-        self._stop_stack(self.nav)
-        self._stop_stack(self.sim)
+        try:
+            self.mission.stop()
+        finally:
+            try:
+                self._stop_stack(self.nav)
+            finally:
+                self._stop_stack(self.sim)
         end = time.monotonic() + 30
         while time.monotonic() < end:
             left = [n for n in (self.nav, self.sim) if self._alive(n)]
@@ -311,36 +309,36 @@ class NavBatchRunner:
         self._phase('start_sim')
         sim_args = list(self.presets[preset]['args'].get(self.sim, []))
         try:
-            self.procs.start(self.sim, sim_args, preset, 'navigation')
+            self._check()
+            self.procs.start(self.sim, sim_args, preset, 'navigation', before_launch=self._check)
         except StackClosing:
             if self.abort_evt.is_set():
-                raise _Aborted()
-            raise _RunFailed('start_failed', name=self.sim, reason='console is restarting')
+                raise Aborted()
+            raise RunFailed('start_failed', name=self.sim, reason='console is restarting')
         except StackRunning as e:
-            raise _RunFailed('stack_running', name=e.name)
+            raise RunFailed('stack_running', name=e.name)
         except OSError as e:
-            raise _RunFailed('start_failed', name=self.sim, reason=str(e))
+            raise RunFailed('start_failed', name=self.sim, reason=str(e))
 
         self._phase('wait_sim')
         self._wait(lambda: self._topic_live(self.gt_topic), self.ready_timeout, 'sim_not_ready')
 
         self._phase('start_nav')
-        nav_args = [f"map:={asset['_yaml']}", *self.h['prepare_params'](self._params_src, speed_scale),
-                    f'localizer:={localizer}']
+        nav_args = [f"map:={asset['_yaml']}", f'params_file:={self._params_src}',
+                    f'localizer:={localizer}', f'console_speed_scale:={speed_scale}']
         if localizer == 'gt' and origin:
             nav_args += [f'start_x:={origin[0]}', f'start_y:={origin[1]}', f'start_yaw:={origin[2]}']
         try:
-            self.procs.start(self.nav, nav_args, preset, 'navigation')
+            self._check()
+            self.procs.start(self.nav, nav_args, preset, 'navigation', before_launch=self._check)
         except StackClosing:
             if self.abort_evt.is_set():
-                raise _Aborted()
-            raise _RunFailed('start_failed', name=self.nav, reason='console is restarting')
+                raise Aborted()
+            raise RunFailed('start_failed', name=self.nav, reason='console is restarting')
         except StackRunning as e:
-            raise _RunFailed('stack_running', name=e.name)
+            raise RunFailed('stack_running', name=e.name)
         except OSError as e:
-            raise _RunFailed('start_failed', name=self.nav, reason=str(e))
-        self.h['set_active_run'](variant, self._params_src, localizer)
-        self.navdata.reset(enabled=True)
+            raise RunFailed('start_failed', name=self.nav, reason=str(e))
 
         self._phase('wait_nav')
         def nav_ready():
@@ -348,13 +346,13 @@ class NavBatchRunner:
             return (snap['tf_ok'] and (snap['age'] is None or snap['age'] <= 0.5)
                     and self._topic_live('/scan') and self.navdata.nav2_active())
         self._wait(nav_ready, self.ready_timeout, 'nav_not_ready')
-        time.sleep(1.0)
+        self._check(1.0)
 
     def _restart_all(self, preset, asset, variant, localizer, speed_scale, origin):
         left = self._cleanup()
         if left:
-            raise _RunFailed('leftover_processes', leftover=', '.join(left))
-        time.sleep(1.5)
+            raise RunFailed('leftover_processes', leftover=', '.join(left))
+        self._check(1.5)
         self._start_sim_and_nav(preset, asset, variant, localizer, speed_scale, origin)
 
     def _fast_reset(self, spawn, origin, localizer):
@@ -366,8 +364,9 @@ class NavBatchRunner:
         if s_proc is None or s_proc.state() != 'running' or n_proc is None or n_proc.state() != 'running':
             return False
 
+        self._check()
         self.node.stop_motion(0.4)
-        time.sleep(0.4)
+        self._check(0.4)
 
         sx, sy, sz, sr, sp, syaw = spawn['pose']
         qx, qy, qz, qw = _euler_to_quat(sr, sp, syaw)
@@ -392,12 +391,12 @@ class NavBatchRunner:
         gt_ok = False
         while time.monotonic() < end:
             if self.abort_evt.is_set():
-                raise _Aborted()
+                raise Aborted()
             gt = self.mission.latest_gt_world()
             if gt and gt[0] > t_reset and math.hypot(gt[1] - sx, gt[2] - sy) < 0.25 and abs(gt[3] - sz) < 0.35:
                 gt_ok = True
                 break
-            time.sleep(0.1)
+            self._check(0.1)
         if not gt_ok:
             return False
 
@@ -406,47 +405,50 @@ class NavBatchRunner:
 
         if localizer == 'amcl':
             prev_amcl = self.navdata.amcl_stamp()
+            self._check()
             self.navdata.set_initial_pose(rx, ry, ryaw)
             end = time.monotonic() + 10.0
             while time.monotonic() < end:
                 if self.abort_evt.is_set():
-                    raise _Aborted()
+                    raise Aborted()
                 pose = self.navdata.robot_pose()
                 if (self.navdata.amcl_stamp() != prev_amcl and pose is not None
                         and math.hypot(pose[0] - rx, pose[1] - ry) < 0.35):
-                    time.sleep(0.5)
+                    self._check(0.5)
                     return self.navdata.nav2_active(timeout=2.0)
-                time.sleep(0.2)
+                self._check(0.2)
             return False
 
         end = time.monotonic() + 5.0
         while time.monotonic() < end:
             if self.abort_evt.is_set():
-                raise _Aborted()
+                raise Aborted()
             pose = self.navdata.robot_pose()
             if pose is not None and math.hypot(pose[0] - rx, pose[1] - ry) < 0.20:
-                time.sleep(0.3)
+                self._check(0.3)
                 return self.navdata.nav2_active(timeout=2.0)
-            time.sleep(0.1)
+            self._check(0.1)
         return False
 
     def _main(self):
         from .nav_mission import map_origin, world_file, world_spawn_info
 
         b = self.batch
-        asset = self._asset
-        preset, variant, localizer = b['preset'], b['variant'], b['localizer']
-        speed_scale = b['speed_scale']
-        goals = self._goals
-        sim_cmd = list(self.presets[preset]['args'].get(self.sim, []))
         try:
-            spawn = world_spawn_info(world_file(sim_cmd))
-        except Exception:
-            spawn = None
-        meta = self.h['map_meta'](asset)
-        origin, origin_source = map_origin(meta, self.runs_dir, sim_cmd)
+            self._check()
+            asset = self._asset
+            preset, variant, localizer = b['preset'], b['variant'], b['localizer']
+            speed_scale = b['speed_scale']
+            goals = self._goals
+            sim_cmd = list(self.presets[preset]['args'].get(self.sim, []))
+            try:
+                spawn = world_spawn_info(world_file(sim_cmd))
+            except Exception:
+                spawn = None
+            meta = self.h['map_meta'](asset)
+            origin, origin_source = map_origin(meta, self.runs_dir, sim_cmd)
 
-        try:
+            self._check()
             # Ensure a clean initial state (even if sim/navigation were open on the Navigation page)
             self._restart_all(preset, asset, variant, localizer, speed_scale, origin)
 
@@ -462,6 +464,7 @@ class NavBatchRunner:
                     self.live.update(index=i, mission=None, run_started=time.time())
 
                 try:
+                    self._check()
                     if i > 1:
                         self._phase('resetting')
                         if not self._fast_reset(spawn, origin, localizer):
@@ -478,6 +481,7 @@ class NavBatchRunner:
                         'sim_cmd': ' '.join(sim_cmd),
                         'origin': origin, 'origin_source': origin_source,
                     }
+                    self._check()
                     mst = self.mission.start(goals, ctx, self.h['speed_fn'])
                     rec['run_id'] = mst['id']
 
@@ -488,7 +492,7 @@ class NavBatchRunner:
                             t_end = time.monotonic() + 5.0
                             while time.monotonic() < t_end and (self.mission.status() or {}).get('state') == 'running':
                                 time.sleep(0.2)
-                            raise _Aborted()
+                            raise Aborted()
                         st = self.mission.status()
                         with self.lock:
                             self.live['mission'] = st
@@ -496,13 +500,16 @@ class NavBatchRunner:
                             break
                         if n_proc.state() != 'running':
                             self.mission.stop('stopped')
-                            raise _RunFailed('nav_exited', code=n_proc.exit_code)
+                            raise RunFailed('nav_exited', code=n_proc.exit_code)
                         time.sleep(POLL)
 
                     if st['state'] != 'finished':
-                        raise _RunFailed('mission_failed', state=st['state'])
+                        raise RunFailed('mission_failed', state=st['state'])
 
                     info = json.loads((self.runs_dir / st['id'] / 'run.json').read_text(encoding='utf-8'))
+                    if (info.get('id') != st['id'] or info.get('state') != 'finished'
+                            or len(info.get('goals') or []) != len(goals) or info.get('recording_error')):
+                        raise RunFailed('mission_failed', state='recording_error')
                     m = nav_metrics(info)
                     rec.update({
                         'ok': True,
@@ -517,7 +524,9 @@ class NavBatchRunner:
                         'recoveries': m['recoveries'],
                         'min_clearance_m': m['min_clearance_m'],
                     })
-                except _RunFailed as e:
+                except (OSError, ValueError) as exc:
+                    rec['code'], rec['params'] = 'navigation_record_failed', {'reason': str(exc)}
+                except RunFailed as e:
                     rec['code'], rec['params'] = e.code, {**rec['params'], **e.params}
                 finally:
                     rec['ended'] = time.strftime('%Y-%m-%d %H:%M:%S')
@@ -529,9 +538,10 @@ class NavBatchRunner:
             self._cleanup()
             with self.lock:
                 b['state'] = 'finished'
-        except _Aborted:
+        except (Aborted, NavMissionEstopError):
             self._cleanup()
             with self.lock:
+                b['reason'] = self.abort_reason or 'canceled'
                 last = b['runs'][-1] if b['runs'] else None
                 if last and not last['ok'] and last['code'] is None:
                     last['code'] = b.get('reason') or 'canceled'
@@ -554,8 +564,8 @@ class NavBatchRunner:
                 self._write()
 
 
-def register_nav_batch_routes(app, cfg, node, procs, nav_maps, navdata, mission, helpers):
-    runner = NavBatchRunner(cfg, node, procs, nav_maps, navdata, mission, helpers)
+def register_nav_batch_routes(app, cfg, node, procs, nav_maps, navdata, mission, helpers, *, gate=None):
+    runner = NavBatchRunner(cfg, node, procs, nav_maps, navdata, mission, helpers, gate=gate)
 
     def fail(e):
         return HTTPException(e.status, detail={'code': e.code, 'params': e.params})
@@ -589,8 +599,8 @@ def register_nav_batch_routes(app, cfg, node, procs, nav_maps, navdata, mission,
                 body.get('variant'),
                 body.get('localizer', 'amcl'),
                 body.get('goals'),
-                int(n) if isinstance(n, (int, float)) and not isinstance(n, bool) else n,
-                float(speed) if isinstance(speed, (int, float)) and not isinstance(speed, bool) else speed,
+                n,
+                speed,
             )
         except NavBatchError as e:
             raise fail(e)

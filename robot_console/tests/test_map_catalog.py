@@ -82,6 +82,41 @@ class CatalogTests(unittest.TestCase):
         self.assertIn('meta_invalid', codes)
         self.assertFalse(m['navigable'])
 
+    def test_bad_metadata_and_nonfinite_grids_do_not_break_other_maps(self):
+        from robot_console.navigation import NavigationMaps
+        write_grid(self.root / 'ok')
+        for name, meta in [('array', []), ('timestamp', {'created': 3}), ('preset', {'preset': []})]:
+            write_grid(self.root / name)
+            (self.root / name / 'meta.json').write_text(json.dumps(meta))
+            self.assertIn('meta_invalid', self.codes(name)[0])
+        write_grid(self.root / 'notfinite', res='.nan')
+        self.assertIn('grid_invalid', self.codes('notfinite')[0])
+        self.assertEqual([m['name'] for m in NavigationMaps(self.root).list()], ['ok'])
+
+    def test_import_publishes_complete_directory_and_does_not_replace_competing_map(self):
+        from unittest.mock import patch
+        from robot_console.atomic_rename import rename_noreplace
+        from robot_console.map_import import import_navigation, MapImportError
+        src = self.root / '.source'
+        write_grid(src)
+
+        def publish(stage, dest):
+            self.assertNotIn(dest.name, self.catalog._entries())
+            for filename in ('meta.json', 'map.yaml', 'map.png'):
+                self.assertTrue((stage / filename).is_file())
+            if dest.name == 'collision':
+                dest.mkdir()
+            rename_noreplace(stage, dest)
+
+        with patch('robot_console.map_import.rename_noreplace', side_effect=publish):
+            args = (src / 'map.yaml', src / 'map.pgm', 'map.pgm')
+            import_navigation(self.root, 'complete', *args)
+            with self.assertRaises(MapImportError) as collision:
+                import_navigation(self.root, 'collision', *args)
+        self.assertEqual(collision.exception.code, 'import_exists')
+        self.assertTrue((self.root / 'collision').is_dir())
+        self.assertTrue(self.codes('complete')[1]['navigable'])
+
     def test_image_outside_library_is_rejected(self):
         outside = tempfile.TemporaryDirectory(prefix='console-catalog-outside-')
         self.addCleanup(outside.cleanup)

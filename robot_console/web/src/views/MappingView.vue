@@ -45,8 +45,15 @@ const moveMode = ref<MoveMode>(
   MOVES.find((m) => m === route.query.move) ?? (MOVES.includes(saved.move) ? saved.move : 'waypoints'),
 )
 const chosenOpts = ref<string[]>(savedOptions(saved.slamOpts, saved.ground)) // 步骤 ② 算法开关（仅激光、地面约束）
-watch([chosen, chosenSlam, moveMode, chosenOpts], () =>
-  savePrefs({ preset: chosen.value, slam: chosenSlam.value, move: moveMode.value, slamOpts: chosenOpts.value }),
+const wpSpeed = ref<number>(typeof saved.wpSpeed === 'number' && Number.isFinite(saved.wpSpeed) ? saved.wpSpeed : 0.5)
+watch([chosen, chosenSlam, moveMode, chosenOpts, wpSpeed], () =>
+  savePrefs({
+    preset: chosen.value,
+    slam: chosenSlam.value,
+    move: moveMode.value,
+    slamOpts: chosenOpts.value,
+    wpSpeed: wpSpeed.value,
+  }),
 )
 
 // ---------------- 进程（步骤 ①②③） ----------------
@@ -97,7 +104,8 @@ async function toggle(s: StackInfo | null, preset?: string) {
     if (running(s)) {
       await api.stopStack(s.name)
     } else {
-      await api.startStack(s.name, preset, 'mapping')
+      const speedArg = s.name === names.value.waypoints ? wpSpeed.value : undefined
+      await api.startStack(s.name, preset, 'mapping', undefined, speedArg)
       ElMessage.success(t('monitor.started', { name: pick(s.label) }))
     }
   } catch (e) {
@@ -191,6 +199,45 @@ const wpText = computed(() => {
   if (w.state === 'exited' && w.done === w.total) return t('mapping.steps.wpDone', { total: w.total })
   return t('mapping.steps.wpProgress', { done: w.done, total: w.total })
 })
+
+const wpMin = computed(() => wp.value?.min_speed ?? 0.1)
+const wpMax = computed(() => wp.value?.max_speed ?? tp.value?.max_v ?? 5.0)
+const wpRecV = computed(() => wp.value?.recommended_v ?? tp.value?.recommended_v ?? null)
+const wpRecBand = computed(() => {
+  const r = wpRecV.value
+  const lo = wpMin.value
+  const hi = wpMax.value
+  if (!r || hi <= lo) return null
+  const pos = (v: number) => ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo)) * 100
+  return { left: `${pos(r[0])}%`, width: `${pos(r[1]) - pos(r[0])}%` }
+})
+const wpOverSpeed = computed(() => !!wpRecV.value && wpSpeed.value > wpRecV.value[1] + 1e-6)
+let wpSpeedSeq = 0
+let wpSyncedFromServer = false
+watch(wp, (w) => {
+  if (!w) return
+  if (w.min_speed != null && wpSpeed.value < w.min_speed) wpSpeed.value = w.min_speed
+  if (w.max_speed != null && wpSpeed.value > w.max_speed) wpSpeed.value = w.max_speed
+  // If waypoints are already running when the page opens, adopt the live speed from the backend once
+  if (!wpSyncedFromServer && w.speed != null && w.state === 'running') {
+    wpSpeed.value = w.speed
+    wpSyncedFromServer = true
+  } else if (!wpSyncedFromServer && typeof saved.wpSpeed !== 'number' && w.speed != null) {
+    wpSpeed.value = w.speed
+    wpSyncedFromServer = true
+  }
+})
+async function commitWpSpeed(val: number | number[]) {
+  const speed = Array.isArray(val) ? val[0] : val
+  if (!store.connected || !Number.isFinite(speed)) return
+  const seq = ++wpSpeedSeq
+  try {
+    const res = await api.setWaypointSpeed(speed)
+    if (seq === wpSpeedSeq) wpSpeed.value = res.speed
+  } catch (e) {
+    ElMessage.error(errorText(e))
+  }
+}
 
 /** 按钮是否可点：运行中的总能停；没运行的要满足前置条件 */
 function canToggle(s: StackInfo | null, ready: boolean) {
@@ -453,6 +500,23 @@ const imuState = computed<[string, TagType]>(() => {
               <i :style="{ width: `${wp?.total ? (100 * wp.done) / wp.total : 0}%` }" />
             </div>
           </div>
+          <div class="wp-speed">
+            <div class="limit">
+              <span class="k">{{ t('mapping.steps.wpSpeed') }}<InfoTip :content="t('mapping.tips.waypointSpeed')" /></span>
+              <div class="slider-wrap">
+                <i v-if="wpRecBand" class="rec-band" :style="wpRecBand" :title="t('mapping.teleop.recommended', { lo: wpRecV![0], hi: wpRecV![1] })" />
+                <el-slider
+                  v-model="wpSpeed" :min="wpMin" :max="wpMax" :step="0.05" :show-tooltip="false"
+                  :disabled="!store.connected || !waypointsAvailable" size="small" @change="commitWpSpeed"
+                />
+              </div>
+              <span class="mono" :class="{ over: wpOverSpeed }">{{ wpSpeed.toFixed(2) }}</span>
+            </div>
+            <div v-if="wpRecV" class="rec-note" :class="{ over: wpOverSpeed }">
+              <i class="rec-swatch" />
+              {{ wpOverSpeed ? t('mapping.teleop.overSpeed', { hi: wpRecV[1] }) : t('mapping.teleop.recommended', { lo: wpRecV[0], hi: wpRecV[1] }) }}
+            </div>
+          </div>
           <el-button
             class="wide" :type="actionType(waypoints, slamReady && waypointsAvailable)" :loading="!!waypoints && busy[waypoints.name]"
             :disabled="!canToggle(waypoints, slamReady && waypointsAvailable)" @click="toggle(waypoints)"
@@ -634,6 +698,9 @@ const imuState = computed<[string, TagType]>(() => {
 
 /* 航点进度 */
 .wp {
+  margin-bottom: 10px;
+}
+.wp-speed {
   margin-bottom: 10px;
 }
 .wp-text {

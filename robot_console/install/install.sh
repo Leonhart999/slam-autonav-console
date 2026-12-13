@@ -11,7 +11,7 @@
 #   --jobs N        parallel compile jobs (default: min(nproc, 4); lower it on machines with < 16 GB RAM)
 #   --cache DIR     where downloaded archives are kept and looked up first (default ~/.cache/robot_console_install).
 #                   Put archives there in advance to install without GitHub access; file names are printed on failure.
-#   --rebuild-web   rebuild the web frontend even if web/dist already exists
+#   --rebuild-web   force a frontend rebuild even when its build inputs have not changed
 #   -h, --help      show this help
 #
 # The script is idempotent: steps that are already done are skipped, so it can simply be run again after a failure.
@@ -280,7 +280,13 @@ fi
 
 # ---------------------------------------------------------------------------------------------------------------
 WEB="$CONSOLE_DIR/web"
-if [ "$REBUILD_WEB" -eq 1 ] || [ ! -f "$WEB/dist/index.html" ]; then
+web_stamp=$(python3 "$HERE/web_build_stamp.py" "$WEB" "$NODE_VERSION")
+stamp_file="$WEB/dist/.build-stamp"
+built_stamp=''
+if [ -r "$stamp_file" ]; then
+    read -r built_stamp < "$stamp_file" || built_stamp=''
+fi
+if [ "$REBUILD_WEB" -eq 1 ] || [ ! -f "$WEB/dist/index.html" ] || [ "$web_stamp" != "$built_stamp" ]; then
     step "Web frontend (Node $NODE_VERSION)"
     node_dir="$HOME/opt/node-$NODE_VERSION-linux-x64"
     if [ ! -x "$node_dir/bin/node" ]; then
@@ -296,8 +302,9 @@ if [ "$REBUILD_WEB" -eq 1 ] || [ ! -f "$WEB/dist/index.html" ]; then
     NPM_REG=()
     [ "$CN" -eq 1 ] && NPM_REG=(--registry=https://registry.npmmirror.com)
     (cd "$WEB" && npm ci --no-fund --no-audit "${NPM_REG[@]}" && npm run build)
+    printf '%s\n' "$web_stamp" > "$stamp_file"
 else
-    step "Web frontend: web/dist exists (use --rebuild-web to rebuild)"
+    step "Web frontend: build inputs unchanged (use --rebuild-web to force a rebuild)"
 fi
 
 # ---------------------------------------------------------------------------------------------------------------

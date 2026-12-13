@@ -89,7 +89,7 @@ Options:
 | `--jobs N` | parallel compile jobs (default `min(nproc, 4)`); use 2 with 8 GB RAM |
 | `--skip-apt` | do not touch apt (all system packages already installed) |
 | `--cache DIR` | archive cache, default `~/.cache/robot_console_install` |
-| `--rebuild-web` | rebuild the frontend even if `web/dist` exists |
+| `--rebuild-web` | force a frontend rebuild; the installer otherwise rebuilds when the inputs changed |
 
 **Without GitHub access.** The installer downloads five files from GitHub and looks for each one in the
 cache first. Download them on another machine and put them into `~/.cache/robot_console_install` under
@@ -256,7 +256,7 @@ robot-specific extrinsic.
 Plugins add backend routes, pages, header items, isolated Python environments, background jobs and settings
 without changing the console (developer guide: [docs/plugins.md](docs/plugins.md), rules & UI guidelines:
 [docs/plugin-guidelines.md](docs/plugin-guidelines.md), example:
-[examples/plugins/hello_console](examples/plugins/hello_console)).
+[plugins/hello_console](plugins/hello_console)).
 A plugin is a folder with a `plugin.yaml` inside a plugin folder (`plugins.dirs`, default
 `${data_root}/plugins`). Additional plugins can be installed directly from the **Plugin market**
 ([`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins) index) or from a
@@ -264,7 +264,7 @@ local `.zip` archive on the **Plugins** page. The console only reads manifests w
 start disabled, and enabling one takes effect at the next console start. Plugin code runs with the console's
 rights, so only enable plugins you trust. `ROBOT_CONSOLE_NO_PLUGINS=1` starts the console without any plugin.
 
-The console ships four plugins (all disabled until you enable them):
+The console ships two plugins (all disabled until you enable them):
 
 - **AI assistant** (`ai_assistant`): a freely resizable header chat drawer with glass and classic skins, an
   in-panel settings view, searchable SQLite conversation history, usage/cost charts synced with `models.dev`,
@@ -273,6 +273,10 @@ The console ships four plugins (all disabled until you enable them):
   read-only tools for maps, runs, ATE/RPE, batch experiments, SLAM parameters, logs and sensor profiles, and
   optional approval-gated action tools for starting/cancelling batch experiments and running evaluations.
   See [docs/plugins.md](docs/plugins.md#the-ai-assistant-plugin).
+- **Hello plugin** (`hello_console`): a minimal backend route, page and settings example.
+
+Install optional tools from the plugin market:
+
 - **Bag converter** (`bag_convert`): converts ROS 1 `.bag` files to ROS 2 bags (sqlite3 or MCAP) via
   `rosbags`, including optional Livox `CustomMsg` to `PointCloud2` conversion.
 - **Dynamic object removal** (`dynamic_removal`): removes traces of moving objects from maps saved with raw
@@ -307,9 +311,9 @@ to a temp directory, so uncommitted work elsewhere in the folder does not affect
 
 | Stage | What | When |
 |---|---|---|
-| python | `py_compile` of `robot_console/*.py` and `tests/*.py` | always |
-| tests | `pytest tests/` in `~/venvs/console`, with ROS sourced | a `.py`, `config/` or `tests/` file is staged |
-| web | `vue-tsc -b` + `vite build` of `web/`, reusing `web/node_modules` | a `web/` file is staged |
+| python | Python syntax under `robot_console/`, `plugins/`, `tests/`, `tools/` and `install/` | always |
+| tests | `pytest tests/` in `~/venvs/console`, with ROS sourced | a Python/config/plugin change is staged |
+| web | `npm test` + `vue-tsc -b` + `vite build` of `web/`, reusing `web/node_modules` | a frontend or shipped-plugin web file is staged |
 | i18n | `tools/check_i18n.py`: literal `t('…')` keys exist in zh-CN and en, backend error codes have `error.<code>` | a `web/` or `robot_console/*.py` file is staged |
 
 ```bash
@@ -323,7 +327,7 @@ emergency. The tests in `tests/` need no running ROS graph. Run them directly wi
 `-p no:anyio` is needed because the anyio pytest plugin in the venv requires a newer pytest than the one
 Ubuntu ships (6.2.5).
 Frontend unit tests: `(cd web && npm test)` runs the Node test suite (`web/tests/*.test.mjs`).
-UI smoke test (manual, not in the hook): `THEME=light|dark VIEWPORT=1440x1000 bash tools/ui_smoke.sh` opens all 6 pages in zh/en with headless Edge on a separate console instance (port 8010, domain 90) and fails on JS errors, failed requests, raw i18n keys, layout overflow or low contrast; screenshots and summary go to `<data_root>/ui_screens/smoke_<time>/` (WSL only; machine-specific `WIN_NODE` / `OUT_WIN` defaults can go in `~/.config/robot_console/dev.env`).
+UI smoke test (manual, not in the hook): `THEME=light VIEWPORT=1440x1000 bash tools/ui_smoke.sh` opens the workflow and tool pages and all six settings sections in zh/en with headless Edge on a separate console instance (port 8010, domain 90). It checks for JS errors, failed requests, raw i18n keys, layout overflow and low contrast. Use `THEME=dark` to check the dark theme. Screenshots and the summary go to `<data_root>/ui_screens/smoke_<time>/` by default. `OUT_WIN` accepts a Windows path or an absolute WSL path; machine-specific `WIN_NODE` and `OUT_WIN` defaults can go in `~/.config/robot_console/dev.env`.
 Running-state UI check (manual, ~3 min): `bash tools/ui_states.sh <map>` starts a separate console with a simulation, FAST-LIO and Nav2 and runs the same checks on the Navigation, Mapping and Monitor pages in those states (scene mismatch warning, live SLAM controls, active navigation) at 1707x985 and 1100x700; `<map>` is a saved map of a non-warehouse world. Buttons, tags and chips whose text runs past their own border fail both checks.
 
 ## Uninstall

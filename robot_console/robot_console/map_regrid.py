@@ -14,14 +14,18 @@ from fastapi import HTTPException
 from fastapi.responses import FileResponse
 from PIL import Image
 
+from .atomic_rename import rename_noreplace
 from .map_catalog import scan_source
+from .map_store import read_metadata
 from .map_library import NAME_RE
+from .tasks import run_worker_process, worker_commit
 
 
 DEFAULT_PARAMS = {'res': 0.05, 'obs_min': 0.1, 'obs_max': 0.7, 'ground_tol': 0.05,
                   'ground_mode': 'plane', 'min_points': 2, 'tile': 5.0, 'voxel': 0.0,
                   'inflate': 0.0, 'closing_iters': 2, 'max_cells': 4000000}
 AUTO_RESOLUTIONS = (0.05, 0.1, 0.2, 0.5)   # m, an imported cloud gets the finest one that fits max_cells
+WORKER = Path(__file__).with_name('regrid_worker.py')
 WORKER_TIMEOUT = 120                        # s
 SCAN_TIMEOUT = 600                          # s, the scan method reads the whole recording
 # Method 'scans': per-cell evidence from the recorded scans (fastlio_loop_grid.py); key -> (default, min, max)
@@ -42,12 +46,10 @@ def run_worker(python, cloud, out_dir, params, timeout=WORKER_TIMEOUT, **job):
     out_dir = Path(out_dir)
     (out_dir / 'job.json').write_text(json.dumps({'cloud': str(cloud), 'out_dir': str(out_dir), 'params': params,
                                                   **job}), encoding='utf-8')
-    worker = Path(__file__).with_name('regrid_worker.py')
     env = dict(os.environ, OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
     try:
-        process = subprocess.run([str(python), '-I', str(worker), str(out_dir / 'job.json')],
-                                 cwd='/tmp', env=env, stdin=subprocess.DEVNULL,
-                                 capture_output=True, text=True, timeout=timeout)
+        process = run_worker_process([str(python), '-I', str(WORKER), str(out_dir / 'job.json')],
+                                     env=env, timeout=timeout)
     except subprocess.TimeoutExpired:
         raise RuntimeError(f'Projection took longer than {timeout} s')
     if process.returncode:
@@ -177,9 +179,12 @@ class Regrid:
             record = {**result, 'token': out.name, 'parent': name, 'params': p,
                       'experimental': experimental, 'signature': signature}
             progress('writing')
-            (out / 'record.json').write_text(json.dumps(record, ensure_ascii=False), encoding='utf-8')
             with Image.open(out / 'map.pgm') as im:
                 im.save(out / 'grid.png')
+            marker = out / 'record.tmp'
+            marker.write_text(json.dumps(record, ensure_ascii=False), encoding='utf-8')
+            with worker_commit():
+                os.replace(marker, out / 'record.json')
             return {k: v for k, v in record.items() if k != 'signature'}
         except HTTPException:
             if out:
@@ -216,44 +221,41 @@ class Regrid:
             dest = self.root / name
             if dest.exists() or (self.root / (name + '.yaml')).exists():
                 raise fail('Map name already exists; choose a new version name', 409)
-            try:
-                dest.mkdir()
-            except FileExistsError:
-                raise fail('Map name already exists', 409)
+            stage = self.root / f'.regrid_{uuid.uuid4().hex}'
+            stage.mkdir()
             try:
                 for filename in ('map.pcd', 'map_voxel.pcd'):
                     src = source / filename
                     if src.is_file() and not src.is_symlink():
                         try:
-                            os.link(src, dest / filename)
+                            os.link(src, stage / filename)
                         except OSError:
-                            shutil.copy2(src, dest / filename)
-                for filename in ('map.pgm',):
-                    shutil.copy2(out / filename, dest / filename)
+                            shutil.copy2(src, stage / filename)
+                shutil.copy2(out / 'map.pgm', stage / 'map.pgm')
                 # Waypoints stay valid: the new grid keeps the cloud's (= the map's) frame
                 if (source / 'goals.yaml').is_file() and not (source / 'goals.yaml').is_symlink():
-                    shutil.copy2(source / 'goals.yaml', dest / 'goals.yaml')
-                shutil.copy2(out / 'grid.png', dest / 'map_preview.png')
-                original = source / 'meta.json'
-                meta = json.loads(original.read_text()) if original.is_file() else {}
+                    shutil.copy2(source / 'goals.yaml', stage / 'goals.yaml')
+                shutil.copy2(out / 'grid.png', stage / 'map_preview.png')
+                meta = read_metadata(source)
                 # The per-scan trajectory travels with the version, so the scan method stays available.
                 scans = scan_source(source, meta)
                 if scans:
-                    (dest / 'data').mkdir()
-                    shutil.copy2(scans[1], dest / 'data' / scans[1].name)
+                    (stage / 'data').mkdir()
+                    shutil.copy2(scans[1], stage / 'data' / scans[1].name)
                 meta.update(name=name, created=time.strftime('%Y-%m-%d %H:%M:%S'), source='regrid',
                             parent=record['parent'], grid=record['grid'], project_error=None,
                             figures_error=None, regrid=record,
                             files={'map.pcd': 'Original cloud', 'map_voxel.pcd': 'Cloud preview',
                                    'map.pgm': 'Reprojected occupancy grid', 'map.yaml': 'Nav2 map metadata'})
-                (dest / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
-                # map.yaml is the publication marker; no existing version is modified.
-                shutil.copy2(out / 'map.yaml', dest / 'map.yaml')
-            except Exception:
-                shutil.rmtree(dest, ignore_errors=True)
-                raise
+                (stage / 'meta.json').write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding='utf-8')
+                shutil.copy2(out / 'map.yaml', stage / 'map.yaml')
+                rename_noreplace(stage, dest)
+            except FileExistsError:
+                raise fail('Map name already exists', 409)
+            finally:
+                shutil.rmtree(stage, ignore_errors=True)
             detail = self.catalog.detail(name)
-            shutil.rmtree(out)
+            shutil.rmtree(out, ignore_errors=True)
             return detail
 
 

@@ -27,13 +27,17 @@ export interface MappingStatus {
   save_mode?: SlamSaveMode
   dump_ready?: boolean
   slam_options?: SlamOption[]
-  // 航点进程的进度（从它的日志里解析）；从没启动过时为 null
+  // 航点进程的进度（从它的日志里解析）及当前调速配置
   waypoints: {
     done: number
     total: number | null
     timeout: boolean
     state: 'idle' | 'running' | 'stopping' | 'exited'
     exit_code: number | null
+    speed?: number
+    min_speed?: number
+    max_speed?: number
+    recommended_v?: [number, number]
   } | null
   // 遥控状态：active 正在发非零速度；locked 急停后锁定；busy 自动航点在运行
   teleop: {
@@ -217,6 +221,7 @@ export interface SaveJob {
     project_error: string | null
     run: string | null
     run_error?: string | null
+    scan_error?: string | null
   }
 }
 

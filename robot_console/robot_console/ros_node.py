@@ -14,6 +14,7 @@ from rclpy.qos import (DurabilityPolicy, HistoryPolicy, QoSProfile,
                        ReliabilityPolicy, qos_profile_sensor_data)
 from rosgraph_msgs.msg import Clock
 from rosidl_runtime_py.utilities import get_message
+from std_msgs.msg import Float32
 from std_srvs.srv import Trigger
 from tf2_msgs.msg import TFMessage
 
@@ -76,6 +77,14 @@ class ConsoleNode(Node):
             a: self.create_client(CancelGoal, a + '/_action/cancel_goal')
             for a in est.get('cancel_actions', [])}
         self.create_timer(0.1, self._zero_tick)
+
+        # ---------- 自动航点实时速度 ----------
+        wp_cfg = cfg.get('waypoints') or {}
+        wp_topic = str(wp_cfg.get('speed_topic') or '/waypoint_driver/max_speed')
+        wp_qos = QoSProfile(depth=1, history=HistoryPolicy.KEEP_LAST,
+                            reliability=ReliabilityPolicy.RELIABLE,
+                            durability=DurabilityPolicy.TRANSIENT_LOCAL)
+        self._wp_speed_pub = self.create_publisher(Float32, wp_topic, wp_qos)
 
         self._update_graph()
         self.create_timer(GRAPH_PERIOD, self._update_graph)
@@ -153,12 +162,21 @@ class ConsoleNode(Node):
         with self._lock:
             self._zero_until = time.monotonic() + self._zero_duration
         cancelled = []
+        failures = []
+        try:
+            self._cmd_pub.publish(Twist())
+        except Exception as exc:
+            failures.append(exc)
         for action, client in self._cancel_clients.items():
-            if client.service_is_ready():
-                # goal_id 全零、时间戳为 0 的请求表示"取消这个动作的全部目标"
-                client.call_async(CancelGoal.Request())
-                cancelled.append(action)
-        self._cmd_pub.publish(Twist())
+            try:
+                if client.service_is_ready():
+                    # goal_id 全零、时间戳为 0 的请求表示“取消这个动作的全部目标”。
+                    client.call_async(CancelGoal.Request())
+                    cancelled.append(action)
+            except Exception as exc:
+                failures.append(exc)
+        if failures:
+            raise failures[0]
         return cancelled
 
     def stop_motion(self, duration=0.4):
@@ -166,6 +184,10 @@ class ConsoleNode(Node):
         with self._lock:
             self._zero_until = max(self._zero_until, time.monotonic() + float(duration))
         self._cmd_pub.publish(Twist())
+
+    def set_waypoint_speed(self, speed):
+        """Publish the auto-waypoint max linear speed (m/s) for the running waypoint_driver."""
+        self._wp_speed_pub.publish(Float32(data=float(speed)))
 
     def _zero_tick(self):
         with self._lock:

@@ -3,7 +3,7 @@
 # simulation and lets headless Edge open every page in Chinese and English (tools/ui_smoke.mjs).
 # Needs WSL: the browser is the Windows Edge, driven by the Windows node.exe.
 #   bash tools/ui_smoke.sh            # screenshots + summary in <data_root>/ui_screens/smoke_<time>/
-# Env: PORT (8010), DOMAIN (90), OUT_WIN (Windows output dir), WIN_NODE (Windows node.exe, see below),
+# Env: PORT (8010), DOMAIN (90), OUT_WIN (Windows or absolute WSL output dir), WIN_NODE (Windows node.exe),
 #      PAGES (comma-separated routes, a query is allowed: "evaluation?run=<id>"; default: every page),
 #      VIEWPORT (1440x1000; the laptop at 150 % scaling gives a maximised --app window of about 1707x985),
 #      THEME (light | dark: the look of the console; run once per look).
@@ -33,7 +33,11 @@ mkdir -p $D
 # Effective folders of the normal console (shipped config + ~/.config/robot_console/console.yaml)
 read -r MAPS RUNS DATA < <(~/venvs/console/bin/python -c "from robot_console import config
 c = config.load(); print(c['mapping']['maps_dir'], c['mapping']['runs_dir'], c['paths']['data_root'])")
-OUT_WIN=${OUT_WIN:-$(mkdir -p "$DATA/ui_screens" && wslpath -w "$DATA/ui_screens")\\smoke_$STAMP}
+OUT_WIN=${OUT_WIN:-"$DATA/ui_screens/smoke_$STAMP"}
+if [[ "$OUT_WIN" == /* && "$OUT_WIN" != //* ]]; then
+    mkdir -p -- "$OUT_WIN" || exit 2
+    OUT_WIN=$(wslpath -w "$OUT_WIN") || exit 2
+fi
 echo "building web/ into $D/dist ..."
 (cd "$HERE/web" && npx vite build --outDir $D/dist --emptyOutDir > $D/build.log 2>&1) || { tail -20 $D/build.log; exit 2; }
 sed -e "s/^  port: .*/  port: $PORT/" -e "s#^  web_dist: .*#  web_dist: $D/dist#" -e "s#^  log_dir: .*#  log_dir: $D/logs#" \

@@ -128,3 +128,69 @@ def test_clock_publishers_are_exclusive(console, sim):
                     routes[f'/api/navigation/sim/{action}']('a')
                 assert rejected.value.detail['code'] == 'playback_running'
         procs.stop(first)
+
+
+def test_nav_exit_closes_run_without_poll_and_status_is_read_only(console):
+    routes, procs, _, nav, mission = console
+    stopped = threading.Event()
+    nav.reset.side_effect = lambda *, enabled: None if enabled else stopped.set()
+    run(procs, 'a')
+    nav.reset.assert_called_once_with(enabled=True)
+    routes['/api/navigation/status']()
+    mission.stop.assert_not_called()
+    stack = procs.get('navigation')
+    stack.proc.terminate()
+    assert stopped.wait(5)
+    mission.stop.assert_called_once()
+    assert routes['/api/navigation/status']()['state'] == 'exited'
+    assert nav.reset.call_count == 2
+    mission.stop.assert_called_once()
+
+
+def test_failed_launch_removes_candidate_and_never_applies_speed(console, tmp_path):
+    _, procs, _, nav, _ = console
+    src = tmp_path / 'params.yaml'
+    src.write_text('controller_server: {ros__parameters: {FollowPath: {vx_max: 1, wz_max: 2}}}\n'
+                   'velocity_smoother: {ros__parameters: {}}\n')
+    with patch('robot_console.process_manager.subprocess.Popen', side_effect=OSError('spawn failed')):
+        with pytest.raises(OSError):
+            run(procs, 'a')
+    nav.set_speed_limit.assert_not_called()
+    assert not list((tmp_path / 'logs').glob('nav2_params_console_*'))
+    run(procs, 'a')
+    nav.set_speed_limit.assert_called_once_with(1.0)
+    assert len(list((tmp_path / 'logs').glob('nav2_params_console_*'))) == 1
+    with pytest.raises(StackRunning):
+        run(procs, 'b')
+    nav.set_speed_limit.assert_called_once_with(1.0)
+    procs.stop('navigation')
+    assert not list((tmp_path / 'logs').glob('nav2_params_console_*'))
+
+
+def test_interrupt_during_sim_restart_does_not_relaunch(console):
+    from robot_console.nav_mission import NavMissionEstopError
+    routes, procs, _, _, mission = console
+    entered, release, finished = threading.Event(), threading.Event(), threading.Event()
+    stopped = threading.Event()
+
+    def admit(epoch=None):
+        if epoch is not None and stopped.is_set():
+            finished.set()
+            raise NavMissionEstopError('interrupted')
+        return 0
+
+    def pause_stop(name, **kwargs):
+        entered.set()
+        assert release.wait(5)
+
+    mission.admit.side_effect = admit
+    mission.request_estop.side_effect = lambda: stopped.set() or 1
+    with patch.object(procs, 'stop', side_effect=pause_stop), patch.object(procs, 'start') as start:
+        routes['/api/navigation/sim/restart']('a')
+        try:
+            assert entered.wait(5)
+            routes['/api/interrupt']()
+        finally:
+            release.set()
+        assert finished.wait(5)
+        start.assert_not_called()

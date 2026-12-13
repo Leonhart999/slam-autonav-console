@@ -27,7 +27,7 @@ Folders whose names begin with `_` (such as `plugins/_shared`) are ignored by th
 
 ### 1.2 Manifest rules
 
-`robot_console/plugins.py` validates every field strictly; invalid manifests are marked `invalid` and never loaded:
+`robot_console/plugin_manifest.py` validates every field strictly; invalid manifests are marked `invalid` and never loaded:
 
 | Field | Rule |
 |---|---|

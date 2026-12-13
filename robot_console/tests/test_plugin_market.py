@@ -205,42 +205,57 @@ class MarketTests(unittest.TestCase):
         self.assertEqual((status, out['detail']['code']), (409, 'plugin_market_not_installed'))
         self.assertTrue((self.dir / 'tool').exists())
 
+    def test_former_bundled_plugin_requires_user_install(self):
+        pid = 'ground_seg'
+        (self.shipped / pid).mkdir(parents=True)
+        (self.shipped / pid / 'plugin.yaml').write_text(f'id: {pid}\napi: 1\nversion: 0.1.0\nname: test\n')
+        self.publish(pid, plugin_zip(pid))
+        manager, app = self.start()
+        self.assertNotIn(pid, manager.records)
+        self.assertIsNone(manager.market.installed(pid))
+        status, result = call(app, 'POST', f'/api/plugins/market/{pid}/install')
+        self.assertEqual(status, 200, result)
+        self.assertEqual(manager.market.installed(pid)['origin'], 'market')
+        self.assertEqual(call(app, 'DELETE', f'/api/plugins/{pid}')[0], 200)
+        self.assertNotIn(pid, manager.records)
+        self.assertIsNone(manager.market.installed(pid))
+
     def test_a_shipped_plugin_can_be_overridden_from_the_market(self):
-        (self.shipped / 'tool').mkdir(parents=True)
-        (self.shipped / 'tool' / 'plugin.yaml').write_text(
-            'id: tool\napi: 1\nversion: 0.1.0\nname: x\nbackend: {module: backend}\n', encoding='utf-8')
-        (self.shipped / 'tool' / 'backend.py').write_text('def setup(ctx):\n    pass\n', encoding='utf-8')
-        self.publish('tool', plugin_zip('tool', version='0.2.0', backend='def setup(ctx):\n    pass\n'),
+        (self.shipped / 'hello_console').mkdir(parents=True)
+        (self.shipped / 'hello_console' / 'plugin.yaml').write_text(
+            'id: hello_console\napi: 1\nversion: 0.1.0\nname: x\nbackend: {module: backend}\n', encoding='utf-8')
+        (self.shipped / 'hello_console' / 'backend.py').write_text('def setup(ctx):\n    pass\n', encoding='utf-8')
+        self.publish('hello_console', plugin_zip('hello_console', version='0.2.0', backend='def setup(ctx):\n    pass\n'),
                      version='0.2.0')
         manager, app = self.start()
         _, view = call(app, 'GET', '/api/plugins/market', params={'refresh': 'true'})
         self.assertEqual((view['plugins'][0]['status'], view['plugins'][0]['installed']['origin']), ('update', 'bundled'))
-        status, out = call(app, 'POST', '/api/plugins/market/tool/install')
+        status, out = call(app, 'POST', '/api/plugins/market/hello_console/install')
         self.assertEqual(status, 200, out)
-        self.assertEqual(out['plugin']['dir'], plugins.shown(str(self.dir / 'tool')))
+        self.assertEqual(out['plugin']['dir'], plugins.shown(str(self.dir / 'hello_console')))
         self.assertEqual(out['market']['plugins'][0]['status'], 'installed')
         # Shadowing the shipped copy must not produce a duplicate-plugin error card
         listed = manager.list()['plugins']
-        self.assertEqual([(p['id'], p['state']) for p in listed], [('tool', 'disabled')])
+        self.assertEqual([(p['id'], p['state']) for p in listed], [('hello_console', 'disabled')])
 
         # Also check overriding while the bundled copy is currently active: keep active until restart, no duplicate
-        call(app, 'DELETE', '/api/plugins/tool')
-        manager.set_enabled('tool', True)
+        call(app, 'DELETE', '/api/plugins/hello_console')
+        manager.set_enabled('hello_console', True)
         manager, app = self.start()
-        self.assertEqual(manager.get('tool').active, True)
-        status, out = call(app, 'POST', '/api/plugins/market/tool/install')
+        self.assertEqual(manager.get('hello_console').active, True)
+        status, out = call(app, 'POST', '/api/plugins/market/hello_console/install')
         self.assertEqual(status, 200, out)
-        self.assertEqual([(p['id'], p['state']) for p in manager.list()['plugins']], [('tool', 'active')])
+        self.assertEqual([(p['id'], p['state']) for p in manager.list()['plugins']], [('hello_console', 'active')])
         self.assertEqual((out['plugin']['restart_needed'], out['plugin']['pending_version']), (True, '0.2.0'))
         self.assertEqual((out['market']['plugins'][0]['status'], out['market']['plugins'][0]['installed']['origin']),
                          ('installed', 'market'))
 
         # After restart the market version runs; uninstalling falls back to bundled without duplicate
         manager, app = self.start()
-        self.assertEqual(manager.get('tool').manifest['version'], '0.2.0')
-        status, out = call(app, 'DELETE', '/api/plugins/tool')
+        self.assertEqual(manager.get('hello_console').manifest['version'], '0.2.0')
+        status, out = call(app, 'DELETE', '/api/plugins/hello_console')
         self.assertEqual(status, 200, out)
-        self.assertEqual([(p['id'], p['state']) for p in manager.list()['plugins']], [('tool', 'active')])
+        self.assertEqual([(p['id'], p['state']) for p in manager.list()['plugins']], [('hello_console', 'active')])
         self.assertEqual((out['plugin']['restart_needed'], out['plugin']['pending_version']), (True, '0.1.0'))
         self.assertEqual((out['market']['plugins'][0]['status'], out['market']['plugins'][0]['installed']['origin']),
                          ('update', 'bundled'))
@@ -268,6 +283,40 @@ class MarketTests(unittest.TestCase):
         manager, _ = self.start()
         p = next(q for q in manager.list()['plugins'] if q['id'] == 'tool')
         self.assertEqual((p['state'], p['manifest']['version'], p['restart_needed']), ('active', '0.2.0', False))
+
+    def test_market_update_pins_the_active_frontend_and_worker_until_shutdown(self):
+        self.publish('tool', plugin_zip('tool', backend='def setup(ctx): pass',
+                                        extra_files={'worker.py': 'old', 'tool/ui/app.js': 'old'}))
+        manager, app = self.start()
+        call(app, 'POST', '/api/plugins/market/tool/install')
+        with (self.dir / 'tool/plugin.yaml').open('a') as f:
+            f.write('frontend: {script: app.js}\n')
+        manager.set_enabled('tool', True)
+        manager, app = self.start()
+        folder = Path(manager.get('tool').context.dir)
+        self.publish('tool', plugin_zip('tool', '0.2.0', extra_files={'worker.py': 'new'}), '0.2.0')
+        self.assertEqual(call(app, 'POST', '/api/plugins/market/tool/install')[0], 200)
+        self.assertEqual((self.dir / 'tool/worker.py').read_text(), 'new')
+        self.assertEqual((folder / 'worker.py').read_text(), 'old')
+        self.assertEqual(Path(manager.asset('tool', 'app.js')).read_text(), 'old')
+        self.assertEqual(call(app, 'DELETE', '/api/plugins/tool', params={'purge': 'true'})[0], 409)
+        manager.shutdown()
+        self.assertFalse(folder.exists())
+
+    def test_update_rechecks_jobs_after_download(self):
+        self.publish('tool', plugin_zip('tool', backend='def setup(ctx): pass'))
+        manager, app = self.start()
+        call(app, 'POST', '/api/plugins/market/tool/install')
+        manager.set_enabled('tool', True)
+        manager, app = self.start()
+        self.publish('tool', plugin_zip('tool', '0.2.0'), '0.2.0')
+        jobs = manager.get('tool').context.jobs
+        with mock.patch.object(jobs, 'list', side_effect=[[], [{'state': 'running'}]]):
+            status, out = call(app, 'POST', '/api/plugins/market/tool/install')
+        self.assertEqual((status, out['detail']['code']), (409, 'plugin_market_in_use'))
+        self.assertEqual(plugins.read_manifest(str(self.dir / 'tool'))['version'], '0.1.0')
+        self.assertEqual(self.leftovers(), ([], []))
+        manager.shutdown()
 
     # ---------------- upload and uninstall ----------------
 

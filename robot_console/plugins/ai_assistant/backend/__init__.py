@@ -457,10 +457,13 @@ def setup(ctx):
         key = (sid, str(body.get('id') or ''))
         with waiting_lock:
             entry = waiting.get(key)
-        if entry is None:
-            raise ctx.error(404, 'confirm_missing')
-        entry['approve'] = bool(body.get('approve'))
-        entry['event'].set()
+            if entry is None or entry['approve'] is not None:
+                raise ctx.error(404, 'confirm_missing')
+            approve = body.get('approve')
+            if not isinstance(approve, bool):
+                raise ctx.error(400, 'session_invalid', field='approve')
+            entry['approve'] = approve
+            entry['event'].set()
         return {'ok': True}
 
     ctx.log.info(f'{len(actions.ALL)} tools ({len(actions.ACTIONS)} run tools, used only when the user allows them)')

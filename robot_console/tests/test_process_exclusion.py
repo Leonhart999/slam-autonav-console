@@ -1,5 +1,6 @@
 """Mutual exclusion is enforced at the process boundary, for web and direct/batch starts alike."""
 from concurrent.futures import ThreadPoolExecutor
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -66,6 +67,81 @@ class ProcessExclusionTests(unittest.TestCase):
                 release.set()
                 stopping.result(timeout=5)
         self.assertEqual(self.procs.start('glim')['state'], 'running')
+
+    def test_shutdown_waits_for_an_existing_stop_hook(self):
+        entered, release, waiting = threading.Event(), threading.Event(), threading.Event()
+
+        def stopped(stack):
+            entered.set()
+            if not release.wait(timeout=5):
+                raise RuntimeError('test did not release stop hook')
+
+        self.procs.on_stopped('fastlio', stopped)
+        self.procs.start('fastlio')
+        self.procs.request_stop('fastlio')
+        self.assertTrue(entered.wait(5))
+        done = self.procs.get('fastlio').stop_future
+        result = done.result
+
+        def wait_for_stop(timeout):
+            waiting.set()
+            return result(timeout=timeout)
+
+        with patch.object(done, 'result', side_effect=wait_for_stop), ThreadPoolExecutor(1) as pool:
+            shutdown = pool.submit(self.procs.stop_all)
+            try:
+                self.assertTrue(waiting.wait(5))
+                self.assertFalse(shutdown.done())
+            finally:
+                release.set()
+            shutdown.result(timeout=5)
+        self.assertEqual(result()['state'], 'exited')
+
+    def test_surviving_children_keep_ownership_until_the_group_exits(self):
+        s = self.procs.get('fastlio')
+        self.procs.start('fastlio')
+        s.proc.terminate()
+        s.proc.wait(timeout=5)
+        after, warnings = [], []
+        self.procs._node.get_logger = lambda: SimpleNamespace(warn=warnings.append)
+        self.procs.on_stopped('fastlio', lambda stack: after.append(stack.name))
+        state = Path(self.procs._state_path)
+        with patch('robot_console.process_manager._group_alive', return_value=True) as alive, \
+                patch('robot_console.process_manager.os.getpgid', side_effect=ProcessLookupError), \
+                patch('robot_console.process_manager._signal_group', return_value=[]) as signals:
+            info = self.procs.stop('fastlio')
+            self.assertEqual(signals.call_args.args[0], s.proc.pid)
+            self.assertEqual(info['state'], 'running')
+            self.assertEqual(info['messages'][-1]['code'], 'not_exited')
+            self.assertTrue(warnings)
+            self.assertEqual(after, [])
+            self.assertEqual(json.loads(state.read_text())['fastlio']['pgid'], s.proc.pid)
+            with self.assertRaises(StackRunning):
+                self.procs.start('glim')
+
+            def finish(pgid, finished, *args):
+                self.assertFalse(finished())
+                alive.return_value = False
+                self.assertTrue(finished())
+                return []
+            signals.side_effect = finish
+            self.assertEqual(self.procs.stop('fastlio')['state'], 'exited')
+            self.assertEqual(after, ['fastlio'])
+            self.assertEqual(json.loads(state.read_text()), {})
+        self.assertEqual(self.procs.start('glim')['state'], 'running')
+
+    def test_unconfirmed_orphan_cleanup_keeps_record_and_exclusion(self):
+        self.procs._node.get_logger = lambda: SimpleNamespace(warn=lambda *args: None)
+        state = Path(self.procs._state_path)
+        record = {'fastlio': {'pgid': 99999999, 'cmd': ['sleep', '30']}}
+        state.write_text(json.dumps(record))
+        with patch('robot_console.process_manager._group_alive', return_value=True), \
+                patch('robot_console.process_manager._is_our_group', return_value=True), \
+                patch('robot_console.process_manager._signal_group', return_value=[]):
+            self.assertEqual(self.procs.cleanup_orphans(), [])
+            self.assertEqual(json.loads(state.read_text()), record)
+            with self.assertRaises(StackRunning):
+                self.procs.start('glim')
 
     def test_unrelated_stack_can_run_together(self):
         self.procs.start('fastlio')

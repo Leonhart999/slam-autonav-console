@@ -95,22 +95,31 @@ class CloudAdapter(Node):
         self.pub.publish(cloud)
 
 
-def _interrupt(signum, frame):
-    raise KeyboardInterrupt
-
-
 def main():
-    # Handle SIGINT/SIGTERM ourselves and ignore repeats during cleanup: launch forwards a second SIGINT,
-    # which used to land inside destroy_node() and print a KeyboardInterrupt traceback on every shutdown.
+    # Do not use rclpy.spin() here: with custom signal handlers it may stay blocked in the executor's
+    # wait even after SIGINT, leaving the launch process waiting for this adapter during shutdown.
+    # A bounded spin_once loop lets the signal handler request a clean exit and gives launch a prompt
+    # process-group shutdown path.
+    stop = False
+
+    def _interrupt(signum, frame):
+        nonlocal stop
+        stop = True
+
     rclpy.init(signal_handler_options=SignalHandlerOptions.NO)
     signal.signal(signal.SIGINT, _interrupt)
     signal.signal(signal.SIGTERM, _interrupt)
     node = CloudAdapter()
+    executor = rclpy.executors.SingleThreadedExecutor()
+    executor.add_node(node)
     try:
-        rclpy.spin(node)
-    except KeyboardInterrupt:
-        pass
-    signal.signal(signal.SIGINT, signal.SIG_IGN)
-    signal.signal(signal.SIGTERM, signal.SIG_IGN)
-    node.destroy_node()
-    rclpy.try_shutdown()
+        while rclpy.ok() and not stop:
+            executor.spin_once(timeout_sec=0.2)
+    finally:
+        # Launch can forward more than one signal while waiting for child processes. Ignore repeats
+        # while DDS entities are being destroyed.
+        signal.signal(signal.SIGINT, signal.SIG_IGN)
+        signal.signal(signal.SIGTERM, signal.SIG_IGN)
+        executor.shutdown(timeout_sec=1.0)
+        node.destroy_node()
+        rclpy.try_shutdown()

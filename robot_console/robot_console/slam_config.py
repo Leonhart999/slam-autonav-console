@@ -44,6 +44,8 @@ import json
 import os
 import sys
 import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
 
 import yaml
 
@@ -411,19 +413,26 @@ class Overrides:
         self._lock = threading.Lock()
 
     def _read(self):
-        if not self.path or not os.path.isfile(self.path):
+        if not self.path:
             return {}
         try:
             with open(self.path, encoding='utf-8') as f:
-                data = yaml.safe_load(f) or {}
-        except (OSError, yaml.YAMLError):
-            return {}
-        return data if isinstance(data, dict) else {}
+                data = yaml.safe_load(f)
+        except FileNotFoundError as e:
+            if not os.path.islink(self.path):
+                return {}
+            raise SlamConfigError(f'cannot read user values from {self.path}: {e}') from e
+        except (OSError, ValueError, yaml.YAMLError) as e:
+            raise SlamConfigError(f'cannot read user values from {self.path}: {e}') from e
+        if not isinstance(data, dict) or any(
+                not isinstance(scopes, dict) or any(not isinstance(v, dict) for v in scopes.values())
+                for scopes in data.values()):
+            raise SlamConfigError(f'{self.path}: expected a mapping of stacks to scopes to user values')
+        return data
 
     def get(self, stack, scope):
         with self._lock:
-            values = (self._read().get(stack) or {}).get(scope) or {}
-        return dict(values) if isinstance(values, dict) else {}
+            return dict(self._read().get(stack, {}).get(scope, {}))
 
     def set(self, stack, scope, values):
         """Replace the values of one stack and scope (an empty mapping removes the entry)."""
@@ -431,7 +440,7 @@ class Overrides:
             raise SlamConfigError('no file for user values (mapping.slam_overrides_file)')
         with self._lock:
             data = self._read()
-            scopes = data.get(stack) if isinstance(data.get(stack), dict) else {}
+            scopes = dict(data.get(stack, {}))
             if values:
                 scopes[scope] = dict(values)
             else:
@@ -462,8 +471,7 @@ class SlamConfigs:
         self._log = log
         self._profiles = profiles
         self._lock = threading.Lock()
-        self._auto_lock = threading.Lock()
-        self._derived, self._facts = {}, None
+        self._observation = ContextVar('slam_observation', default=None)
         self._last = {}             # stack -> record of its last start
         self.specs = {}             # stack -> specification
         loaded = {}
@@ -505,16 +513,28 @@ class SlamConfigs:
         kind, sensor = self.input_of(preset)
         return f'{self.sensor_prefix}{sensor}' if kind == 'adapter' else 'sim'
 
+    @contextmanager
+    def observation(self, preset, facts):
+        """同一请求内配置预览、保存和进程启动钩子使用同一份观测，探测失败不借用其他包。"""
+        token = self._observation.set((preset, facts))
+        try:
+            yield
+        finally:
+            self._observation.reset(token)
+
     def _auto(self, stack, preset):
         """The configuration before the user's values, with the sensor facts and derived values behind it."""
         spec, prof = self.specs[stack], self._profiles[stack]
         kind, sensor = self.input_of(preset)
         options = sorted(prof.get('options') or [])
-        facts = self.facts.get(sensor) if sensor else None
+        observation = self._observation.get()
+        if sensor and observation is not None:
+            facts = observation[1] if observation[0] == preset else None
+        else:
+            facts = self.facts.get(sensor) if sensor else None
         derived = derive(spec, kind, facts)
         params, sources = build(spec, kind, options, self._console_layer(prof, spec), derived=derived)
-        self._derived, self._facts = derived, facts      # of the last call, read by plan() / describe()
-        return spec, kind, sensor, options, params, sources
+        return spec, kind, sensor, options, params, sources, derived, facts
 
     def user_of(self, stack, preset, auto=None):
         """The stored user values of the stack for this data source that still apply: entries the
@@ -535,9 +555,7 @@ class SlamConfigs:
 
     def plan(self, stack, preset=None):
         """The record of a start of `stack` with `preset`, without writing anything."""
-        with self._auto_lock:
-            spec, kind, sensor, options, params, sources = self._auto(stack, preset)
-            derived, facts = self._derived, self._facts
+        spec, kind, sensor, options, params, sources, derived, facts = self._auto(stack, preset)
         user = self.user_of(stack, preset, params)
         for key, value in user.items():
             params[key], sources[key] = value, 'user'
@@ -556,9 +574,7 @@ class SlamConfigs:
     def describe(self, stack, preset=None):
         """Everything the page shows for `stack` on this data source: per parameter the base value, the value
         before the user's change (auto) with its layer, the user's value and, when tunable, the range."""
-        with self._auto_lock:
-            spec, kind, sensor, options, auto, sources = self._auto(stack, preset)
-            derived, facts = self._derived, self._facts
+        spec, kind, sensor, options, auto, sources, derived, facts = self._auto(stack, preset)
         user = self.user_of(stack, preset, auto)
         # A rule's value that is not the automatic one (the rule is not enabled, or an option switch set the
         # parameter after it): shown as a suggestion
@@ -577,8 +593,7 @@ class SlamConfigs:
     def set_user(self, stack, preset, values):
         """Store the user's values of `stack` for this data source (replacing the old ones) and describe the
         result. Values equal to the automatic ones are not stored."""
-        with self._auto_lock:
-            spec, _, _, _, auto, _ = self._auto(stack, preset)
+        spec, _, _, _, auto, _, _, _ = self._auto(stack, preset)
         values = {k: v for k, v in check_user(spec, values or {}).items() if auto[k] != v}
         self.overrides.set(stack, self.scope_of(preset), values)
         return self.describe(stack, preset)
@@ -611,27 +626,31 @@ class SlamConfigs:
             return self._last.get(stack)
 
 
-def register_slam_config_routes(app, configs, preset_of):
+def register_slam_config_routes(app, configs, preset_of, measure=None):
     """preset_of(stack, bag) -> the preset a start of `stack` would get on the Playback page for that bag
     (None for the simulation); it may raise an HTTPException itself."""
     from fastapi import HTTPException
 
-    def call(stack, fn, *args):
+    def call(stack, bag, fn, *args):
         if not configs.has(stack):
             raise HTTPException(404, detail={'code': 'slam_config_none', 'params': {'name': stack}})
         try:
-            return fn(stack, *args)
+            preset = preset_of(stack, bag)
+            if measure and bag:
+                with configs.observation(preset, measure(bag)):
+                    return fn(stack, preset, *args)
+            return fn(stack, preset, *args)
         except SlamConfigError as e:
             raise HTTPException(400, detail={'code': 'slam_config_invalid', 'params': {'reason': str(e)}})
 
     @app.get('/api/slam_config/{stack}')
     def get_slam_config(stack: str, bag: str | None = None):
-        return call(stack, configs.describe, preset_of(stack, bag))
+        return call(stack, bag, configs.describe)
 
     @app.put('/api/slam_config/{stack}')
     def put_slam_config(stack: str, body: dict, bag: str | None = None):
-        return call(stack, configs.set_user, preset_of(stack, bag), body.get('values'))
+        return call(stack, bag, configs.set_user, body.get('values'))
 
     @app.delete('/api/slam_config/{stack}')
     def delete_slam_config(stack: str, bag: str | None = None):
-        return call(stack, configs.set_user, preset_of(stack, bag), {})
+        return call(stack, bag, configs.set_user, {})

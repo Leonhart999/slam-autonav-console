@@ -5,8 +5,11 @@ Pure Python: bags are fake folders with a metadata.yaml, processes and the ROS n
 from pathlib import Path
 import sys
 import tempfile
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from robot_console.playback import (Playback, PlaybackError, find_bags, match_inputs, play_args,  # noqa: E402
@@ -129,6 +132,8 @@ class FindAndMatchTests(unittest.TestCase):
 
 class FakeStack:
     def __init__(self, state='idle'):
+        self.generation = 1
+        self.instance_lock = threading.RLock()
         self._state, self.started_at, self.exit_code = state, 100.0, None
 
     def state(self):
@@ -143,11 +148,14 @@ class StartTests(unittest.TestCase):
                        'mapping_fastlio': FakeStack()}
         self.started, self.stopped = [], []
 
-        def stop(name):                     # the player exits on SIGINT with a non-zero code
+        def stop(name, *, expected_generation):  # the player exits on SIGINT with a non-zero code
             self.stopped.append(name)
             self.stacks[name]._state, self.stacks[name].exit_code = 'exited', -2
-        procs = SimpleNamespace(get=self.stacks.get, stop=stop,
-                                start=lambda name, args, preset, origin: self.started.append((name, args)))
+        def start(name, args, preset, origin, *, before_launch):
+            before_launch()
+            self.started.append((name, args))
+
+        procs = SimpleNamespace(get=self.stacks.get, stop=stop, start=start)
         self.subscribers = 1
         self.clock, self.odom_stamp = None, None
         node = SimpleNamespace(count_subscribers=lambda topic: self.subscribers, sim_now=lambda: self.clock)
@@ -169,6 +177,102 @@ class StartTests(unittest.TestCase):
     def test_needs_a_running_slam_with_the_inputs(self):
         self.assertEqual(self.code(self.bag), 'playback_need_slam')
 
+    def test_stop_during_prepare_prevents_player_spawn(self):
+        self.stacks['mapping_glim_lidar']._state = 'running'
+        self.pb._procs.request_stop = self.stopped.append
+        original = self.pb._find
+
+        def delayed(path):
+            self.pb.request_stop()
+            return original(path)
+
+        with patch.object(self.pb, '_find', delayed):
+            self.assertEqual(self.code(self.bag), 'playback_not_running')
+        self.assertFalse(self.started)
+
+    def test_stop_during_spawn_observes_the_new_generation(self):
+        self.stacks['mapping_glim_lidar']._state = 'running'
+        player = self.stacks['playback']
+        entered, release = threading.Event(), threading.Event()
+
+        def spawn(*args, before_launch):
+            before_launch()
+            entered.set()
+            self.assertTrue(release.wait(4))
+            player.generation += 1
+
+        self.pb._procs.request_stop = lambda name: self.stopped.append(player.generation)
+        with patch.object(self.pb._procs, 'start', spawn), ThreadPoolExecutor(2) as pool:
+            first = pool.submit(self.pb.start, self.bag)
+            try:
+                self.assertTrue(entered.wait(2))
+                stop = pool.submit(self.pb.request_stop)
+            finally:
+                release.set()
+            first.result(5)
+            stop.result(5)
+        self.assertEqual(self.stopped, [2])
+
+    def test_old_session_cannot_stop_replacement_player(self):
+        self.stacks['mapping_glim_lidar']._state = 'running'
+        with patch.object(self.pb, '_monitor'):
+            self.pb.start(self.bag)
+        player = self.stacks['playback']
+        player.generation += 1
+        player._state = 'running'
+        self.pb._stop_owned('playback', self.pb._cur['owned'])
+        self.assertFalse(self.stopped)
+
+    def test_start_serializes_the_whole_session(self):
+        self.stacks['mapping_glim_lidar']._state = 'running'
+        entered, release = threading.Event(), threading.Event()
+
+        def start(*args, before_launch):
+            before_launch()
+            self.started.append(args)
+            entered.set()
+            self.assertTrue(release.wait(3))
+            self.stacks['playback']._state = 'running'
+
+        with patch.object(self.pb._procs, 'start', start), patch.object(self.pb, '_monitor'), ThreadPoolExecutor(2) as pool:
+            first = pool.submit(self.pb.start, self.bag)
+            try:
+                self.assertTrue(entered.wait(2))
+                second = pool.submit(self.code, self.bag)
+            finally:
+                release.set()
+            first.result(3)
+            self.assertEqual(second.result(3), 'stack_running')
+        self.assertEqual(len(self.started), 1)
+        self.assertFalse(self.stopped)
+
+    def test_stale_pause_and_speed_reply_do_not_affect_new_session(self):
+        self.stacks['mapping_glim_lidar']._state = 'running'
+        self.pb.start(self.bag)
+        self.stacks['playback']._state = 'running'
+        service = SimpleNamespace(Request=lambda **kwargs: object())
+        api = SimpleNamespace(Pause=service, Resume=service, SetRate=service)
+
+        def replaced(*args):
+            self.pb._cur = dict(self.pb._cur)
+            return SimpleNamespace(success=True)
+
+        with patch.dict(sys.modules, {'rosbag2_interfaces.srv': api}), patch.object(self.pb, '_call', replaced):
+            for command, arg in [(self.pb.pause, True), (self.pb.set_rate, 2)]:
+                with self.assertRaises(PlaybackError):
+                    command(arg)
+                self.assertFalse(self.pb._cur['paused'])
+                self.assertEqual(self.pb._cur['rate'], 1)
+
+    def test_reject_nonfinite_positions_and_skip_malformed_bag(self):
+        bad = Path(self.tmp.name) / 'broken'
+        bad.mkdir()
+        (bad / 'metadata.yaml').write_text('rosbag2_bagfile_information: []')
+        self.assertEqual(len(self.pb.bags()), 1)
+        for value in (float('nan'), float('inf')):
+            self.assertEqual(self.code(self.bag, 1, value), 'playback_bad_range')
+            self.assertEqual(self.code(self.bag, 1, 0, value), 'playback_bad_range')
+
     def test_part_of_the_bag(self):
         self.stacks['mapping_glim_lidar']._state = 'running'
         self.assertEqual(self.code(self.bag, 1.0, 50.0, 50.5), 'playback_bad_range')   # shorter than 1 s
@@ -187,6 +291,24 @@ class StartTests(unittest.TestCase):
         self.assertTrue(st['finished'])
         self.assertEqual(st['position'], 30.0)
         self.assertEqual(self.pb.session_info()['bag_range'], [10.0, 30.0])
+
+    def test_paused_playback_does_not_advance_or_stop_at_end(self):
+        self.stacks['mapping_glim_lidar']._state = 'running'
+        self.pb.start(self.bag, 1.0, 10.0, 20.0)
+        self.stacks['playback']._state = 'running'
+        service = SimpleNamespace(Request=object)
+        with patch.dict(sys.modules, {'rosbag2_interfaces.srv': SimpleNamespace(Pause=service, Resume=service)}), \
+                patch.object(self.pb, '_call'):
+            self.pb.pause(True)
+        self.clock = self.pb._cur['start'] + 20.5
+        self.assertTrue(self.pb.status()['paused'])
+        self.assertEqual(self.pb.status()['position'], 10.0)
+        # Allow exactly one monitor iteration, without sleeping or touching the ROS graph.
+        with patch('robot_console.playback.time.sleep',
+                   side_effect=lambda _: setattr(self.stacks['playback'], '_state', 'exited')):
+            self.pb._watch(self.pb._cur)
+        self.assertEqual(self.stopped, [])
+        self.assertFalse(self.pb.status()['finished'])
 
     def test_user_stop_is_not_finished(self):
         self.stacks['mapping_glim_lidar']._state = 'running'

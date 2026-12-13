@@ -10,6 +10,7 @@
 名称只允许字母、数字、_、-（防止路径穿越）；同名地图已存在时拒绝，不覆盖。
 """
 import json
+import logging
 import os
 import re
 import shutil
@@ -19,6 +20,8 @@ import tempfile
 import sqlite3
 from contextlib import closing
 import time
+
+from .scan_recordings import ScanRecordings
 
 NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,64}$')
 
@@ -141,7 +144,7 @@ def write_scan_poses(recording, path):
 
 class MapLibrary:
 
-    def __init__(self, cfg, node, mapping, info_fn, procs=None):
+    def __init__(self, cfg, node, mapping, info_fn, procs=None, *, recordings=None):
         """info_fn：无参函数，返回当前场景预设、命令等信息（写进 meta.json）。
         procs: ProcessManager, needed for SLAM profiles with save_mode 'dump' (saving stops the SLAM process).
         Where each SLAM writes its map comes from mapping.profile (console.yaml mapping.slam_profiles)."""
@@ -150,6 +153,7 @@ class MapLibrary:
         self._mapping = mapping
         self._procs = procs
         self._info_fn = info_fn
+        self._recordings = recordings or ScanRecordings()
         self._lock = threading.Lock()
         self._done_evt = threading.Event()
         self._done_evt.set()
@@ -192,13 +196,14 @@ class MapLibrary:
         with self._lock:
             if self._job['state'] == 'running':
                 raise SaveError('save_busy', name=self._job.get('name'))
-            source = self._mapping.save_source()
+            source = self._recordings.capture(self._mapping.save_source)
             first = 'stop_slam' if source['profile']['save_mode'] == 'dump' else 'map_save'
             self._job = {'state': 'running', 'name': name, 'step': first, 'started': time.time()}
             self._done_evt.clear()
             try:
                 threading.Thread(target=self._run, args=(name, source), daemon=True).start()
             except RuntimeError:
+                self._recordings.release(source)
                 self._job['state'] = 'failed'
                 self._done_evt.set()
                 raise
@@ -210,6 +215,7 @@ class MapLibrary:
     def _run(self, name, source):
         from .atomic_rename import rename_noreplace
         final = self.map_dir(name)
+        published = None
         try:
             os.makedirs(self.maps_dir, exist_ok=True)
             with tempfile.TemporaryDirectory(prefix='.map-save-', dir=self.maps_dir) as stage:
@@ -220,6 +226,8 @@ class MapLibrary:
                     rename_noreplace(stage, final)
                 except FileExistsError:
                     raise SaveError('map_exists', name=name)
+            if result.pop('_has_recording', False):
+                published = name
             result['dir'] = final
             run_error = None
             if source['run']:
@@ -234,6 +242,12 @@ class MapLibrary:
             outcome = dict(state='failed', code=e.code, params=e.params)
         except Exception as e:
             outcome = dict(state='failed', code='save_error', params={'reason': repr(e)})
+        try:
+            self._recordings.release(source, published)
+        except OSError as exc:
+            logging.getLogger(__name__).exception('Cannot mark the scan recording as used')
+            if published:
+                result['scan_error'] = str(exc)
         with self._lock:
             self._job.update(outcome, finished=time.time())
             self._done_evt.set()
@@ -299,20 +313,17 @@ class MapLibrary:
         self._step('copy')
         st = source
         self._mapping.export_source(os.path.join(d, 'data'), st['run'])
-        # Raw scans recorded with the playback ("Save raw scans"): keep their poses with the map and mark the
-        # recording as used, so it is not deleted when the SLAM stops
+        # 地图发布成功后才把临时扫描引用转换成正式标记。
         recording = source['info'].get('input_recording')
+        scan_error = None
         if recording:
             try:
                 os.makedirs(os.path.join(d, 'data'), exist_ok=True)
-                scans = write_scan_poses(recording, os.path.join(d, 'data', 'scan_poses.tum'))
-            except (OSError, ValueError):
-                scans = 0
-            if scans:
-                with open(os.path.join(recording, 'used_by_maps.txt'), 'a', encoding='utf-8') as f:
-                    f.write(name + '\n')
-            else:
+                if not write_scan_poses(recording, os.path.join(d, 'data', 'scan_poses.tum')):
+                    raise ValueError('No complete raw scan poses')
+            except (OSError, ValueError) as exc:
                 recording = None
+                scan_error = str(exc)
 
         # 3. 投影成 2D 栅格（失败时 3D 地图仍然保留，meta 里 grid 为 null）
         self._step('project')
@@ -369,10 +380,13 @@ class MapLibrary:
         }
         # only a recording whose poses were stored with the map counts (see step 2)
         meta.pop('input_recording', None)
+        if scan_error:
+            meta['scan_error'] = scan_error
         if recording:
             meta['input_recording'] = recording
             meta['files']['data/'] += '; data/scan_poses.tum: pose of every recorded raw scan'
         with open(os.path.join(d, 'meta.json'), 'w', encoding='utf-8') as f:
             json.dump(meta, f, ensure_ascii=False, indent=2)
-        return {'dir': d, 'points': meta['points'], 'voxels': meta['voxels'], 'grid': grid,
+        return {'_has_recording': bool(recording), 'scan_error': scan_error,
+                'dir': d, 'points': meta['points'], 'voxels': meta['voxels'], 'grid': grid,
                 'project_error': project_error, 'figures_error': figures_error, 'run': st['run']}
