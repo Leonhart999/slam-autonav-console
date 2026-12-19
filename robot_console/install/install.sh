@@ -8,6 +8,7 @@
 # Options:
 #   --cn            use mirrors in mainland China (TUNA for Ubuntu/pip, USTC for ROS, npmmirror for Node/npm)
 #   --skip-apt      do not touch apt (system packages must already be installed)
+#   --skip-fuel     skip downloading optional Gazebo Fuel warehouse models (office & bag playback still work)
 #   --jobs N        parallel compile jobs (default: min(nproc, 4); lower it on machines with < 16 GB RAM)
 #   --cache DIR     where downloaded archives are kept and looked up first (default ~/.cache/robot_console_install).
 #                   Put archives there in advance to install without GitHub access; file names are printed on failure.
@@ -27,7 +28,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HERE/versions.env"
 WS="${ROS2_WS:-$HOME/ros2_ws}"
 SRC="$WS/src"
-CN=0; SKIP_APT=0; REBUILD_WEB=0
+CN=0; SKIP_APT=0; SKIP_FUEL=0; REBUILD_WEB=0
 JOBS=$(( $(nproc) < 4 ? $(nproc) : 4 ))
 CACHE="$HOME/.cache/robot_console_install"
 
@@ -35,6 +36,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --cn) CN=1 ;;
         --skip-apt) SKIP_APT=1 ;;
+        --skip-fuel) SKIP_FUEL=1 ;;
         --jobs) JOBS="$2"; shift ;;
         --cache) CACHE="$2"; shift ;;
         --rebuild-web) REBUILD_WEB=1 ;;
@@ -55,28 +57,40 @@ fi
 SUDO=sudo
 
 # fetch URL NAME: download URL to $CACHE/NAME unless it is already there; prints the local path.
-# When --cn is set (or GITHUB_MIRROR is provided), GitHub URLs try the mirror first and fall back to direct GitHub.
+# When --cn is set (or GITHUB_MIRROR is provided), GitHub URLs try mirror(s) first and fall back to direct GitHub.
 fetch() {
     local url="$1" name="$2" out="$CACHE/$2"
+    local curl_prog=(-sS)
+    [ -t 2 ] && curl_prog=(--progress-bar)
     if [ ! -s "$out" ]; then
-        local mirror="${GITHUB_MIRROR:-}"
-        [ -z "$mirror" ] && [ "$CN" -eq 1 ] && mirror="https://ghfast.top/"
-        if [ -n "$mirror" ] && [[ "$url" == https://github.com/* ]]; then
-            local murl="${mirror%/}/${url}"
-            info "downloading $name (via mirror)" >&2
-            if curl -fsSL --retry 2 --connect-timeout 15 -o "$out.part" "$murl" >&2; then
-                mv "$out.part" "$out"
-                echo "$out"
-                return 0
-            fi
-            rm -f "$out.part"
-            info "mirror failed, falling back to direct GitHub for $name" >&2
+        local -a mirrors=()
+        if [ -n "${GITHUB_MIRROR:-}" ]; then
+            mirrors=("$GITHUB_MIRROR")
+        elif [ "$CN" -eq 1 ]; then
+            mirrors=("https://ghfast.top/" "https://gh-proxy.com/")
+        fi
+        if [ "${#mirrors[@]}" -gt 0 ] && [[ "$url" == https://github.com/* ]]; then
+            local m murl
+            for m in "${mirrors[@]}"; do
+                murl="${m%/}/${url}"
+                info "downloading $name (via ${m%/})" >&2
+                if curl -fL "${curl_prog[@]}" --retry 1 --connect-timeout 15 --speed-time 30 --speed-limit 1024 -o "$out.part" "$murl" >&2; then
+                    mv "$out.part" "$out"
+                    echo "$out"
+                    return 0
+                fi
+                rm -f "$out.part"
+                info "mirror ${m%/} failed for $name" >&2
+            done
+            info "all mirrors failed, falling back to direct GitHub for $name" >&2
         fi
         info "downloading $name" >&2
-        curl -fsSL --retry 3 --connect-timeout 20 -o "$out.part" "$url" >&2 \
-            || die "download failed: $url
-       Put the file into $CACHE as '$name' (e.g. download it on another machine) and run again.
-       Behind a proxy, export https_proxy=http://host:port first."
+        local cn_hint=""
+        [ "$CN" -eq 0 ] && cn_hint=$'\n       In mainland China, rerun with --cn to enable mirrors.'
+        curl -fL "${curl_prog[@]}" --retry 2 --retry-delay 2 --connect-timeout 20 --speed-time 30 --speed-limit 1024 -o "$out.part" "$url" >&2 \
+            || { rm -f "$out.part"; die "download failed: $url
+       Put the file into $CACHE (hidden folder; check with: ls -la \"$CACHE\") as '$name' and run again.
+       Behind a proxy, run: export https_proxy=http://host:port (desktop proxies may not apply to terminals).${cn_hint}"; }
         mv "$out.part" "$out"
     fi
     echo "$out"
@@ -212,11 +226,15 @@ fi
 # The office and BIM worlds work without them. Behind a proxy, export https_proxy=http://host:port first.
 if [ -f "$SIM_DIR/models/fuel/Warehouse/model.sdf" ]; then
     info "Gazebo Fuel models present"
-elif bash "$SIM_DIR/tools/fetch_fuel_models.sh"; then
+elif [ "$SKIP_FUEL" -eq 1 ]; then
+    info "Skipping Gazebo Fuel warehouse models (--skip-fuel); office world and bag playback still work."
+    info "Run later: bash $SIM_DIR/tools/fetch_fuel_models.sh --cache $CACHE/fuel [--proxy http://host:port]"
+elif bash "$SIM_DIR/tools/fetch_fuel_models.sh" --cache "$CACHE/fuel"; then
     info "Gazebo Fuel models downloaded"
 else
     info "WARNING: Gazebo Fuel models could not be downloaded; the warehouse world will not load."
-    info "         Run later: bash $SIM_DIR/tools/fetch_fuel_models.sh [--proxy http://host:port]"
+    info "         Run later: bash $SIM_DIR/tools/fetch_fuel_models.sh --cache $CACHE/fuel [--proxy http://host:port]"
+    info "         Or rerun install.sh with --skip-fuel to skip this step."
 fi
 
 # FAST-LIO does not expand '~' in map_file_path, so the configs carry an absolute home path.

@@ -5,8 +5,9 @@
 # so they are not stored in this repository. Each download is pinned to a Fuel version and checked
 # against a SHA-256 hash, so every machine gets exactly the files the experiments were run with.
 #
-# Usage: bash tools/fetch_fuel_models.sh [--proxy http://host:port] [--force]
+# Usage: bash tools/fetch_fuel_models.sh [--proxy http://host:port] [--cache DIR] [--force]
 #   --proxy  HTTP(S) proxy for curl (curl also honours https_proxy / HTTPS_PROXY)
+#   --cache  keep and reuse downloaded zip archives in DIR (or set FUEL_CACHE=DIR)
 #   --force  download again even if a model folder already exists
 # After downloading, rebuild the package so the models are installed: colcon build --packages-select sim_robot
 set -euo pipefail
@@ -14,13 +15,15 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 DEST="$HERE/models/fuel"
 BASE=${FUEL_BASE:-https://fuel.gazebosim.org/1.0}   # FUEL_BASE: a mirror with the same layout
+CACHE=${FUEL_CACHE:-}
 PROXY=()
 FORCE=0
 while [ $# -gt 0 ]; do
     case "$1" in
         --proxy) PROXY=(-x "$2"); shift 2 ;;
+        --cache) CACHE="$2"; shift 2 ;;
         --force) FORCE=1; shift ;;
-        -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
@@ -42,6 +45,10 @@ ITEMS=(
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$DEST"
+[ -n "$CACHE" ] && mkdir -p "$CACHE"
+
+CURL_PROGRESS=(-sS)
+[ -t 2 ] && CURL_PROGRESS=(--progress-bar)
 
 for item in "${ITEMS[@]}"; do
     IFS='|' read -r owner kind name version sha target <<<"$item"
@@ -50,13 +57,45 @@ for item in "${ITEMS[@]}"; do
         continue
     fi
     enc=${name// /%20}
-    zip="$TMP/$target.zip"
-    echo "fetch  $owner/$name (v$version)"
-    curl -fsSL --retry 3 -m 600 "${PROXY[@]}" -o "$zip" "$BASE/$owner/$kind/$enc/$version/$enc.zip"
-    got=$(sha256sum "$zip" | cut -d' ' -f1)
-    if [ "$got" != "$sha" ]; then
-        echo "FAIL   $target: SHA-256 mismatch (got $got)" >&2
-        exit 1
+    url="$BASE/$owner/$kind/$enc/$version/$enc.zip"
+    if [ -n "$CACHE" ]; then
+        zip="$CACHE/$target.zip"
+    else
+        zip="$TMP/$target.zip"
+    fi
+
+    need_download=1
+    if [ -s "$zip" ]; then
+        got=$(sha256sum "$zip" | cut -d' ' -f1)
+        if [ "$got" = "$sha" ]; then
+            echo "cache  $target ($zip)"
+            need_download=0
+        else
+            echo "warn   cached $zip SHA-256 mismatch, re-downloading" >&2
+            rm -f "$zip"
+        fi
+    fi
+
+    if [ "$need_download" -eq 1 ]; then
+        echo "fetch  $owner/$name (v$version)"
+        if ! curl -fL "${CURL_PROGRESS[@]}" --retry 2 --retry-delay 2 \
+                --connect-timeout 20 --speed-time 30 --speed-limit 1024 -m 300 \
+                "${PROXY[@]}" -o "$zip.part" "$url"; then
+            rm -f "$zip.part"
+            echo "FAIL   $target: download failed ($url)" >&2
+            if [ -n "$CACHE" ]; then
+                echo "       Put the zip into $CACHE/$target.zip (e.g. from another machine) and run again." >&2
+            fi
+            echo "       Behind a proxy, run: export https_proxy=http://host:port (or pass --proxy)." >&2
+            exit 1
+        fi
+        mv "$zip.part" "$zip"
+        got=$(sha256sum "$zip" | cut -d' ' -f1)
+        if [ "$got" != "$sha" ]; then
+            rm -f "$zip"
+            echo "FAIL   $target: SHA-256 mismatch (got $got)" >&2
+            exit 1
+        fi
     fi
     if [ "$kind" = models ]; then
         rm -rf "$DEST/$target"
