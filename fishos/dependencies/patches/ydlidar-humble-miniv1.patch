@@ -1,0 +1,99 @@
+diff --git a/sdk/src/ydlidar_driver.cpp b/sdk/src/ydlidar_driver.cpp
+index 4980d7b..c457a1e 100644
+--- a/sdk/src/ydlidar_driver.cpp
++++ b/sdk/src/ydlidar_driver.cpp
+@@ -1001,9 +1001,13 @@ result_t YDlidarDriver::waitPackage(node_info *node, uint32_t timeout) {
+                                                   *node).distance_q2 / 2.0))) / 155.3) / ((
+                                                       *node).distance_q2 / 2.0))) * 180.0 / 3.1415) * 64.0);
+         } else  {
+-          AngleCorrectForDistance = (int32_t)(((atan(((21.8 * (155.3 - ((
+-                                                  *node).distance_q2 / 4.0))) / 155.3) / ((
+-                                                      *node).distance_q2 / 4.0))) * 180.0 / 3.1415) * 64.0);
++          // MiniV1 correction follows CSPC SDK lidar_data_processing.cpp.
++          // Distance's two low bits carry quality; remaining bits are mm.
++          const double distance_mm = (*node).distance_q2 >> 2;
++          AngleCorrectForDistance = distance_mm > 0
++            ? static_cast<int32_t>(atan(19.16 * (distance_mm - 90.15) /
++                                       (90.15 * distance_mm)) * 64.0)
++            : 0;
+         }
+       }
+ 
+diff --git a/src/ydlidar_node.cpp b/src/ydlidar_node.cpp
+index 38988cb..67970f5 100644
+--- a/src/ydlidar_node.cpp
++++ b/src/ydlidar_node.cpp
+@@ -88,49 +88,49 @@ int main(int argc, char *argv[])
+   bool m_isToFLidar = false;
+   bool m_Inverted = true;
+ 
+-  node->declare_parameter<std::string>("port");
++  node->declare_parameter<std::string>("port", port);
+   node->get_parameter("port", port);
+ 
+-  node->declare_parameter<std::string>("frame_id");
++  node->declare_parameter<std::string>("frame_id", frame_id);
+   node->get_parameter("frame_id", frame_id);
+ 
+-  node->declare_parameter<std::string>("ignore_array");
++  node->declare_parameter<std::string>("ignore_array", list);
+   node->get_parameter("ignore_array", list);
+ 
+-  node->declare_parameter<int>("baudrate");
++  node->declare_parameter<int>("baudrate", baudrate);
+   node->get_parameter("baudrate", baudrate);
+ 
+-  node->declare_parameter<int>("samp_rate");
++  node->declare_parameter<int>("samp_rate", samp_rate);
+   node->get_parameter("samp_rate", samp_rate);
+ 
+-  node->declare_parameter<bool>("resolution_fixed");
++  node->declare_parameter<bool>("resolution_fixed", resolution_fixed);
+   node->get_parameter("resolution_fixed", resolution_fixed);
+ 
+-  node->declare_parameter<bool>("singleChannel");
++  node->declare_parameter<bool>("singleChannel", m_singleChannel);
+   node->get_parameter("singleChannel", m_singleChannel);
+ 
+-  node->declare_parameter<bool>("auto_reconnect");
++  node->declare_parameter<bool>("auto_reconnect", auto_reconnect);
+   node->get_parameter("auto_reconnect", auto_reconnect);
+ 
+-  node->declare_parameter<bool>("reversion");
++  node->declare_parameter<bool>("reversion", reversion);
+   node->get_parameter("reversion", reversion);
+ 
+-  node->declare_parameter<bool>("isToFLidar");
++  node->declare_parameter<bool>("isToFLidar", m_isToFLidar);
+   node->get_parameter("isToFLidar", m_isToFLidar);
+ 
+-  node->declare_parameter<double>("angle_max");
++  node->declare_parameter<double>("angle_max", angle_max);
+   node->get_parameter("angle_max", angle_max);
+ 
+-  node->declare_parameter<double>("angle_min");
++  node->declare_parameter<double>("angle_min", angle_min);
+   node->get_parameter("angle_min", angle_min);
+ 
+-  node->declare_parameter<double>("max_range");
++  node->declare_parameter<double>("max_range", max_range);
+   node->get_parameter("max_range", max_range);
+ 
+-  node->declare_parameter<double>("min_range");
++  node->declare_parameter<double>("min_range", min_range);
+   node->get_parameter("min_range", min_range);
+ 
+-  node->declare_parameter<double>("frequency");
++  node->declare_parameter<double>("frequency", frequency);
+   node->get_parameter("frequency", frequency);
+ 
+   std::vector<float> ignore_array = split(list, ',');
+@@ -192,7 +192,7 @@ int main(int argc, char *argv[])
+ 
+   auto laser_pub = node->create_publisher<sensor_msgs::msg::LaserScan>("scan", rclcpp::SensorDataQoS());
+ 
+-  rclcpp::WallRate loop_rate(8);
++  rclcpp::WallRate loop_rate(30);
+ 
+   while (ret && rclcpp::ok())
+   {

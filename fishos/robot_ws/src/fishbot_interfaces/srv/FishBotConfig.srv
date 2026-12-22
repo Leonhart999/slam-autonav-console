@@ -1,0 +1,9 @@
+uint8 operation
+string key
+string value
+---
+bool success
+bool restart_required
+string key
+string value
+string message

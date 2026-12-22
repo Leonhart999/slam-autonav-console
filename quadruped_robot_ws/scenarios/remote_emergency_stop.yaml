@@ -1,0 +1,7 @@
+name: remote_emergency_stop
+source_case_id: TC-SAFE-002
+kind: safety
+check: remote_emergency_stop
+expected:
+  safety_mode: SAFE_STOP
+schema_version: 4

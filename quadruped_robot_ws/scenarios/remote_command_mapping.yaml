@@ -1,0 +1,13 @@
+name: remote_command_mapping
+source_case_id: TC-HMI-001
+kind: hmi
+source: REMOTE
+command: TROT
+linear_x: 0.3
+angular_z: 0.1
+expected:
+  hmi_state: NORMAL
+  command_accepted: true
+  mapped_target: TROT
+  safe_to_operate: true
+schema_version: 5

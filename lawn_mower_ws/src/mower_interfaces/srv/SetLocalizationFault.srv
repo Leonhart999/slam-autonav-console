@@ -1,0 +1,13 @@
+# Inject a localization fault into the simulator's published /odom estimate.
+# Supported modes: none (clear), drift (accumulate rate per second), jump (step offset).
+string mode
+float32 drift_x
+float32 drift_y
+float32 drift_yaw
+float32 jump_x
+float32 jump_y
+float32 jump_yaw
+---
+bool success
+string message
+string active_mode

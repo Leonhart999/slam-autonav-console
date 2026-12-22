@@ -1,0 +1,18 @@
+schema_version: 5
+name: endurance_dynamic_cold_battery
+source_case_id: TC-PWR-001
+description: 零下 10 度环境下有效容量折减和续航衰减
+kind: endurance
+capacity_wh: 500.0
+ambient_temperature_c: -10.0
+internal_resistance_ohm: 0.14
+power_w: 220.0
+speed_mps: 0.20
+time_scale: 20.0
+duration_seconds: 60.0
+expected:
+  power_state: NORMAL
+  soc_monotonic: true
+  min_usable_capacity_wh: 325.0
+  max_usable_capacity_wh: 325.0
+  max_projected_range_km: 1.0

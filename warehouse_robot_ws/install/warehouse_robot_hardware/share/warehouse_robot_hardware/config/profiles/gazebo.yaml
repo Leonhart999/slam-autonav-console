@@ -1,0 +1,21 @@
+schema_version: '1.0'
+profile_name: warehouse_gazebo_v1
+mode: gazebo
+available: false
+capabilities:
+  - differential_drive
+  - laser_scan
+  - imu
+  - battery_state
+  - emergency_stop
+  - bumper
+topics:
+  scan: {topic: /scan, type: sensor_msgs/msg/LaserScan, timeout_sec: 0.6}
+  odom: {topic: /odom, type: nav_msgs/msg/Odometry, timeout_sec: 0.6}
+  battery: {topic: /battery_state, type: sensor_msgs/msg/BatteryState, timeout_sec: 2.5}
+  emergency_stop: {topic: /emergency_stop, type: std_msgs/msg/Bool, timeout_sec: 0.6}
+  bumper: {topic: /bumper, type: std_msgs/msg/Bool, timeout_sec: 0.6}
+hardware:
+  platform: gazebo_classic_planned
+  driver_version: pending
+  calibration_version: pending

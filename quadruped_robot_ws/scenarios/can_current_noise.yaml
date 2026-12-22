@@ -1,0 +1,11 @@
+name: can_current_noise
+source_case_id: TC-COMM-003
+kind: communication
+can_load_ratio: 0.62
+can_peak_load_ratio: 0.76
+can_error_count_growth: 0
+expected:
+  communication_state: HEALTHY
+  max_can_error_count_growth: 0
+  safe_to_operate: true
+schema_version: 4

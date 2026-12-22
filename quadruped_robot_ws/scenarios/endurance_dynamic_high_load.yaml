@@ -1,0 +1,19 @@
+schema_version: 5
+name: endurance_dynamic_high_load
+source_case_id: TC-PWR-003
+description: 高负载 Trot 的峰值、平均功率和单位里程能耗
+kind: endurance
+power_w: 450.0
+speed_mps: 0.30
+ambient_temperature_c: 35.0
+internal_resistance_ohm: 0.10
+time_scale: 20.0
+duration_seconds: 60.0
+expected:
+  power_state: NORMAL
+  soc_monotonic: true
+  min_peak_power_w: 450.0
+  max_peak_power_w: 450.0
+  min_energy_per_km_wh: 416.6
+  max_energy_per_km_wh: 416.8
+  max_temperature_c: 60.0

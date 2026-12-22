@@ -1,0 +1,15 @@
+schema_version: 2
+name: payload_traverse
+source_case_id: TC-MOT-017
+description: 7 千克负载下平地低速通过
+kind: terrain
+terrain: flat
+gait: WALK
+speed_mps: 0.15
+friction: 1.0
+payload_kg: 7.0
+seed: 211
+expected:
+  success: true
+  max_slip_ratio: 0.05
+  min_stability_margin: 0.10

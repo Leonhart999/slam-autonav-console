@@ -1,0 +1,28 @@
+✔ map/route export, preview, restore and storage failure through real desktop IPC (17152.300992ms)
+✔ bag replay selection, playback, seeking, import/export and responsive layout (3270.961478ms)
+✔ calibration sampling, confirmed writes, restart, retest and interruption (4002.31462ms)
+✔ cruise editor, map selection, templates, execution and failure controls (2294.026929ms)
+✔ install is serialized, orders dependencies, restores results and limits log output (20.085945ms)
+✔ unsupported, satisfied and busy robot plans never launch a terminal (0.334905ms)
+✔ readonly checker reports real host and missing separate Agent without creating workspace (1169.208977ms)
+✔ installer dry run preserves Agent parameters and never executes installation (16.950798ms)
+✔ environment UI reviews plan, tracks progress and refreshes after completion (3676.70964ms)
+✔ native offline diagnostic/report export, cancellation and invalid task protection (1556.137681ms)
+✔ export buttons select terminal task and show success, cancel and error (842.478534ms)
+✔ exported HTML loads linked photos and prints as a standalone document (448.649524ms)
+✔ monitor directory, selection, pause, stale data, errors, export and responsive layout (4757.030951ms)
+✔ navigation process, canvas layers and task/map isolation (1302.982145ms)
+✔ patrol tabs, create plan, scheduling consent, live execution and cancel, responsive layout (1347.536285ms)
+✔ offline region editing, rotated coordinates, validation, persistence and discard guards (54077.460625ms)
+✔ task setup, initial pose, confirmation, region/point goals, cancellation and history (5886.191741ms)
+✔ hold/release, keyboard, blur, page change and device failure (4919.020594ms)
+✔ vision shares owners, ignores stopped-process results and clears stale frames (2492.514351ms)
+✔ task observation views, exact-frame boxes, filtering, selection and stale clearing (1165.73643ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 76452.175301

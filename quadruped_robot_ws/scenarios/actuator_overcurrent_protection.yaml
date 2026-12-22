@@ -1,0 +1,9 @@
+name: actuator_overcurrent_protection
+source_case_id: TC-EXEC-004/FI-021
+kind: actuator
+motor_current_a: 35.0
+expected:
+  actuator_state: PROTECTED
+  safe_to_operate: false
+  min_torque_derate_ratio: 0.0
+schema_version: 3

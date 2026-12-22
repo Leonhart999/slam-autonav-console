@@ -1,0 +1,32 @@
+scenario:
+  id: dynamic_obstacle_crossing
+  description: 移动障碍横穿覆盖路径，导航减速或避让后继续完成任务。
+  initial_battery: 1.0
+  timeout_sec: 75.0
+  goal:
+    lawn_id: moving_obstacle_lawn
+    target_coverage_ratio: 0.01
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 5.0
+      type: spawn_obstacle
+      obstacle_id: walker
+      x: -2.00
+      y: -2.00
+      radius: 0.16
+      velocity_x: 0.0
+      velocity_y: -0.30
+    - at_sec: 9.0
+      type: remove_obstacle
+      obstacle_id: walker
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.01
+    required_mission_states:
+      - MOWING
+    required_voice_events:
+      - mission_completed

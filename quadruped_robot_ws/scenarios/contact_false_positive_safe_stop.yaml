@@ -1,0 +1,13 @@
+name: contact_false_positive_safe_stop
+source_case_id: FI-005
+kind: sensor_health
+fault_type: contact_false_positive
+fault_value: 1.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: UNSAFE
+  safe_to_operate: false
+  reset_required: false
+  active_fault: contact_false_positive
+  safety_mode: SAFE_STOP
+schema_version: 6

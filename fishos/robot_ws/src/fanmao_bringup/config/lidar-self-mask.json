@@ -1,0 +1,8 @@
+{
+  "description": "Disabled pending camera-removal comparison: near returns changed direction without a confirmed mounting change. Bounds below are an unconfirmed earlier sample, not an active mask.",
+  "enabled": false,
+  "centerDegrees": -81.0,
+  "halfWidthDegrees": 1.0,
+  "minDistance": 0.15,
+  "maxDistance": 0.19
+}

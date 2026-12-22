@@ -1,0 +1,9 @@
+name: actuator_command_latency
+source_case_id: TC-EXEC-011
+kind: actuator
+command_latency_ms: 1.6
+expected:
+  actuator_state: NORMAL
+  max_command_latency_ms: 2.0
+  safe_to_operate: true
+schema_version: 3

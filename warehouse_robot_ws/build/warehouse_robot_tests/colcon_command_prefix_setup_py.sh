@@ -1,0 +1,13 @@
+# generated from colcon_core/shell/template/command_prefix.sh.em
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/share/warehouse_robot_diagnostics/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_fault_injection/share/warehouse_robot_fault_injection/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_localization/share/warehouse_robot_localization/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_mission/share/warehouse_robot_mission/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/share/warehouse_robot_safety/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_simulation/share/warehouse_robot_simulation/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_transport_faults/share/warehouse_robot_transport_faults/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization/package.sh"
+. "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/package.sh"

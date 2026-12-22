@@ -1,0 +1,14 @@
+name: encoder_stuck_safe_stop
+source_case_id: FI-004
+kind: sensor_health
+fault_type: encoder_stuck
+fault_value: 1.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: UNSAFE
+  max_stuck_encoder_count: 1
+  safe_to_operate: false
+  reset_required: true
+  active_fault: encoder_stuck
+  safety_mode: SAFE_STOP
+schema_version: 6

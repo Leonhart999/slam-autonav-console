@@ -1,0 +1,19 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from warehouse_robot_interfaces/srv/ExportReport.srv
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module srv {
+    struct ExportReport_Request {
+      string output_dir;
+    };
+    struct ExportReport_Response {
+      boolean success;
+
+      string report_path;
+
+      string message;
+    };
+  };
+};

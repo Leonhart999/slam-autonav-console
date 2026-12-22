@@ -1,0 +1,265 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: 显示
+    Property Tree Widget:
+      Expanded:
+        - /仓库地图1
+        - /机器人与站点1
+        - /激光雷达1
+      Splitter Ratio: 0.55
+    Tree Height: 610
+  - Class: rviz_common/Selection
+    Name: 选择
+  - Class: rviz_common/Tool Properties
+    Name: 工具属性
+  - Class: rviz_common/Views
+    Name: 视角
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Alpha: 0.35
+      Cell Size: 0.5
+      Class: rviz_default_plugins/Grid
+      Color: 90; 100; 115
+      Enabled: true
+      Name: 坐标网格
+      Plane: XY
+      Plane Cell Count: 32
+      Reference Frame: odom
+    - Alpha: 0.7
+      Class: rviz_default_plugins/Map
+      Color Scheme: map
+      Draw Behind: true
+      Enabled: true
+      Name: 仓库地图
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /warehouse/map
+      Update Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /warehouse/map_updates
+      Use Timestamp: false
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: 机器人与站点
+      Namespaces:
+        fault_obstacle: true
+        lane_arrows: true
+        lane_markings: true
+        loading_docks: true
+        mission_waypoint_beacons: true
+        mission_waypoint_directions: true
+        mission_waypoint_labels: true
+        mission_waypoint_zones: true
+        rack_inventory: true
+        rack_labels: true
+        rack_levels: true
+        robot: true
+        scenario_actor_labels: true
+        scenario_actors: true
+        scenario_static: true
+        scenario_static_label: true
+        shelves: true
+        station_labels: true
+        stations: true
+        status: true
+        warehouse: true
+        warehouse_walls: true
+      Topic:
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /warehouse/markers
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 203; 70
+      Enabled: true
+      Head Diameter: 0.12
+      Head Length: 0.08
+      Length: 0.25
+      Line Style: Lines
+      Line Width: 0.035
+      Name: 行驶轨迹
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.04
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.05
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /warehouse/path
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 80; 210; 255
+      Enabled: true
+      Head Diameter: 0.12
+      Head Length: 0.08
+      Length: 0.25
+      Line Style: Lines
+      Line Width: 0.05
+      Name: Nav2 全局路径
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.06
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.05
+      Shaft Length: 0.1
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /plan
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 90; 180
+      Enabled: true
+      Head Diameter: 0.10
+      Head Length: 0.06
+      Length: 0.20
+      Line Style: Lines
+      Line Width: 0.035
+      Name: DWB 局部轨迹
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0.08
+      Pose Style: None
+      Radius: 0.03
+      Shaft Diameter: 0.04
+      Shaft Length: 0.08
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /local_plan
+    - Alpha: 0.9
+      Autocompute Intensity Bounds: true
+      Autocompute Value Bounds:
+        Max Value: 10
+        Min Value: 0
+        Value: true
+      Axis: Z
+      Channel Name: intensity
+      Class: rviz_default_plugins/LaserScan
+      Color: 255; 70; 70
+      Color Transformer: FlatColor
+      Decay Time: 0.2
+      Enabled: true
+      Invert Rainbow: false
+      Max Color: 255; 255; 255
+      Max Intensity: 4096
+      Min Color: 0; 0; 0
+      Min Intensity: 0
+      Name: 激光雷达
+      Position Transformer: XYZ
+      Selectable: true
+      Size (Pixels): 4
+      Size (m): 0.02
+      Style: Points
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /scan
+      Use Fixed Frame: true
+      Use rainbow: true
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Frame Timeout: 15
+      Frames:
+        All Enabled: false
+        base_link:
+          Value: true
+        imu_link:
+          Value: false
+        laser:
+          Value: true
+        map:
+          Value: true
+        odom:
+          Value: true
+      Marker Scale: 0.35
+      Name: TF 坐标系
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Tree:
+        map:
+          odom:
+            base_link:
+              imu_link: {}
+              laser: {}
+  Enabled: true
+  Global Options:
+    Background Color: 17; 24; 39
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+    - Class: rviz_default_plugins/Measure
+      Line color: 128; 128; 0
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 14.0
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: 0.0
+        Y: 0.0
+        Z: 0.25
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Invert Z Axis: false
+      Name: 仓库视角
+      Near Clip Distance: 0.01
+      Pitch: 0.88
+      Target Frame: odom
+      Value: Orbit (rviz)
+      Yaw: 0.78
+Window Geometry:
+  Height: 900
+  Width: 1320
+  X: 40
+  Y: 40
+  Displays:
+    collapsed: false
+  Selection:
+    collapsed: true
+  Tool Properties:
+    collapsed: true
+  Views:
+    collapsed: false

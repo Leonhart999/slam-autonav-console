@@ -1,0 +1,11 @@
+name: perception_strong_light
+source_case_id: TC-PERC-004
+kind: perception
+terrain_profile: step
+light_lux: 100000.0
+expected:
+  perception_state: NOMINAL
+  terrain_class: STEP
+  max_hole_ratio: 0.20
+  safe_to_traverse: true
+  all_footholds_safe: true

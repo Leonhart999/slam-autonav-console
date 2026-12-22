@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "turn_stride_right",
+  "source_case_id": "TC-MOT-009",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "angular_z": -0.5,
+    "left_hip_range_rad": 0.392,
+    "right_hip_range_rad": 0.248,
+    "signed_range_delta_rad": -0.144
+  }
+}

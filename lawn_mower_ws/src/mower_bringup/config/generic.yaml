@@ -1,0 +1,14 @@
+mower_simulation:
+  ros__parameters:
+    product_profile: generic
+    model_name: Smart Mower Generic
+    drive_type: differential
+    localization_mode: odometry
+    lidar_enabled: true
+    ultrasonic_enabled: true
+
+mower_sensors:
+  ros__parameters:
+    stereo_enabled: false
+    lidar_enabled: true
+    ultrasonic_enabled: true

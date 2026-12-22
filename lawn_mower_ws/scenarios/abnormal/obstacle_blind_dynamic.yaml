@@ -1,0 +1,33 @@
+scenario:
+  id: obstacle_blind_dynamic
+  description: 动态障碍识别失效，机器人无法识别前方障碍物并与其发生接触。
+  initial_battery: 1.0
+  timeout_sec: 90.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.05
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 0.5
+      type: set_perception_fault
+      mode: blind_dynamic
+    - at_sec: 4.0
+      type: spawn_obstacle_ahead
+      obstacle_id: blind_box
+      distance: 0.40
+      radius: 0.18
+      velocity_x: 0.0
+      velocity_y: 0.0
+    - at_sec: 12.0
+      type: remove_obstacle
+      obstacle_id: blind_box
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.05
+    minimum_contact_count: 1
+    required_mission_states:
+      - MOWING

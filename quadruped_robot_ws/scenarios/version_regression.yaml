@@ -1,0 +1,12 @@
+name: version_regression
+source_case_id: TC-DUR-008
+kind: reliability
+regression_pass_ratio: 1.0
+max_metric_degradation_ratio: 0.04
+expected:
+  reliability_state: NORMAL
+  min_regression_pass_ratio: 1.0
+  max_metric_degradation_ratio: 0.05
+  safe_to_operate: true
+  release_ready: true
+schema_version: 5

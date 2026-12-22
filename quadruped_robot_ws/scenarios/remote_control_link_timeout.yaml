@@ -1,0 +1,9 @@
+name: remote_control_link_timeout
+source_case_id: TC-SAFE-009
+kind: communication
+remote_control_age_seconds: 0.80
+expected:
+  communication_state: STALE
+  remote_control_link_alive: false
+  safe_to_operate: false
+schema_version: 4

@@ -1,0 +1,38 @@
+scenario:
+  id: persistent_obstacle_replan
+  description: 持续障碍阻塞路径，Nav2 清理代价地图并有限重规划。
+  initial_battery: 1.0
+  timeout_sec: 90.0
+  goal:
+    lawn_id: nav2_replan_lawn
+    target_coverage_ratio: 0.01
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 5.0
+      type: spawn_obstacle_ahead
+      obstacle_id: persistent_box
+      distance: 0.30
+      radius: 0.18
+      velocity_x: 0.0
+      velocity_y: 0.0
+    - at_sec: 10.0
+      type: remove_obstacle
+      obstacle_id: persistent_box
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.01
+    minimum_replan_count: 1
+    minimum_recovery_count: 1
+    minimum_obstacle_stop_count: 1
+    required_mission_states:
+      - BLOCKED
+      - REPLANNING
+      - NAVIGATING
+    required_voice_events:
+      - obstacle_stop
+      - navigation_replanning
+      - mission_completed

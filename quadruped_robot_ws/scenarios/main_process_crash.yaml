@@ -1,0 +1,10 @@
+name: main_process_crash
+source_case_id: TC-SAFE-017/FI-022
+kind: reliability
+main_process_alive: false
+expected:
+  reliability_state: UNSAFE
+  main_process_alive: false
+  safe_to_operate: false
+  release_ready: false
+schema_version: 5

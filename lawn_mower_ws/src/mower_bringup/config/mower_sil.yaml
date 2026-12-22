@@ -1,0 +1,174 @@
+mower_simulation:
+  ros__parameters:
+    update_rate_hz: 20.0
+    publish_rate_hz: 10.0
+    frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    initial_x: -3.5
+    initial_y: -2.5
+    initial_yaw: 0.0
+    initial_battery: 1.0
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+    coverage_resolution: 0.10
+    cutting_width: 0.42
+    safety_margin: 0.50
+    idle_drain_per_sec: 0.00001
+    drive_drain_per_meter: 0.0005
+    blade_drain_per_sec: 0.00015
+    dock_x: -3.5
+    dock_y: -2.5
+    dock_tolerance: 0.18
+    charge_rate_per_sec: 0.05
+    exclusion_xs: [1.2, -1.1]
+    exclusion_ys: [0.8, -0.5]
+    exclusion_radii: [0.65, 0.40]
+    exclusion_clearance: 0.30
+
+mower_coverage_planner:
+  ros__parameters:
+    frame_id: map
+
+mower_safety:
+  ros__parameters:
+    publish_rate_hz: 20.0
+    max_linear_speed: 0.6
+    max_angular_speed: 1.5
+    command_timeout_sec: 0.5
+    critical_battery: 0.05
+    proximity_enabled: true
+    proximity_stop_distance: 0.18
+    proximity_slow_distance: 0.40
+
+mower_sensors:
+  ros__parameters:
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+    exclusion_xs: [1.2, -1.1]
+    exclusion_ys: [0.8, -0.5]
+    exclusion_radii: [0.65, 0.40]
+    obstacle_enabled: false
+    obstacle_x: -3.30
+    obstacle_y: -2.60
+    obstacle_radius: 0.15
+    scan_rate_hz: 10.0
+    scan_angle_increment: 0.0174532925
+    lidar_range_min: 0.05
+    lidar_range_max: 10.0
+    ultrasonic_field_of_view: 0.5235987756
+    ultrasonic_samples: 7
+    ultrasonic_range_min: 0.03
+    ultrasonic_range_max: 2.0
+    camera_enabled: true
+    camera_rate_hz: 15.0
+    camera_width: 640
+    camera_height: 360
+    camera_horizontal_fov: 1.5707963268
+
+mower_perception:
+  ros__parameters:
+    update_rate_hz: 20.0
+    sensor_timeout_sec: 0.30
+    sector_half_width: 0.5235987756
+    stop_distance: 0.18
+    slow_distance: 0.40
+    clear_distance: 0.50
+    maximum_speed: 0.60
+
+mower_visualization:
+  ros__parameters:
+    frame_id: map
+    odom_frame_id: odom
+    base_frame_id: base_link
+    path_max_points: 2500
+    path_min_step: 0.02
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+    cutting_width: 0.42
+    dock_x: -3.5
+    dock_y: -2.5
+    dock_yaw: 0.0
+    exclusion_xs: [1.2, -1.1]
+    exclusion_ys: [0.8, -0.5]
+    exclusion_radii: [0.65, 0.40]
+    exclusion_clearance: 0.30
+
+mower_mission:
+  ros__parameters:
+    frame_id: map
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+    safety_margin: 0.50
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    exclusion_xs: [1.2, -1.1]
+    exclusion_ys: [0.8, -0.5]
+    exclusion_radii: [0.65, 0.40]
+    exclusion_clearance: 0.30
+    transition_resolution: 0.20
+    dock_x: -3.5
+    dock_y: -2.5
+    max_linear_speed: 0.55
+    max_angular_speed: 1.3
+    distance_tolerance: 0.10
+    minimum_start_battery: 0.30
+    return_battery: 0.20
+    critical_battery: 0.05
+    resume_battery: 0.80
+    default_target_coverage: 0.98
+    progress_timeout_sec: 20.0
+    segment_retry_count: 1
+    charging_timeout_sec: 90.0
+    report_directory: /tmp/mower_reports
+    navigation_backend: nav2
+    nav2_server_timeout_sec: 5.0
+    navigation_goal_timeout_sec: 45.0
+    obstacle_wait_timeout_sec: 3.0
+    navigation_retry_count: 2
+
+mower_navigation_world:
+  ros__parameters:
+    frame_id: map
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+    map_resolution: 0.05
+    exclusion_xs: [1.2, -1.1]
+    exclusion_ys: [0.8, -0.5]
+    exclusion_radii: [0.65, 0.40]
+    exclusion_clearance: 0.30
+    obstacle_update_rate_hz: 10.0
+    maximum_obstacles: 32
+
+mower_metrics:
+  ros__parameters:
+    report_directory: /tmp/mower_reports
+    software_version: 0.5.0
+
+mower_voice:
+  ros__parameters:
+    enabled: true
+    backend: wav
+    language: zh-CN
+    volume: 0.80
+    queue_size: 20
+    minimum_gap_sec: 0.40
+    startup_grace_sec: 1.0
+    obstacle_clear_stable_sec: 0.50
+    obstacle_cooldown_sec: 15.0
+    safety_cooldown_sec: 10.0
+    test_cooldown_sec: 2.0
+    low_battery_threshold: 0.20
+    critical_battery_threshold: 0.05
+    recharge_reset_threshold: 0.80
+    player_command: paplay

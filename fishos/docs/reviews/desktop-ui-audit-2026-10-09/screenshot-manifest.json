@@ -1,0 +1,502 @@
+[
+  {
+    "id": "01",
+    "file": "screenshots/01-overview.png",
+    "title": "工作台 · 在线示例",
+    "note": "首页结构清晰；日志空面板较大。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "02",
+    "file": "screenshots/02-control.png",
+    "title": "设备与遥控 · 默认分屏",
+    "note": "视频与雷达并排，下方遥控与反馈内容较密。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "03",
+    "file": "screenshots/03-control-details.png",
+    "title": "设备与遥控 · 展开连接详情",
+    "note": "对比 02：连接详情展开后观察区显著变矮，刻度重叠。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "04",
+    "file": "screenshots/04-vision-settings.png",
+    "title": "物体识别设置 · 压缩布局",
+    "note": "设置浮层随视频高度缩小，下面选项需要内部滚动。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "05",
+    "file": "screenshots/05-mapping-empty.png",
+    "title": "SLAM 建图 · 待开始",
+    "note": "地图区域突出，右栏保存区未进入首屏。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "06",
+    "file": "screenshots/06-regions-empty.png",
+    "title": "区域管理 · 未加载地图",
+    "note": "空状态说明下一步，但技术文字较多。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "07",
+    "file": "screenshots/07-regions-editor.png",
+    "title": "区域管理 · 边界与列表",
+    "note": "右侧列表有较多空间，选中区域属性在页面下面。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "08",
+    "file": "screenshots/08-task-instant.png",
+    "title": "即时任务 · 准备态",
+    "note": "摄像头与录制块优先出现，定位与目标操作位于右栏下方。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "09",
+    "file": "screenshots/09-task-map.png",
+    "title": "即时任务 · 已加载示例地图",
+    "note": "地图与视频并排；主任务配置仍需要继续向下看。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "10",
+    "file": "screenshots/10-task-actions.png",
+    "title": "即时任务 · 滚动到定位及启动",
+    "note": "启动入口在右栏滚动后才出现，表明信息顺序可调整。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "11",
+    "file": "screenshots/11-task-cruise.png",
+    "title": "多站巡航 · 准备表单",
+    "note": "较窄侧栏连续放置多组路线与执行配置。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "12",
+    "file": "screenshots/12-patrol-plans-empty.png",
+    "title": "巡检计划 · 空列表",
+    "note": "调度入口与就绪检查位于上方；空计划和空详情分开。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "13",
+    "file": "screenshots/13-patrol-editor.png",
+    "title": "巡检计划 · 编辑器",
+    "note": "三站示例已将保存操作推到首屏下面。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "14",
+    "file": "screenshots/14-patrol-records-empty.png",
+    "title": "执行记录 · 空状态",
+    "note": "“暂无记录”和“请选择记录”同时出现。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "15",
+    "file": "screenshots/15-monitor-topics.png",
+    "title": "运行监视 · Topic 实时数据",
+    "note": "三栏结构完整，但辅助文字与图表字号偏小。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "16",
+    "file": "screenshots/16-monitor-relations.png",
+    "title": "运行监视 · 关联节点",
+    "note": "关系和详情分列，信息层级还可更集中。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "17",
+    "file": "screenshots/17-monitor-logs.png",
+    "title": "运行监视 · 客户端日志",
+    "note": "日志来源说明清楚；未评价日志内容。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "18",
+    "file": "screenshots/18-monitor-nodes.png",
+    "title": "运行监视 · 节点目录",
+    "note": "资源入口稳定，长帮助说明占用目录空间。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "19",
+    "file": "screenshots/19-monitor-services.png",
+    "title": "运行监视 · Service 列表",
+    "note": "长类型名在列表中换行。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "20",
+    "file": "screenshots/20-monitor-service-detail.png",
+    "title": "运行监视 · Service 详情",
+    "note": "详情仍有 Topic 消息相关提示，建议按资源类型调整。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "21",
+    "file": "screenshots/21-monitor-actions.png",
+    "title": "运行监视 · Action",
+    "note": "类型名较长，详情内容需要与 Action 对应。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "22",
+    "file": "screenshots/22-monitor-devices.png",
+    "title": "运行监视 · 设备",
+    "note": "设备对象与资源实时区并存，存在不相关占位。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "23",
+    "file": "screenshots/23-diagnostics.png",
+    "title": "设备诊断 · 状态卡片",
+    "note": "部分卡片缺少明显的主状态文字，只有圆点和细小说明。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "24",
+    "file": "screenshots/24-environment.png",
+    "title": "运行环境 · 基础与视觉",
+    "note": "可选视觉环境位于上方，基础依赖优先级可提升。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "25",
+    "file": "screenshots/25-calibration.png",
+    "title": "标定 · 直线距离",
+    "note": "项目、轨迹与参数三栏同屏，操作区靠近首屏下沿。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "26",
+    "file": "screenshots/26-calibration-rotation.png",
+    "title": "标定 · 旋转角度",
+    "note": "角度和轮距的单位表达有区分；布局问题与直线项目相同。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "27",
+    "file": "screenshots/27-calibration-offset.png",
+    "title": "标定 · 直线偏移",
+    "note": "偏移项目有独立说明；可按当前步骤减少信息竞争。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "28",
+    "file": "screenshots/28-calibration-advanced.png",
+    "title": "标定 · 历史与高级入口",
+    "note": "高级区默认折叠，历史空状态未核验真实数据。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "29",
+    "file": "screenshots/29-bag-list.png",
+    "title": "录制与回放 · 未选择",
+    "note": "中央提示选择记录，右侧已显示“本次录制无视频”。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "30",
+    "file": "screenshots/30-bag-replay.png",
+    "title": "录制与回放 · 已选择示例",
+    "note": "地图可见，时间轴和播放操作仍在整页下面。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "31",
+    "file": "screenshots/31-bag-timeline.png",
+    "title": "录制与回放 · 时间轴",
+    "note": "滚动到操作区后，主要地图离开视野。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "32",
+    "file": "screenshots/32-settings.png",
+    "title": "应用设置 · 默认布局",
+    "note": "关于信息占据首屏较大高度，备份操作位于下面。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "33",
+    "file": "screenshots/33-advanced-parameters.png",
+    "title": "标定 · 高级参数表单",
+    "note": "运动学、编码器和 PID 可进一步按含义分组。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "34",
+    "file": "screenshots/34-regions-properties.png",
+    "title": "区域管理 · 选中区域属性",
+    "note": "属性可见时地图主要部分离开视野，与 07 形成对照。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "35",
+    "file": "screenshots/35-mapping-active.png",
+    "title": "SLAM 建图 · 进行中示例",
+    "note": "未保存提示存在，但保存控件仍位于下面。",
+    "width": 1280,
+    "height": 720,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "36",
+    "file": "screenshots/36-mapping-save.png",
+    "title": "SLAM 建图 · 保存区",
+    "note": "向下滚动后看到名称与保存按钮，默认名称含连续时间戳。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "37",
+    "file": "screenshots/37-task-running.png",
+    "title": "巡航 · 运行态示例",
+    "note": "顶部执行状态与暂停/停止清楚，是可复用的良好层级。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "38",
+    "file": "screenshots/38-task-stations.png",
+    "title": "巡航 · 站点详情",
+    "note": "展开详情覆盖了观察区的大部分面积。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "39",
+    "file": "screenshots/39-patrol-plans-filled.png",
+    "title": "巡检计划 · 有计划",
+    "note": "行内“已启用”与顶部“未启用”需要更明确的语义区分。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "40",
+    "file": "screenshots/40-patrol-record-detail.png",
+    "title": "执行记录 · 完成详情",
+    "note": "任务与站点结果齐全，成功反馈的视觉语义可统一。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "41",
+    "file": "screenshots/41-patrol-photos-empty.png",
+    "title": "执行记录 · 空照片面板",
+    "note": "照片追加在下方，当前记录上下文需要持续保留。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "42",
+    "file": "screenshots/42-fault-detail.png",
+    "title": "设备诊断 · 故障详情示例",
+    "note": "出现“任务 failed”；小指标卡片较多。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "43",
+    "file": "screenshots/43-task-minimum.png",
+    "title": "巡航 · 960×680",
+    "note": "运行态的主要状态和暂停/停止仍可见；观察区变窄。",
+    "width": 960,
+    "height": 680,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "44",
+    "file": "screenshots/44-monitor-minimum.png",
+    "title": "运行监视 · 960×680",
+    "note": "频率与图表已稳定显示；资源详情转移到页面下方。",
+    "width": 960,
+    "height": 680,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "45",
+    "file": "screenshots/45-calibration-minimum.png",
+    "title": "标定 · 960×680",
+    "note": "右侧测量与核心操作下移，不易与轨迹同时查看。",
+    "width": 960,
+    "height": 680,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "46",
+    "file": "screenshots/46-overview-offline.png",
+    "title": "工作台 · 离线",
+    "note": "连接引导清楚，首页框架保持一致。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "47",
+    "file": "screenshots/47-control-offline.png",
+    "title": "设备与遥控 · 离线",
+    "note": "禁用状态和遥控受限提示明确；反馈说明仍较拥挤。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "48",
+    "file": "screenshots/48-backup-preview.png",
+    "title": "地图备份 · 恢复预览示例",
+    "note": "数据规模与恢复为新副本清楚；未执行恢复。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "49",
+    "file": "screenshots/49-control-expanded.png",
+    "title": "设备与遥控 · 放大观察",
+    "note": "较大的观察面积与遥控区可以同屏，建议保留。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  },
+  {
+    "id": "50",
+    "file": "screenshots/50-vision-settings-expanded.png",
+    "title": "识别设置 · 放大观察布局",
+    "note": "同一浮层在较大画面下能完整显示，作为 04 的对照。",
+    "width": 1280,
+    "height": 840,
+    "accepted": true,
+    "source": "本次审核中保存并查看的浏览器截图"
+  }
+]

@@ -1,0 +1,33 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from warehouse_robot_interfaces/msg/SafetyStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module warehouse_robot_interfaces {
+  module msg {
+    struct SafetyStatus {
+      boolean command_allowed;
+
+      boolean latched;
+
+      string reason;
+
+      boolean emergency_stop;
+
+      boolean bumper_pressed;
+
+      boolean localization_required;
+
+      double scan_age_sec;
+
+      double odom_age_sec;
+
+      double battery_age_sec;
+
+      double localization_age_sec;
+
+      builtin_interfaces::msg::Time stamp;
+    };
+  };
+};

@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>quadruped_tests</name>
+  <version>0.8.0</version>
+  <description>Offline scenarios, preflight checks, and evidence reports.</description>
+  <maintainer email="course@example.com">凡猫测试学院</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>quadruped_control</exec_depend>
+  <exec_depend>quadruped_communication</exec_depend>
+  <exec_depend>quadruped_hmi</exec_depend>
+  <exec_depend>quadruped_actuator</exec_depend>
+  <exec_depend>quadruped_fault_injection</exec_depend>
+  <exec_depend>quadruped_gazebo</exec_depend>
+  <exec_depend>quadruped_gait</exec_depend>
+  <exec_depend>quadruped_perception</exec_depend>
+  <exec_depend>quadruped_power</exec_depend>
+  <exec_depend>quadruped_reliability</exec_depend>
+  <exec_depend>quadruped_sensor_health</exec_depend>
+  <exec_depend>quadruped_safety</exec_depend>
+  <exec_depend>quadruped_simulation</exec_depend>
+  <exec_depend>quadruped_state_estimation</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

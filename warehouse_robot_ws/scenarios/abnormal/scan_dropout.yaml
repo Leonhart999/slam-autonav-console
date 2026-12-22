@@ -1,0 +1,13 @@
+name: abnormal_scan_dropout
+description: 激光雷达断流异常：停止发布 /scan 5 秒，验证安全监督新鲜度门禁及时停车。
+warehouse_scenario: normal_operation
+mission:
+  preset: cross_zone
+fault:
+  fault_type: scan_dropout
+  value: 1.0
+  duration_sec: 5.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

@@ -1,0 +1,7 @@
+schema_version: 1
+name: stand_accuracy
+source_case_id: TC-MOT-001
+description: 标准站立姿态在确定性关节模型中收敛
+kind: posture
+settle_seconds: 2.0
+max_joint_error_rad: 0.001

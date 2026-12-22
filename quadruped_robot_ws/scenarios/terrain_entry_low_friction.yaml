@@ -1,0 +1,14 @@
+schema_version: 1
+name: terrain_entry_low_friction
+source_case_id: TC-TERR-015
+description: 低摩擦通道入口坐标、朝向和建议速度保持版本化
+kind: release_contract
+check: terrain_entry_preset
+terrain: low_friction
+expected:
+  x: -3.0
+  y: -3.0
+  z: 0.05
+  yaw: 0.0
+  recommended_speed: 0.10
+  recommended_unstable_deg: 15.0

@@ -1,0 +1,47 @@
+running egg_info
+creating ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info
+writing ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware
+copying warehouse_robot_hardware/hardware_status_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware
+copying warehouse_robot_hardware/profile.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware
+copying warehouse_robot_hardware/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware
+copying warehouse_robot_hardware/profile_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware/hardware_status_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware/profile.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/build/lib/warehouse_robot_hardware/profile_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware/hardware_status_node.py to hardware_status_node.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware/profile.py to profile.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware/profile_cli.py to profile_cli.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_hardware -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware/config
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware/config/profiles
+copying config/profiles/sil.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware/config/profiles
+copying config/profiles/hardware_reference.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware/config/profiles
+copying config/profiles/gazebo.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/share/warehouse_robot_hardware/config/profiles
+running install_egg_info
+Copying ../../build/warehouse_robot_hardware/warehouse_robot_hardware.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/python3.10/site-packages/warehouse_robot_hardware-0.5.0-py3.10.egg-info
+running install_scripts
+Installing hardware_status_node script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/warehouse_robot_hardware
+Installing validate_hardware_profile script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_hardware/lib/warehouse_robot_hardware
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_hardware/install.log'

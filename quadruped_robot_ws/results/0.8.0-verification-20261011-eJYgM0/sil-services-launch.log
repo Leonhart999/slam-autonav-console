@@ -1,0 +1,59 @@
+[INFO] [launch]: All log files can be found below /home/zack/.ros/log/2026-10-11-07-01-25-450976-zack-494423
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [robot_state_publisher-1]: process started with pid [494425]
+[INFO] [static_transform_publisher-2]: process started with pid [494427]
+[INFO] [sil_node-3]: process started with pid [494429]
+[INFO] [estimator_node-4]: process started with pid [494431]
+[INFO] [perception_node-5]: process started with pid [494433]
+[INFO] [diagnostics_node-6]: process started with pid [494435]
+[INFO] [actuator_node-7]: process started with pid [494437]
+[INFO] [power_node-8]: process started with pid [494439]
+[INFO] [communication_node-9]: process started with pid [494441]
+[INFO] [hmi_node-10]: process started with pid [494443]
+[INFO] [reliability_node-11]: process started with pid [494445]
+[INFO] [sensor_health_node-12]: process started with pid [494447]
+[INFO] [safety_node-13]: process started with pid [494449]
+[INFO] [control_node-14]: process started with pid [494451]
+[INFO] [fault_node-15]: process started with pid [494453]
+[static_transform_publisher-2] [INFO] [1791673285.703112106] [quadruped_world_to_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-2] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-2] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-2] from 'world' to 'odom'
+[robot_state_publisher-1] [INFO] [1791673285.712456255] [quadruped_robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-1] [INFO] [1791673285.712669861] [quadruped_robot_state_publisher]: got segment base_link
+[robot_state_publisher-1] [INFO] [1791673285.712690154] [quadruped_robot_state_publisher]: got segment front_depth_camera_optical_frame
+[robot_state_publisher-1] [INFO] [1791673285.712704242] [quadruped_robot_state_publisher]: got segment front_left_foot
+[robot_state_publisher-1] [INFO] [1791673285.712717540] [quadruped_robot_state_publisher]: got segment front_left_hip_abduction_link
+[robot_state_publisher-1] [INFO] [1791673285.712729846] [quadruped_robot_state_publisher]: got segment front_left_lower_leg
+[robot_state_publisher-1] [INFO] [1791673285.712741843] [quadruped_robot_state_publisher]: got segment front_left_upper_leg
+[robot_state_publisher-1] [INFO] [1791673285.712753248] [quadruped_robot_state_publisher]: got segment front_right_foot
+[robot_state_publisher-1] [INFO] [1791673285.712765212] [quadruped_robot_state_publisher]: got segment front_right_hip_abduction_link
+[robot_state_publisher-1] [INFO] [1791673285.712776978] [quadruped_robot_state_publisher]: got segment front_right_lower_leg
+[robot_state_publisher-1] [INFO] [1791673285.712788537] [quadruped_robot_state_publisher]: got segment front_right_upper_leg
+[robot_state_publisher-1] [INFO] [1791673285.712799878] [quadruped_robot_state_publisher]: got segment rear_left_foot
+[robot_state_publisher-1] [INFO] [1791673285.712811522] [quadruped_robot_state_publisher]: got segment rear_left_hip_abduction_link
+[robot_state_publisher-1] [INFO] [1791673285.712823125] [quadruped_robot_state_publisher]: got segment rear_left_lower_leg
+[robot_state_publisher-1] [INFO] [1791673285.712834867] [quadruped_robot_state_publisher]: got segment rear_left_upper_leg
+[robot_state_publisher-1] [INFO] [1791673285.712846165] [quadruped_robot_state_publisher]: got segment rear_right_foot
+[robot_state_publisher-1] [INFO] [1791673285.712857657] [quadruped_robot_state_publisher]: got segment rear_right_hip_abduction_link
+[robot_state_publisher-1] [INFO] [1791673285.712869403] [quadruped_robot_state_publisher]: got segment rear_right_lower_leg
+[robot_state_publisher-1] [INFO] [1791673285.712881112] [quadruped_robot_state_publisher]: got segment rear_right_upper_leg
+[robot_state_publisher-1] [INFO] [1791673285.712892453] [quadruped_robot_state_publisher]: got segment sensor_head
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[robot_state_publisher-1] [INFO] [1791673361.604603370] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-2] [INFO] [1791673361.604985466] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-2]: process has finished cleanly [pid 494427]
+[INFO] [robot_state_publisher-1]: process has finished cleanly [pid 494425]
+[INFO] [fault_node-15]: process has finished cleanly [pid 494453]
+[INFO] [perception_node-5]: process has finished cleanly [pid 494433]
+[INFO] [control_node-14]: process has finished cleanly [pid 494451]
+[INFO] [actuator_node-7]: process has finished cleanly [pid 494437]
+[INFO] [estimator_node-4]: process has finished cleanly [pid 494431]
+[INFO] [hmi_node-10]: process has finished cleanly [pid 494443]
+[INFO] [communication_node-9]: process has finished cleanly [pid 494441]
+[INFO] [reliability_node-11]: process has finished cleanly [pid 494445]
+[INFO] [diagnostics_node-6]: process has finished cleanly [pid 494435]
+[INFO] [sensor_health_node-12]: process has finished cleanly [pid 494447]
+[INFO] [safety_node-13]: process has finished cleanly [pid 494449]
+[INFO] [sil_node-3]: process has finished cleanly [pid 494429]
+[INFO] [power_node-8]: process has finished cleanly [pid 494439]

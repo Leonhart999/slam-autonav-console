@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.8.0",
+  "scenario": "reverse_walk",
+  "source_case_id": "TC-MOT-006",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "speed_mps": -0.1,
+    "maximum_stride_symmetry_error_rad": 0.0
+  }
+}

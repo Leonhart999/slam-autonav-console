@@ -1,0 +1,20 @@
+scenario:
+  id: lifted_during_mowing
+  description: 作业中模拟机器人被抬起并触发安全中止。
+  initial_battery: 1.0
+  timeout_sec: 30.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.98
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    enable_recharge: false
+  events:
+    - at_sec: 4.0
+      type: lifted
+      value: true
+  expected:
+    final_state: ABORTED
+    minimum_coverage_ratio: 0.0
+    minimum_return_count: 0

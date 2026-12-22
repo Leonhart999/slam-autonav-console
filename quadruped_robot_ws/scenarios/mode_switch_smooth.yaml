@@ -1,0 +1,8 @@
+name: mode_switch_smooth
+source_case_id: TC-CTRL-009
+kind: control_performance
+mode_switch_torque_slew_nm_s: 180.0
+expected:
+  control_state: NOMINAL
+  max_mode_switch_torque_slew_nm_s: 250.0
+schema_version: 3

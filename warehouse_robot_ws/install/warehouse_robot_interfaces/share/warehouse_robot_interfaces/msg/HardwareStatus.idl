@@ -1,0 +1,35 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from warehouse_robot_interfaces/msg/HardwareStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module warehouse_robot_interfaces {
+  module msg {
+    module HardwareStatus_Constants {
+      const uint8 MODE_UNKNOWN = 0;
+      const uint8 MODE_SIL = 1;
+      const uint8 MODE_GAZEBO = 2;
+      const uint8 MODE_HARDWARE = 3;
+    };
+    struct HardwareStatus {
+      uint8 mode;
+
+      string mode_label;
+
+      string profile_name;
+
+      boolean ready;
+
+      sequence<string> capabilities;
+
+      sequence<string> missing_requirements;
+
+      string error_code;
+
+      string error_message;
+
+      builtin_interfaces::msg::Time stamp;
+    };
+  };
+};

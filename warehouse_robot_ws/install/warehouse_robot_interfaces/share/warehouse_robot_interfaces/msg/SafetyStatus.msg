@@ -1,0 +1,11 @@
+bool command_allowed
+bool latched
+string reason
+bool emergency_stop
+bool bumper_pressed
+bool localization_required
+float64 scan_age_sec
+float64 odom_age_sec
+float64 battery_age_sec
+float64 localization_age_sec
+builtin_interfaces/Time stamp

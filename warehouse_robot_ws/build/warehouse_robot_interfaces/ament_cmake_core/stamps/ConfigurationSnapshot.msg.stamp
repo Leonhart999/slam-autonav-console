@@ -1,0 +1,11 @@
+string snapshot_id
+string schema_version
+string software_version
+string git_commit
+string run_mode
+string profile_name
+string map_id
+string map_checksum
+string configuration_checksum
+string snapshot_path
+builtin_interfaces/Time stamp

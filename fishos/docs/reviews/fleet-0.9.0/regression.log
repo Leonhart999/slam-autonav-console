@@ -1,0 +1,33 @@
+✔ cruise editor, map selection, templates, execution and failure controls (2433.696527ms)
+✔ five concurrent vehicle assignments, priority queue and capacity (85.478095ms)
+✔ relay events stay within order; bay exclusive and B waits for both conditions (166.621574ms)
+✔ pause stops navigation; resume repeats current step and excludes paused wait time (21.331738ms)
+✔ disconnect and restart retain uncertain occupancy and require explicit reconciliation (10.793817ms)
+✔ manual confirmation rejects stale IDs and repeated completion (3.477188ms)
+✔ invalid assignments, unmatched regions, mixed environments and duplicate real endpoints fail (2.625009ms)
+✔ corrupt saved state remains intact and blocks dispatch (1.39585ms)
+✔ automatic role leaves a later explicitly assigned vehicle available (2.856591ms)
+✔ real adapter requires observed device identities and passes bound map revisions (0.846918ms)
+✔ real localization waits for asynchronous startup and supports reseeding the same map (251.598936ms)
+✔ a queued order cannot be paused and resumed into a false completion (11.305866ms)
+✔ daily schedules deduplicate, serialize simultaneous plans, stop at limit, and persist disarmed (8.949785ms)
+✔ blocked startup records reason and never issues a goal; faults cancel own task and disarm (2.84748ms)
+✔ skip applies only after station failure checking finishes; sensor errors always cancel (4.606134ms)
+✔ sleep/restart do not replay missed slots; malformed and corrupt data fail closed (2.997207ms)
+✔ interval and once schedules trigger once; explicit cancellation pauses scheduling (3.549948ms)
+✔ concurrent manual starts cannot double-send and cancellation during startup is honored (2.013992ms)
+✔ return parking appends a stop without mutating the route, deduplicates last stop and rejects excess stations (5.870833ms)
+✔ waiting for recording finalization keeps the next plan queued (2.082865ms)
+✔ explicit stop waits for the bridge reply and surfaces rejection/offline errors (700.682129ms)
+✔ task setup, initial pose, confirmation, region/point goals, cancellation and history (5982.564295ms)
+✔ hold/release, keyboard, blur, page change and device failure (4746.707487ms)
+✔ vision shares owners, ignores stopped-process results and clears stale frames (2516.996931ms)
+✔ task observation views, exact-frame boxes, filtering, selection and stale clearing (1150.7978ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6318.196147

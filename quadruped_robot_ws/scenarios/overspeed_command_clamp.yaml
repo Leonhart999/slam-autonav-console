@@ -1,0 +1,10 @@
+schema_version: 1
+name: overspeed_command_clamp
+source_case_id: TC-MOT-014/TC-SAFE-011
+description: 超速线速度和角速度命令被限幅到发布边界
+kind: release_contract
+check: overspeed_command_clamp
+requested_linear_x: 5.0
+requested_angular_z: -5.0
+max_linear_x: 0.50
+max_angular_z: 1.00

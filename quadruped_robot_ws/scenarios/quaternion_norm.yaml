@@ -1,0 +1,7 @@
+schema_version: 1
+name: quaternion_norm
+source_case_id: TC-SENS-013
+description: 状态估计四元数保持单位范数
+kind: contract
+check: quaternion_norm
+max_error: 0.000001

@@ -1,0 +1,6 @@
+schema_version: 1
+name: emergency_stop
+source_case_id: TC-MOT-013
+description: 运动中急停进入锁存安全状态
+kind: safety
+check: emergency_stop

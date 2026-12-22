@@ -1,0 +1,24 @@
+name: baseline_pickup_dropoff_charge
+description: Warehouse V2 cross-zone mission in the normal-operation scenario.
+warehouse_scenario: normal_operation
+initial_pose:
+  x: 0.0
+  y: 0.0
+  theta: 0.0
+mission:
+  pickup:
+    x: -4.7
+    y: 0.95
+    theta: 0.0
+  dropoff:
+    x: 4.8
+    y: 3.1
+    theta: 3.1416
+  charger:
+    x: -5.0
+    y: -3.1
+    theta: 0.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

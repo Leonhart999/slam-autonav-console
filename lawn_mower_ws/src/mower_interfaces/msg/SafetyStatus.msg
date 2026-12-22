@@ -1,0 +1,12 @@
+builtin_interfaces/Time stamp
+bool safe
+bool latched
+bool emergency_stop
+bool bumper
+bool lifted
+bool tilted
+bool out_of_bounds
+bool charging
+bool command_timed_out
+bool blade_enabled
+string stop_reason

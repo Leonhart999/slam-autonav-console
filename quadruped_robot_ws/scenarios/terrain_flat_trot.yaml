@@ -1,0 +1,15 @@
+schema_version: 2
+name: terrain_flat_trot
+source_case_id: TC-TERR-001
+description: 硬质平地 Trot 基线
+kind: terrain
+terrain: flat
+gait: TROT
+speed_mps: 0.3
+friction: 1.0
+payload_kg: 0.0
+seed: 202
+expected:
+  success: true
+  max_slip_ratio: 0.05
+  min_stability_margin: 0.95

@@ -1,0 +1,8 @@
+schema_version: 1
+name: command_timeout
+source_case_id: TC-SAFE-005
+description: 陈旧运动命令超过门限后停止
+kind: safety
+check: command_timeout
+command_age_seconds: 0.31
+timeout_seconds: 0.30

@@ -1,0 +1,7 @@
+test_explicit_vehicle_environment_survives_legacy_workspace (__main__.FleetRuntimeTest) ... ok
+test_lidar_endpoint_rejects_other_vehicle_peer (__main__.FleetRuntimeTest) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.232s
+
+OK

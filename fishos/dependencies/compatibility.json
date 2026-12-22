@@ -1,0 +1,9 @@
+{
+  "runtime_version": "0.3.0",
+  "ros_distro": "humble",
+  "firmware_checkout": "fanmaobot_motion_control_microros",
+  "firmware_revision_at_migration": "da38840a17da85f7c34bea70700b8e9dedc8a808",
+  "firmware_interface": "fishbot_interfaces/srv/FishBotConfig",
+  "interface_lock": "interfaces.lock.json",
+  "note": "记录本地源码基线，不代表小车当前烧录版本；新旧 FishBotConfig 不兼容。"
+}

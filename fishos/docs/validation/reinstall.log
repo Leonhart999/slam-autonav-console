@@ -1,0 +1,180 @@
+[通过] 检测到 ROS 2 Humble：/opt/ros/humble
+micro_ros_setup.tar.gz: OK
+micro-ROS-Agent.tar.gz: OK
+micro_ros_msgs.tar.gz: OK
+Micro-XRCE-DDS-Agent.tar.gz: OK
+[信息] 编译日志：/tmp/fishos-install-validation/logs/install-20260917-101530.log
+[保留] /tmp/fishos-install-validation/src/micro_ros_setup（不覆盖已有源码修改）
+[保留] /tmp/fishos-install-validation/src/micro-ROS-Agent（不覆盖已有源码修改）
+[保留] /tmp/fishos-install-validation/src/micro_ros_msgs（不覆盖已有源码修改）
+[保留] /tmp/fishos-install-validation/third_party/Micro-XRCE-DDS-Agent（不覆盖已有源码修改）
+All system dependencies have been satisfied
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (tinyxml2)
+  does not match the name of the calling package (TinyXML2).  This can lead
+  to problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/modules/FindTinyXML2.cmake:40 (find_package_handle_standard_args)
+  /opt/ros/humble/share/fastrtps/cmake/fastrtps-config.cmake:51 (find_package)
+  CMakeLists.txt:153 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/fishos-install-validation/build-xrce
+Consolidate compiler generated dependencies of target microxrcedds_agent
+[100%] Built target microxrcedds_agent
+-- Install configuration: "Release"
+-- Up-to-date: /tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so.2.4.2
+-- Up-to-date: /tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so.2.4
+-- Up-to-date: /tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/stream_framing
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/stream_framing/StreamFramingProtocol.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery/DiscoveryServerWindows.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery/DiscoveryServerLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery/DiscoveryServer.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv4AgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv4AgentWindows.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv6AgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv6AgentWindows.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/MultiSerialEndPoint.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/CanEndPoint.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/SerialEndPoint.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/CustomEndPoint.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/IPv4EndPoint.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/IPv6EndPoint.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/TransportRc.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/TermiosAgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/baud_rate_table_linux.h
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/MultiTermiosAgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/MultiSerialAgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/SerialAgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/PseudoTerminalAgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv6AgentWindows.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPConnection.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPServerBase.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv6AgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv4AgentWindows.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv4AgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/can
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/can/CanAgentLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/custom
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/custom/CustomAgent.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/util
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/util/InterfaceWindows.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/util/InterfaceLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/Server.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/SessionManager.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/p2p
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/p2p/AgentDiscovererLinux.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/p2p/AgentDiscoverer.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/types
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/types/Optional.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/types/TopicPubSubType.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/types/SubMessageHeader.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/types/MessageHeader.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/types/XRCETypes.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/replier
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/replier/Replier.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/object
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/object/XRCEObject.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/AgentInstance.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/logger
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/logger/Logger.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/publisher
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/publisher/Publisher.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/Middleware.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fast
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fast/FastMiddleware.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fast/FastEntities.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/ced
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/ced/CedEntities.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/ced/CedMiddleware.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/utils
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/utils/Callbacks.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fastdds
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fastdds/FastDDSEntities.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fastdds/FastDDSMiddleware.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/ProxyClient.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/SessionInfo.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/Session.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/stream
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/stream/InputStream.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/stream/OutputStream.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/message
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/message/OutputMessage.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/message/Packet.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/message/InputMessage.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/processor
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/processor/Processor.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/datareader
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/datareader/DataReader.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/topic
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/topic/Topic.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/requester
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/requester/Requester.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/ArgumentParser.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/SharedMutexPriority.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/SeqNum.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/SharedMutex.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Time.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Conversion.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Functions.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/TokenBucket.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Color.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/Agent.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/reader
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/reader/Reader.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/scheduler
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/scheduler/PacketScheduler.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/scheduler/Scheduler.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/participant
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/participant/Participant.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/Root.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/subscriber
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/subscriber/Subscriber.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/datawriter
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/datawriter/DataWriter.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/visibility.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/p2p
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/p2p/InternalClient.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/p2p/InternalClientManager.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentTargets.cmake
+-- Up-to-date: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentTargets-release.cmake
+-- Up-to-date: /tmp/fishos-install-validation/deps/include/uxr/agent/config.hpp
+-- Up-to-date: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/LICENSE
+-- Up-to-date: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentConfig.cmake
+-- Up-to-date: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentConfigVersion.cmake
+Starting >>> micro_ros_msgs
+Finished <<< micro_ros_msgs [0.46s]
+Starting >>> micro_ros_setup
+Finished <<< micro_ros_setup [0.10s]
+Starting >>> micro_ros_agent
+Finished <<< micro_ros_agent [0.15s]
+
+Summary: 3 packages finished [0.94s]
+/tmp/fishos-install-validation/install/micro_ros_agent
+/opt/ros/humble
+
+[完成] Agent 构建成功。尚未启动 Agent，也未发送任何运动命令。
+终端 A：/tmp/fishos-install-validation/bin/start-agent.sh
+终端 B：source /tmp/fishos-install-validation/bin/env.sh
+验证话题后，架空车轮遥控：/tmp/fishos-install-validation/bin/teleop.sh
+小车配置：udp_client，端口 18888，Domain 73。
+192.168.123.100 dev eno1 src 192.168.123.222 uid 1000
+    cache
+把上面 src 后的电脑 IP 写入小车 udpserver_ip；不要写小车自身 IP。
+检查防火墙：sudo ufw status；仅已启用且未放行时执行：
+sudo ufw allow from 192.168.123.100 to any port 18888 proto udp

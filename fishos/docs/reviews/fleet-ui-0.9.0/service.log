@@ -1,0 +1,19 @@
+✔ five concurrent vehicle assignments, priority queue and capacity (78.275985ms)
+✔ relay events stay within order; bay exclusive and B waits for both conditions (124.373866ms)
+✔ pause stops navigation; resume repeats current step and excludes paused wait time (19.326423ms)
+✔ disconnect and restart retain uncertain occupancy and require explicit reconciliation (9.583818ms)
+✔ manual confirmation rejects stale IDs and repeated completion (2.986758ms)
+✔ invalid assignments, unmatched regions, mixed environments and duplicate real endpoints fail (2.508809ms)
+✔ corrupt saved state remains intact and blocks dispatch (2.318075ms)
+✔ automatic role leaves a later explicitly assigned vehicle available (2.99633ms)
+✔ real adapter requires observed device identities and passes bound map revisions (0.694683ms)
+✔ real localization waits for asynchronous startup and supports reseeding the same map (250.30929ms)
+✔ a queued order cannot be paused and resumed into a false completion (11.412592ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 916.079606

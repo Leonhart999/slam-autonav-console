@@ -1,0 +1,567 @@
+/* Runtime and maintenance workspaces: keep primary observations and actions together. */
+.runtime-monitor .monitor-toolbar,
+.runtime-monitor .monitor-alert,
+.runtime-monitor .monitor-notice,
+.runtime-monitor .monitor-help,
+.runtime-monitor .monitor-summary,
+.runtime-monitor .monitor-detail-section,
+.runtime-monitor .monitor-detail .muted-text,
+.runtime-monitor .monitor-log,
+.runtime-monitor .monitor-devices,
+.runtime-monitor .monitor-relations p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+.runtime-monitor .monitor-columns {
+  grid-template-columns: 160px minmax(330px, 1fr) 280px;
+}
+.runtime-monitor .monitor-directory > button {
+  font-size: 14px;
+}
+.runtime-monitor .monitor-help {
+  margin-top: 16px;
+}
+.runtime-monitor .monitor-help summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.runtime-monitor .monitor-table {
+  font-size: 13px;
+}
+.runtime-monitor .monitor-table th,
+.runtime-monitor .monitor-table td {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.runtime-monitor .monitor-type-cell code {
+  display: block;
+  overflow-wrap: normal;
+}
+.runtime-monitor .monitor-table td button {
+  overflow-wrap: anywhere;
+}
+.runtime-monitor .monitor-tabs > span,
+.runtime-monitor .monitor-metrics span {
+  font-size: 12px;
+}
+.runtime-monitor .monitor-trend text {
+  font-size: 12px;
+}
+.runtime-monitor .monitor-data h3,
+.runtime-monitor .monitor-detail-section h3 {
+  font-size: 14px;
+}
+.runtime-monitor .monitor-data {
+  overflow: auto;
+}
+.runtime-monitor .monitor-resource-name {
+  font-size: 17px;
+}
+.monitor-compact-switch {
+  display: none;
+}
+.runtime-monitor.category-device .monitor-columns {
+  grid-template-columns: 160px minmax(0, 1fr);
+}
+.runtime-monitor.category-device .monitor-list {
+  flex: 1;
+  max-height: none;
+}
+.runtime-monitor .monitor-devices article {
+  padding: 14px 0;
+}
+.runtime-monitor .monitor-devices strong {
+  display: block;
+  margin: 5px 0;
+  font-size: 16px;
+}
+.runtime-monitor :is(button, summary):focus-visible,
+.environment-page summary:focus-visible,
+.calibration-page summary:focus-visible {
+  outline: 2px solid #1269aa;
+  outline-offset: 2px;
+}
+
+/* At minimum window size the selected inspector shares the data panel's position. */
+@media (max-width: 1200px) {
+  .runtime-monitor .monitor-columns {
+    grid-template-columns: 140px minmax(0, 1fr);
+    grid-template-rows: minmax(145px, 0.42fr) minmax(0, 0.58fr);
+    overflow: hidden;
+  }
+  .runtime-monitor .monitor-directory {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    min-height: 0;
+    padding: 10px;
+  }
+  .runtime-monitor .monitor-center {
+    display: contents;
+    min-height: 0;
+  }
+  .runtime-monitor .monitor-list {
+    grid-column: 2;
+    grid-row: 1;
+    min-height: 0;
+    max-height: none;
+  }
+  .runtime-monitor .monitor-table-scroll {
+    flex: 1;
+    min-height: 0;
+  }
+  .runtime-monitor .monitor-list .panel-heading {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+  }
+  .runtime-monitor .monitor-detail,
+  .runtime-monitor .monitor-data {
+    grid-column: 2;
+    grid-row: 2;
+    min-height: 0;
+    max-height: none;
+    overflow: auto;
+  }
+  .runtime-monitor.compact-data .monitor-detail,
+  .runtime-monitor.compact-detail .monitor-data {
+    display: none;
+  }
+  .monitor-compact-switch {
+    display: inline-flex;
+    gap: 2px;
+    margin-left: auto;
+    background: #f2f6fa;
+    border: 1px solid #d3dde7;
+    border-radius: 4px;
+    padding: 2px;
+  }
+  .monitor-compact-switch button {
+    padding: 5px 8px;
+    font-size: 13px;
+    border-radius: 3px;
+  }
+  .monitor-compact-switch button[aria-pressed='true'] {
+    background: #1269aa;
+    color: #fff;
+  }
+  .runtime-monitor.category-device .monitor-columns {
+    grid-template-columns: 140px minmax(0, 1fr);
+  }
+  .runtime-monitor.category-device .monitor-list {
+    grid-row: 1 / 3;
+  }
+}
+
+.diagnostics-page .diagnostic-card p,
+.diagnostics-page .diagnostic-card-heading,
+.diagnostics-page .incident-frame,
+.diagnostics-page .incident-evidence,
+.diagnostics-page .incident-metrics span {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.diagnostics-page .diagnostic-value {
+  min-height: 28px;
+}
+.diagnostics-page .diagnostic-card {
+  padding: 14px;
+}
+.diagnostics-page .incident-frame b {
+  font-weight: 600;
+  color: #33465e;
+}
+.environment-page h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+.environment-page h3 {
+  font-size: 14px;
+}
+.environment-page p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.environment-page .environment-technical {
+  margin-top: 10px;
+  color: #52677f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.environment-page .environment-technical summary,
+.chassis-technical summary {
+  cursor: pointer;
+}
+.environment-page .environment-technical code {
+  overflow-wrap: anywhere;
+}
+.environment-ready {
+  color: #047857;
+}
+.environment-pending {
+  color: #92400e;
+}
+.environment-page .environment-vision-status {
+  margin: 12px 0;
+  font-weight: 500;
+}
+.environment-page .environment-vision .flex {
+  flex-wrap: wrap;
+}
+.environment-page .environment-vision > .muted-text {
+  margin-top: 5px;
+}
+
+.calibration-page {
+  gap: 10px;
+}
+.calibration-page .calibration-intro {
+  padding: 12px 14px;
+}
+.calibration-page .calibration-title h2 {
+  font-size: 18px;
+}
+.calibration-page .calibration-title p,
+.calibration-page .calibration-mode,
+.calibration-page .calibration-steps li {
+  font-size: 13px;
+}
+.calibration-page .calibration-steps {
+  margin-top: 10px;
+}
+.calibration-page .calibration-workspace {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 10px;
+}
+.calibration-page .calibration-projects {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+}
+.calibration-page h3 {
+  font-size: 16px;
+}
+.calibration-page h4 {
+  font-size: 14px;
+}
+.calibration-page .calibration-project-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+}
+.calibration-page .calibration-project-list button {
+  margin: 0 -1px 0 0;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+.calibration-page .calibration-checks {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.calibration-page .calibration-checks p {
+  margin: 0;
+  font-size: 13px;
+  color: #64748b;
+}
+.calibration-page .calibration-checks p.ready {
+  color: #18324e;
+}
+.calibration-check-state {
+  font-size: 12px;
+  color: #64748b;
+}
+.calibration-preparation-details {
+  grid-column: 1 / -1;
+  font-size: 13px;
+}
+.calibration-preparation-details summary,
+.calibration-result-details summary {
+  cursor: pointer;
+  color: #1269aa;
+  font-size: 13px;
+  font-weight: 500;
+}
+.calibration-preparation-details .calibration-instruction {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+.calibration-preparation-details .calibration-parameters {
+  max-width: 360px;
+}
+.calibration-projects > .calibration-guard {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 13px;
+}
+.calibration-page .calibration-manual {
+  background: #f8fafc;
+  margin-bottom: 10px;
+}
+.calibration-page .calibration-manual > p,
+.calibration-page .calibration-results > .muted-text,
+.calibration-page .calibration-recommendation p,
+.calibration-page .calibration-guard,
+.calibration-page .calibration-footnote {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.calibration-page .calibration-controls label {
+  width: 120px;
+  font-size: 12px;
+}
+.calibration-page .calibration-controls {
+  gap: 6px;
+}
+.calibration-page .calibration-direction,
+.calibration-page .calibration-stop {
+  flex-direction: row;
+  min-width: 64px;
+  height: 36px;
+  font-size: 13px;
+}
+.calibration-page .calibration-plot {
+  height: clamp(140px, 23vh, 240px);
+}
+.calibration-page .calibration-metrics {
+  margin-bottom: 0;
+  padding: 9px 0;
+}
+.calibration-page .calibration-metrics span,
+.calibration-page .calibration-metrics small {
+  font-size: 12px;
+}
+.calibration-page .calibration-results {
+  grid-column: auto;
+}
+.calibration-page .calibration-measure-label {
+  font-size: 14px;
+  margin-top: 8px;
+}
+.calibration-next-step {
+  margin-top: 8px;
+  color: #52677f;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.calibration-result-details {
+  margin-top: 12px;
+}
+.calibration-result-details > .secondary-button,
+.calibration-result-details > .primary-button {
+  width: 100%;
+  margin-top: 8px;
+}
+.calibration-page .calibration-comparison {
+  margin-top: 10px;
+}
+.calibration-page .calibration-comparison dl div,
+.calibration-page .calibration-confirm,
+.calibration-page .calibration-history table,
+.calibration-page .calibration-advanced summary {
+  font-size: 13px;
+}
+.calibration-page .calibration-history {
+  padding: 0;
+}
+.chassis-parameter-group {
+  margin-top: 16px;
+  border-top: 1px solid #d7dfe8;
+  padding-top: 12px;
+}
+.chassis-parameter-group h4 {
+  font-size: 15px;
+  font-weight: 600;
+}
+.chassis-parameter-group > p {
+  margin-top: 4px;
+  font-size: 13px;
+}
+.chassis-parameter-group .chassis-parameter-grid {
+  margin-top: 10px;
+}
+.chassis-parameter-group .chassis-parameter-row {
+  align-items: flex-start;
+}
+.chassis-parameter-group .chassis-parameter-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  align-items: stretch;
+}
+.chassis-parameter-group .chassis-parameter-row label > span {
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.chassis-parameter-group .chassis-parameter-row small {
+  font-size: 12px;
+}
+.chassis-parameter-group .chassis-parameter-row input {
+  width: 100%;
+}
+.chassis-parameter-group .chassis-parameter-row button {
+  margin-top: 27px;
+}
+.chassis-range {
+  color: #52677f;
+}
+.chassis-technical {
+  margin-top: 16px;
+  font-size: 13px;
+}
+.chassis-technical p {
+  margin-top: 8px;
+  line-height: 1.65;
+}
+
+@media (max-width: 1200px) {
+  .calibration-page .calibration-workspace {
+    grid-template-columns: minmax(0, 1fr) 265px;
+  }
+  .calibration-page .calibration-title h2 {
+    font-size: 16px;
+  }
+  .calibration-page .calibration-title p {
+    display: none;
+  }
+  .calibration-page .calibration-title .calibration-mode {
+    max-width: 70%;
+  }
+  .calibration-page .calibration-steps {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .calibration-page .calibration-steps li {
+    flex: 1;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .calibration-page .calibration-steps i {
+    width: 23px;
+    height: 23px;
+  }
+  .calibration-page .calibration-workspace > section {
+    padding: 10px;
+  }
+  .calibration-page .calibration-checks {
+    gap: 4px 12px;
+  }
+  .calibration-page .calibration-checks p {
+    font-size: 12px;
+  }
+  .calibration-page .calibration-check-state {
+    display: none;
+  }
+  .calibration-page .calibration-controls label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .calibration-page .calibration-controls label input {
+    margin-top: 0;
+    width: 100px;
+  }
+  .calibration-page .calibration-plot {
+    height: 150px;
+  }
+  .calibration-page .calibration-manual {
+    padding: 8px;
+  }
+  .calibration-page .calibration-measure-label {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .calibration-page .calibration-measure-label input {
+    flex-basis: 100%;
+  }
+}
+.calibration-page .calibration-checks {
+  grid-column: 2;
+  grid-row: 2;
+}
+.calibration-page .calibration-preparation-details {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+}
+.calibration-page .calibration-preparation-details[open] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+.calibration-page .calibration-metrics {
+  margin: 0 0 10px;
+}
+@media (max-width: 1200px) {
+  .calibration-page .calibration-manual h4 {
+    display: none;
+  }
+  .calibration-page .calibration-controls {
+    margin-top: 0;
+  }
+  .calibration-page .calibration-test .calibration-panel-title {
+    margin-bottom: 8px;
+  }
+  .calibration-page .calibration-metrics {
+    padding: 6px 0;
+  }
+}
+/* Fault outcomes and causes remain readable alongside the larger health cards. */
+.diagnostics-page .incident-item time,
+.diagnostics-page .incident-item small,
+.diagnostics-page .incident-item > strong,
+.diagnostics-page .incident-detail-heading p,
+.diagnostics-page .incident-detail-heading > span,
+.diagnostics-page .incident-replay .panel-heading span,
+.diagnostics-page .incident-scrubber {
+  font-size: 13px;
+  line-height: 1.6;
+}
+.diagnostics-page .incident-replay .panel-heading h3 {
+  font-size: 14px;
+}
+.chassis-parameter-field {
+  flex: 1;
+  min-width: 0;
+}
+.chassis-parameter-heading,
+.chassis-current-value {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 10px;
+}
+.chassis-parameter-heading strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.chassis-current-value {
+  margin: 9px 0;
+  padding: 6px 8px;
+  background: #f2f6fa;
+  border-radius: 3px;
+  font-size: 13px;
+  color: #52677f;
+}
+.chassis-current-value strong {
+  color: #26364c;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.chassis-draft-label small {
+  color: #64748b;
+}
+.chassis-draft-label small.is-modified {
+  color: #936410;
+}
+.chassis-parameter-group .chassis-parameter-row button {
+  align-self: center;
+  margin-top: 36px;
+}

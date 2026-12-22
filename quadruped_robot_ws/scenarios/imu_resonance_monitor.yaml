@@ -1,0 +1,9 @@
+name: imu_resonance_monitor
+source_case_id: TC-SENS-004
+kind: sensor_health
+imu_resonance_peak_ratio: 5.0
+expected:
+  sensor_health_state: NOMINAL
+  max_imu_resonance_peak_ratio: 10.0
+  safe_to_operate: true
+schema_version: 6

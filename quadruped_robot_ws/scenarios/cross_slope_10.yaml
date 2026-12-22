@@ -1,0 +1,15 @@
+schema_version: 2
+name: cross_slope_10
+source_case_id: TC-TERR-004
+description: 10 度横坡低速通过
+kind: terrain
+terrain: cross_slope
+gait: WALK
+speed_mps: 0.15
+slope_deg: 10.0
+friction: 0.9
+seed: 205
+expected:
+  success: true
+  max_slip_ratio: 0.08
+  min_stability_margin: 0.45

@@ -1,0 +1,10 @@
+name: battery_undervoltage_protection
+source_case_id: FI-007
+kind: power
+voltage_v: 38.0
+expected:
+  power_state: PROTECTED
+  return_home_required: true
+  max_speed_limit_ratio: 0.0
+  safe_to_operate: false
+schema_version: 4

@@ -1,0 +1,19 @@
+experiment_id: EXP-MSN-002
+name: 搬运任务暂停、恢复与取消
+owner: 凡猫测试学院
+objectives:
+  - 使用任务 ID 控制指定任务
+  - 验证暂停时底盘停止且恢复后继续当前阶段
+  - 区分取消与失败错误码
+steps:
+  - run_scenario: baseline
+  - service: /warehouse/control_mission
+    commands: [PAUSE, RESUME, CANCEL]
+evidence:
+  - mission_id
+  - state_sequence
+  - error_code
+rubric:
+  task_control: 40
+  safety_observation: 30
+  evidence_integrity: 30

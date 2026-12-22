@@ -1,0 +1,9 @@
+schema_version: 1
+name: state_transition
+source_case_id: TC-BOOT-004
+description: 完整合法状态迁移链
+kind: state
+transitions: [STAND, WALK, STAND, TROT, STAND, IDLE]
+expected:
+  final_state: IDLE
+  rejected_transition_count: 0

@@ -4,6 +4,8 @@ import 'element-plus/es/components/message/style/css'
 import 'element-plus/es/components/message-box/style/css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import './style.css'
+import './mower/mower.css'
+import './warehouse/warehouse.css'
 
 import App from './App.vue'
 import { router } from './router'

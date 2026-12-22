@@ -1,0 +1,4 @@
+{
+  "fishbot_interfaces/srv/FishBotConfig.srv": "69993cde3039922d3967c058996dcf25106debdb5b7697fa3b1f9b29ad64367b",
+  "fanmao_interfaces/srv/CapturePhoto.srv": "40c54a3c2683ac272943408901da8dc02ba62475633379e8d48a153fc20cfd56"
+}

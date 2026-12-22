@@ -1,0 +1,12 @@
+name: perception_low_light_degrade
+source_case_id: TC-PERC-005
+kind: perception
+terrain_profile: step
+light_lux: 5.0
+expected:
+  perception_state: DEGRADED
+  terrain_class: STEP
+  min_hole_ratio: 0.30
+  blind_mode: true
+  safe_to_traverse: true
+  all_footholds_safe: true

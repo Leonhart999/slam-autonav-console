@@ -1,0 +1,8 @@
+schema_version: 1
+name: lie_down_transition
+source_case_id: TC-MOT-004
+description: 从站立姿态平滑下降到趴下姿态，机身下降速度不超过安全限制
+kind: release_contract
+check: lie_down_transition
+duration_seconds: 1.0
+max_vertical_speed_mps: 0.30

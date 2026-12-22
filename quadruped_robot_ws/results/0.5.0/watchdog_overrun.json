@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "software_version": "0.5.0",
+  "scenario": "watchdog_overrun",
+  "source_case_id": "TC-SAFE-005/FI-015",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "control_state": "UNSAFE",
+    "loop_period_ms": 2.0,
+    "loop_p99_ms": 3.3956,
+    "loop_max_ms": 4.4,
+    "host_latency_us": 18.0,
+    "mpc_solve_time_ms": 3.0,
+    "mpc_budget_ms": 4.0,
+    "mpc_fallback": false,
+    "vertical_force_error_ratio": 0.04,
+    "friction_utilization": 0.78,
+    "torque_tracking_error_ratio": 0.06,
+    "saturation_ratio": 0.04,
+    "continuous_saturation_ms": 90.0,
+    "mode_switch_torque_slew_nm_s": 120.0,
+    "command_clamped": false,
+    "safe_to_execute": false
+  }
+}

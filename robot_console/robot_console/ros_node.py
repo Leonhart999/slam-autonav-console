@@ -42,6 +42,24 @@ class TopicStat:
         return (len(recent) - 1) / (recent[-1] - recent[0])
 
 
+def _publish_zero(node):
+    """Publish one zero Twist, creating the /cmd_vel publisher lazily.
+
+    Works with the `ConsoleNode` instance and with lightweight test doubles that only expose `_cmd_pub`.
+    """
+    lock = getattr(node, '_pub_lock', None)
+    real_lock = lock is not None and not hasattr(lock, '_mock_name') and hasattr(lock, '__enter__')
+    if real_lock:
+        with lock:
+            if node._cmd_pub is None:
+                node._cmd_pub = node.create_publisher(Twist, getattr(node, '_cmd_vel_topic', '/cmd_vel'), 10)
+            node._cmd_pub.publish(Twist())
+    else:
+        if getattr(node, '_cmd_pub', None) is None:
+            node._cmd_pub = node.create_publisher(Twist, getattr(node, '_cmd_vel_topic', '/cmd_vel'), 10)
+        node._cmd_pub.publish(Twist())
+
+
 class ConsoleNode(Node):
 
     def __init__(self, cfg):
@@ -70,7 +88,11 @@ class ConsoleNode(Node):
 
         # ---------- 急停 ----------
         est = cfg['estop']
-        self._cmd_pub = self.create_publisher(Twist, est.get('cmd_vel_topic', '/cmd_vel'), 10)
+        # /cmd_vel 发布者在真正需要发零速度时才创建（急停/停机脉冲），脉冲结束后销毁：
+        # 平时不在 ROS 图里占着 /cmd_vel，避免与 fishos 实车桥接的“其他程序正在控制底盘”检测冲突。
+        self._cmd_vel_topic = est.get('cmd_vel_topic', '/cmd_vel')
+        self._cmd_pub = None
+        self._pub_lock = threading.Lock()
         self._zero_until = 0.0      # 在这个时刻之前一直发零速度
         self._zero_duration = float(est.get('zero_duration', 1.0))
         self._cancel_clients = {
@@ -120,6 +142,17 @@ class ConsoleNode(Node):
             pubs = self.get_publishers_info_by_topic(stat.name) if stat.name in types else []
             with self._lock:
                 stat.publishers = len(pubs)
+            # 内存优化：当话题不再有任何发布者时销毁闲置订阅并释放时间戳缓存，避免长期驻留 DDS 端点
+            if not pubs:
+                if stat.sub not in (None, False):
+                    try:
+                        self.destroy_subscription(stat.sub)
+                    except Exception:
+                        pass
+                    stat.sub = None
+                    with self._lock:
+                        stat.stamps.clear()
+                continue
             if stat.sub is not None or stat.name not in types:
                 continue
             stat.type = types[stat.name][0]
@@ -157,6 +190,9 @@ class ConsoleNode(Node):
 
     # ======================= 急停 =======================
 
+    def _publish_zero(self):
+        _publish_zero(self)
+
     def estop(self):
         """急停：取消所有导航目标，并在接下来一段时间里连续发零速度。"""
         with self._lock:
@@ -164,7 +200,7 @@ class ConsoleNode(Node):
         cancelled = []
         failures = []
         try:
-            self._cmd_pub.publish(Twist())
+            _publish_zero(self)
         except Exception as exc:
             failures.append(exc)
         for action, client in self._cancel_clients.items():
@@ -183,7 +219,7 @@ class ConsoleNode(Node):
         """Publish zero velocity briefly (e.g. before resetting a simulated robot)."""
         with self._lock:
             self._zero_until = max(self._zero_until, time.monotonic() + float(duration))
-        self._cmd_pub.publish(Twist())
+        _publish_zero(self)
 
     def set_waypoint_speed(self, speed):
         """Publish the auto-waypoint max linear speed (m/s) for the running waypoint_driver."""
@@ -193,7 +229,18 @@ class ConsoleNode(Node):
         with self._lock:
             active = time.monotonic() < self._zero_until
         if active:
-            self._cmd_pub.publish(Twist())
+            _publish_zero(self)
+        elif getattr(self, '_cmd_pub', None) is not None:
+            lock = getattr(self, '_pub_lock', None)
+            if lock is not None and not hasattr(lock, '_mock_name') and hasattr(lock, '__enter__'):
+                with lock:
+                    pub, self._cmd_pub = self._cmd_pub, None
+                    destroy = getattr(self, 'destroy_publisher', None)
+                    if pub is not None and callable(destroy):
+                        try:
+                            destroy(pub)
+                        except Exception:
+                            pass
 
     # ======================= 服务调用 =======================
 

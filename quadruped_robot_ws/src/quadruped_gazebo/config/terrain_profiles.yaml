@@ -1,0 +1,21 @@
+profiles:
+  hard_flat:
+    friction: 1.0
+    slope_deg: 0.0
+    compliance: 0.0
+  low_friction:
+    friction: 0.18
+    slope_deg: 0.0
+    compliance: 0.0
+  slope_15:
+    friction: 0.9
+    slope_deg: 15.0
+    compliance: 0.0
+  stairs_standard:
+    friction: 0.9
+    step_height_m: 0.12
+    compliance: 0.0
+  soft_ground:
+    friction: 0.7
+    slope_deg: 0.0
+    compliance: 0.35

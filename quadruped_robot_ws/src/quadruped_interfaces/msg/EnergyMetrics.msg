@@ -1,0 +1,17 @@
+std_msgs/Header header
+bool dynamic_mode
+string estimation_source
+float64 instantaneous_power_w
+float64 average_power_w
+float64 peak_power_w
+float64 consumed_energy_wh
+float64 usable_capacity_wh
+float64 equivalent_runtime_minutes
+float64 actual_runtime_minutes
+float64 equivalent_distance_m
+float64 actual_distance_m
+float64 energy_per_km_wh
+float64 projected_runtime_minutes
+float64 projected_range_km
+float64 state_of_health
+float64 time_scale

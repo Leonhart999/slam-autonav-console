@@ -1,0 +1,6 @@
+string fault_type
+float64 value
+float64 duration
+---
+bool accepted
+string message

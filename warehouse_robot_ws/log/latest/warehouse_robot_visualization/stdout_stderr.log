@@ -1,0 +1,47 @@
+running egg_info
+creating ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info
+writing ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization
+copying warehouse_robot_visualization/warehouse_layout.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization
+copying warehouse_robot_visualization/operator_panel.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization
+copying warehouse_robot_visualization/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization
+copying warehouse_robot_visualization/warehouse_visualizer.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization/warehouse_layout.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization/operator_panel.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/build/lib/warehouse_robot_visualization/warehouse_visualizer.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization/warehouse_layout.py to warehouse_layout.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization/operator_panel.py to operator_panel.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization/warehouse_visualizer.py to warehouse_visualizer.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_visualization -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization/rviz
+copying rviz/warehouse_course.rviz -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization/rviz
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization/assets
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization/assets/branding
+copying assets/branding/company_logo_transparent.png -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/share/warehouse_robot_visualization/assets/branding
+running install_egg_info
+Copying ../../build/warehouse_robot_visualization/warehouse_robot_visualization.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/python3.10/site-packages/warehouse_robot_visualization-0.5.0-py3.10.egg-info
+running install_scripts
+Installing operator_panel script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/warehouse_robot_visualization
+Installing warehouse_visualizer script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_visualization/lib/warehouse_robot_visualization
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_visualization/install.log'

@@ -1,0 +1,10 @@
+name: host_interface_latency
+source_case_id: TC-COMM-005
+kind: communication
+api_latency_ms: 120.0
+expected:
+  communication_state: HEALTHY
+  max_api_latency_ms: 200.0
+  command_link_alive: true
+  safe_to_operate: true
+schema_version: 4

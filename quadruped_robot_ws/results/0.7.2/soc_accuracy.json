@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.2",
+  "scenario": "soc_accuracy",
+  "source_case_id": "TC-PWR-004",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "power_state": "NORMAL",
+    "soc_percent": 52.0,
+    "soc_error_percent": 2.0,
+    "voltage_v": 48.0,
+    "current_a": 8.0,
+    "temperature_c": 30.0,
+    "power_w": 200.0,
+    "estimated_runtime_minutes": 78.0,
+    "estimated_range_km": 2.34,
+    "speed_limit_ratio": 1.0,
+    "return_home_required": false,
+    "charging": false,
+    "safe_to_operate": true
+  }
+}

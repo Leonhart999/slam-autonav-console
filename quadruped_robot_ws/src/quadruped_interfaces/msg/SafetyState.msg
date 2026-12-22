@@ -1,0 +1,10 @@
+std_msgs/Header header
+uint8 READY=0
+uint8 WARNING=1
+uint8 SAFE_STOP=2
+uint8 mode
+string mode_name
+bool command_enabled
+bool stop_latched
+uint32 rejected_command_count
+string reason

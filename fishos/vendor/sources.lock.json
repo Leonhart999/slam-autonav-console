@@ -1,0 +1,77 @@
+{
+  "downloaded_on": "2026-09-17",
+  "sources": [
+    {
+      "name": "micro_ros_setup",
+      "repository": "https://github.com/micro-ROS/micro_ros_setup",
+      "ref": "humble",
+      "commit": "99757720fdf33031a41288d8b69c7c0356f2db64",
+      "archive": "micro_ros_setup.tar.gz",
+      "sha256": "aff210f882c7cdda3fd73ac78c4328b0ccd37d865b6f12c400d018cf4f1e0a92",
+      "download_url": "https://codeload.github.com/micro-ROS/micro_ros_setup/tar.gz/99757720fdf33031a41288d8b69c7c0356f2db64"
+    },
+    {
+      "name": "micro-ROS-Agent",
+      "repository": "https://github.com/micro-ROS/micro-ROS-Agent",
+      "ref": "humble",
+      "commit": "c93ee764e0d2ef4907aeb29233c68cb5f4b56976",
+      "archive": "micro-ROS-Agent.tar.gz",
+      "sha256": "f8058628347c5947946d6bab692a84ffb63beff845407da0cf4363451f569198",
+      "download_url": "https://codeload.github.com/micro-ROS/micro-ROS-Agent/tar.gz/c93ee764e0d2ef4907aeb29233c68cb5f4b56976"
+    },
+    {
+      "name": "micro_ros_msgs",
+      "repository": "https://github.com/micro-ROS/micro_ros_msgs",
+      "ref": "humble",
+      "commit": "c9062eb3860d16c1bff1423923de3b0956fd4734",
+      "archive": "micro_ros_msgs.tar.gz",
+      "sha256": "87070d1d194934870506a2f07cedc15dfac8a412959e402d6a5b3ab8875989b0",
+      "download_url": "https://codeload.github.com/micro-ROS/micro_ros_msgs/tar.gz/c9062eb3860d16c1bff1423923de3b0956fd4734"
+    },
+    {
+      "name": "Micro-XRCE-DDS-Agent",
+      "repository": "https://github.com/eProsima/Micro-XRCE-DDS-Agent",
+      "ref": "v2.4.2",
+      "commit": "57d086216d01ec43121845d385894a25987f8a2c",
+      "archive": "Micro-XRCE-DDS-Agent.tar.gz",
+      "sha256": "68fb7804d2441a1e57505ea4d4b47dd32fbc7070522d7efc92a434618ef825a6",
+      "download_url": "https://codeload.github.com/eProsima/Micro-XRCE-DDS-Agent/tar.gz/57d086216d01ec43121845d385894a25987f8a2c"
+    },
+    {
+      "name": "ydlidar_ros2",
+      "repository": "https://github.com/fishros/ydlidar_ros2",
+      "commit": "91501f31a0bfec838111a32a227ca7e361d33521",
+      "archive": "ydlidar_ros2.tar.gz",
+      "sha256": "5af029b6e0d891b3c94ad6d876bbbe61d03f8d2347ce4d8fa9bfefa96fa13a85",
+      "download_url": "https://codeload.github.com/fishros/ydlidar_ros2/tar.gz/91501f31a0bfec838111a32a227ca7e361d33521",
+      "downloaded_on": "2026-10-05"
+    },
+    {
+      "name": "fishbot_nav",
+      "repository": "https://github.com/fishros/fishbot_nav",
+      "commit": "83a416cfb13b13faf6654642a657180a1aa5b4f9",
+      "archive": "fishbot_nav.tar.gz",
+      "sha256": "ff1e15c00728dd6b9897de38a85f6d3fcd3fe1dc9cd149cf20310fb37a9c3c17",
+      "download_url": "https://codeload.github.com/fishros/fishbot_nav/tar.gz/83a416cfb13b13faf6654642a657180a1aa5b4f9",
+      "downloaded_on": "2026-10-05"
+    },
+    {
+      "name": "rosdistro",
+      "repository": "https://github.com/ros/rosdistro",
+      "commit": "4d59af224fea9295687388039f8ebc4ce897cb0f",
+      "archive": "rosdistro.tar.gz",
+      "sha256": "1803ac679f1faccd4838b404ca1ac5a9bdc5c362f9febc70c17cead60ab6762e",
+      "download_url": "https://codeload.github.com/ros/rosdistro/tar.gz/4d59af224fea9295687388039f8ebc4ce897cb0f",
+      "downloaded_on": "2026-10-05"
+    },
+    {
+      "name": "ros2-apt-source",
+      "repository": "https://github.com/ros-infrastructure/ros-apt-source",
+      "ref": "1.3.0",
+      "archive": "ros2-apt-source_1.3.0.jammy_all.deb",
+      "sha256": "110b9a462d55252decb8b7c816f61c2ba0d9890ce5fb93ac504e97cae5860d76",
+      "download_url": "https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.3.0/ros2-apt-source_1.3.0.jammy_all.deb",
+      "downloaded_on": "2026-10-05"
+    }
+  ]
+}

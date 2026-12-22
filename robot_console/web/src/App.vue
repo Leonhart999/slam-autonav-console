@@ -2,13 +2,13 @@
      打开设置页时侧栏换成设置的分组菜单（返回 + 各分组），
      右侧页头 + 页面内容 + 底部状态栏。视觉风格是白色磨砂玻璃 + 科幻 HUD，颜色等变量在 style.css -->
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { Back, Coin, Connection, DataLine, Grid, InfoFilled, Moon, Operation, Setting, Sunny, Umbrella, View } from '@element-plus/icons-vue'
+import { ArrowRight, Back, Coin, Connection, DataLine, Grid, InfoFilled, Moon, Operation, Setting, Sunny, Umbrella, View } from '@element-plus/icons-vue'
 import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import enLocale from 'element-plus/es/locale/lang/en'
-import { footPages, mainPages } from './router'
+import { footPages, homePages, mainPages, mowerPages, quadrupedPages, robotPages, warehousePages } from './router'
 import { LANGS, pick, setLang } from './i18n'
 import { pagePath, registry } from './plugins/host'
 import { customThemes, theme, themeChoices, type Theme } from './theme'
@@ -60,18 +60,51 @@ watch(() => route.fullPath, (path) => {
 const updateDot = computed(() => !!update.value?.newer)
 
 const no = (i: number) => String(i + 1).padStart(2, '0')
+// Number of numbered workflow pages before the plugin pages: simulation flow, real-robot pages, mower pages.
+// The read-only preview shows neither robot nor mower pages (they need a real backend).
+const robotCount = computed(() => (preview ? 0 : robotPages.length))
+const mowerCount = computed(() => (preview ? 0 : mowerPages.length))
+const warehouseCount = computed(() => (preview ? 0 : warehousePages.length))
+const quadrupedCount = computed(() => (preview ? 0 : quadrupedPages.length))
+const pluginBase = computed(() => mainPages.length + mowerCount.value + warehouseCount.value + quadrupedCount.value + robotCount.value)
 // Pages added by plugins: their own group under the workflow pages, numbered on from them
 const pluginPages = computed(() => registry.pages.map((p) => ({
   path: pagePath(p), title: pick(p.title), icon: p.icon ?? Grid,
 })))
 // Badges of the bottom tool entries: backend link on Monitor, plugin load problems on Plugins
 const pluginIssues = computed(() => Object.keys(registry.issues).length)
+
+// 左侧导航分组折叠状态：除「仿真控制」始终展开外，割草仿真、实车控制、插件页面及后续扩展模块默认折叠，点击切换展开/折叠
+const expandedGroups = reactive<Record<string, boolean>>({})
+function isGroupOpen(key: string) {
+  return !!expandedGroups[key]
+}
+function toggleGroup(key: string) {
+  expandedGroups[key] = !expandedGroups[key]
+}
+watch(() => route.path, (path) => {
+  if (mowerPages.some((p) => p.path === path)) expandedGroups.mower = true
+  else if (warehousePages.some((p) => p.path === path)) expandedGroups.warehouse = true
+  else if (quadrupedPages.some((p) => p.path === path)) expandedGroups.quadruped = true
+  else if (robotPages.some((p) => p.path === path)) expandedGroups.robot = true
+  else if (pluginPages.value.some((p) => p.path === path)) expandedGroups.plugins = true
+}, { immediate: true })
 // 页头：当前页面在菜单里的序号和标题（底部工具页没有序号，显示图标）
 const current = computed(() => {
+  const h = homePages.find((p) => p.path === route.path)
+  if (h) return { icon: h.meta.icon, title: t(h.meta.titleKey) }
   const i = mainPages.findIndex((p) => p.path === route.path)
   if (i >= 0) return { no: no(i), title: t(mainPages[i].meta.titleKey) }
+  const mi = mowerPages.findIndex((p) => p.path === route.path)
+  if (mi >= 0) return { no: no(mainPages.length + mi), title: t(mowerPages[mi].meta.titleKey) }
+  const wi = warehousePages.findIndex((p) => p.path === route.path)
+  if (wi >= 0) return { no: no(mainPages.length + mowerCount.value + wi), title: t(warehousePages[wi].meta.titleKey) }
+  const qi = quadrupedPages.findIndex((p) => p.path === route.path)
+  if (qi >= 0) return { no: no(mainPages.length + mowerCount.value + warehouseCount.value + qi), title: t(quadrupedPages[qi].meta.titleKey) }
+  const ri = robotPages.findIndex((p) => p.path === route.path)
+  if (ri >= 0) return { no: no(mainPages.length + mowerCount.value + warehouseCount.value + quadrupedCount.value + ri), title: t(robotPages[ri].meta.titleKey) }
   const j = pluginPages.value.findIndex((p) => p.path === route.path)
-  if (j >= 0) return { no: no(mainPages.length + j), title: pluginPages.value[j].title }
+  if (j >= 0) return { no: no(pluginBase.value + j), title: pluginPages.value[j].title }
   const f = footPages.find((p) => p.path === route.path)
   if (f) return { icon: f.meta.icon, title: t(f.meta.titleKey) }
   const sec = SETTINGS_SECTIONS.find((x) => route.path === `/settings/${x.id}`)
@@ -125,6 +158,18 @@ onUnmounted(() => window.clearInterval(clockTimer))
         </nav>
 
         <nav v-else class="nav">
+          <template v-if="!preview && homePages.length">
+            <router-link
+              v-for="p in homePages" :key="p.path" :to="p.path" class="nav-item home-item"
+              active-class="active" :title="t(p.meta.titleKey)"
+            >
+              <el-icon class="nav-icon" :size="17"><component :is="p.meta.icon" /></el-icon>
+              <span class="nav-label">{{ t(p.meta.titleKey) }}</span>
+            </router-link>
+          </template>
+          <div v-if="mainPages.length" class="nav-group">
+            <span class="nav-group-label">{{ t('app.simGroup') }}</span>
+          </div>
           <router-link
             v-for="(p, i) in mainPages" :key="p.path" :to="p.path" class="nav-item"
             active-class="active" :class="{ planned: p.meta.step }" :title="t(p.meta.titleKey)"
@@ -134,18 +179,105 @@ onUnmounted(() => window.clearInterval(clockTimer))
             <span class="nav-label">{{ t(p.meta.titleKey) }}</span>
             <span v-if="p.meta.step" class="nav-soon">{{ t('planned.badge') }}</span>
           </router-link>
-          <template v-if="pluginPages.length && prefs.showPluginGroup">
-            <div class="nav-group">
-              <span class="nav-group-label">{{ t('app.extensions') }}</span>
-            </div>
-            <router-link
-              v-for="(p, i) in pluginPages" :key="p.path" :to="p.path" class="nav-item" active-class="active"
-              :title="p.title"
+          <template v-if="!preview && mowerPages.length">
+            <button
+              type="button" class="nav-group collapsible" :class="{ open: isGroupOpen('mower') }"
+              :aria-expanded="isGroupOpen('mower')" :title="t('app.mowerGroup')"
+              @click="toggleGroup('mower')"
             >
-              <span v-if="prefs.showNumbers" class="nav-no mono">{{ no(mainPages.length + i) }}</span>
-              <el-icon class="nav-icon" :size="17"><component :is="p.icon" /></el-icon>
-              <span class="nav-label">{{ p.title }}</span>
-            </router-link>
+              <el-icon class="nav-group-caret" :size="12"><ArrowRight /></el-icon>
+              <span class="nav-group-label">{{ t('app.mowerGroup') }}</span>
+            </button>
+            <template v-if="isGroupOpen('mower')">
+              <router-link
+                v-for="(p, i) in mowerPages" :key="p.path" :to="p.path" class="nav-item" active-class="active"
+                :title="t(p.meta.titleKey)"
+              >
+                <span v-if="prefs.showNumbers" class="nav-no mono">{{ no(mainPages.length + i) }}</span>
+                <el-icon class="nav-icon" :size="17"><component :is="p.meta.icon" /></el-icon>
+                <span class="nav-label">{{ t(p.meta.titleKey) }}</span>
+              </router-link>
+            </template>
+          </template>
+          <template v-if="!preview && warehousePages.length">
+            <button
+              type="button" class="nav-group collapsible" :class="{ open: isGroupOpen('warehouse') }"
+              :aria-expanded="isGroupOpen('warehouse')" :title="t('app.warehouseGroup')"
+              @click="toggleGroup('warehouse')"
+            >
+              <el-icon class="nav-group-caret" :size="12"><ArrowRight /></el-icon>
+              <span class="nav-group-label">{{ t('app.warehouseGroup') }}</span>
+            </button>
+            <template v-if="isGroupOpen('warehouse')">
+              <router-link
+                v-for="(p, i) in warehousePages" :key="p.path" :to="p.path" class="nav-item" active-class="active"
+                :title="t(p.meta.titleKey)"
+              >
+                <span v-if="prefs.showNumbers" class="nav-no mono">{{ no(mainPages.length + mowerPages.length + i) }}</span>
+                <el-icon class="nav-icon" :size="17"><component :is="p.meta.icon" /></el-icon>
+                <span class="nav-label">{{ t(p.meta.titleKey) }}</span>
+              </router-link>
+            </template>
+          </template>
+          <template v-if="!preview && quadrupedPages.length">
+            <button
+              type="button" class="nav-group collapsible" :class="{ open: isGroupOpen('quadruped') }"
+              :aria-expanded="isGroupOpen('quadruped')" :title="t('app.quadrupedGroup')"
+              @click="toggleGroup('quadruped')"
+            >
+              <el-icon class="nav-group-caret" :size="12"><ArrowRight /></el-icon>
+              <span class="nav-group-label">{{ t('app.quadrupedGroup') }}</span>
+            </button>
+            <template v-if="isGroupOpen('quadruped')">
+              <router-link
+                v-for="(p, i) in quadrupedPages" :key="p.path" :to="p.path" class="nav-item" active-class="active"
+                :title="t(p.meta.titleKey)"
+              >
+                <span v-if="prefs.showNumbers" class="nav-no mono">{{ no(mainPages.length + mowerPages.length + warehousePages.length + i) }}</span>
+                <el-icon class="nav-icon" :size="17"><component :is="p.meta.icon" /></el-icon>
+                <span class="nav-label">{{ t(p.meta.titleKey) }}</span>
+              </router-link>
+            </template>
+          </template>
+          <template v-if="!preview && robotPages.length">
+            <button
+              type="button" class="nav-group collapsible" :class="{ open: isGroupOpen('robot') }"
+              :aria-expanded="isGroupOpen('robot')" :title="t('app.robotGroup')"
+              @click="toggleGroup('robot')"
+            >
+              <el-icon class="nav-group-caret" :size="12"><ArrowRight /></el-icon>
+              <span class="nav-group-label">{{ t('app.robotGroup') }}</span>
+            </button>
+            <template v-if="isGroupOpen('robot')">
+              <router-link
+                v-for="(p, i) in robotPages" :key="p.path" :to="p.path" class="nav-item" active-class="active"
+                :title="t(p.meta.titleKey)"
+              >
+                <span v-if="prefs.showNumbers" class="nav-no mono">{{ no(mainPages.length + mowerPages.length + warehousePages.length + quadrupedPages.length + i) }}</span>
+                <el-icon class="nav-icon" :size="17"><component :is="p.meta.icon" /></el-icon>
+                <span class="nav-label">{{ t(p.meta.titleKey) }}</span>
+              </router-link>
+            </template>
+          </template>
+          <template v-if="pluginPages.length && prefs.showPluginGroup">
+            <button
+              type="button" class="nav-group collapsible" :class="{ open: isGroupOpen('plugins') }"
+              :aria-expanded="isGroupOpen('plugins')" :title="t('app.extensions')"
+              @click="toggleGroup('plugins')"
+            >
+              <el-icon class="nav-group-caret" :size="12"><ArrowRight /></el-icon>
+              <span class="nav-group-label">{{ t('app.extensions') }}</span>
+            </button>
+            <template v-if="isGroupOpen('plugins')">
+              <router-link
+                v-for="(p, i) in pluginPages" :key="p.path" :to="p.path" class="nav-item" active-class="active"
+                :title="p.title"
+              >
+                <span v-if="prefs.showNumbers" class="nav-no mono">{{ no(pluginBase + i) }}</span>
+                <el-icon class="nav-icon" :size="17"><component :is="p.icon" /></el-icon>
+                <span class="nav-label">{{ p.title }}</span>
+              </router-link>
+            </template>
           </template>
         </nav>
 
@@ -319,6 +451,38 @@ onUnmounted(() => window.clearInterval(clockTimer))
   flex: 1;
   height: 1px;
   background: var(--hairline);
+}
+button.nav-group.collapsible {
+  width: calc(100% - 12px);
+  margin: 10px 6px 2px;
+  padding: 5px 6px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 11px;
+  color: var(--ink-3);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s, color 0.18s;
+}
+button.nav-group.collapsible:hover {
+  background: rgba(var(--paper-rgb), 0.55);
+  color: var(--ink);
+}
+button.nav-group.collapsible:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.nav-group-caret {
+  flex: none;
+  transition: transform 0.2s ease, color 0.2s ease;
+  opacity: 0.8;
+}
+button.nav-group.collapsible.open .nav-group-caret {
+  transform: rotate(90deg);
+  color: var(--accent);
+  opacity: 1;
 }
 .nav-item {
   flex: none;
@@ -633,6 +797,15 @@ html.density-compact .nav-item.back { height: 32px; }
   }
   .nav-group {
     margin-inline: 8px;
+  }
+  button.nav-group.collapsible {
+    width: auto;
+    justify-content: center;
+    margin-inline: 4px;
+    padding: 5px 4px;
+  }
+  button.nav-group.collapsible::after {
+    display: none;
   }
   .nav-item {
     justify-content: center;

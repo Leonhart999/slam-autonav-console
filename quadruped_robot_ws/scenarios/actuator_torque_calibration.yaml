@@ -1,0 +1,10 @@
+name: actuator_torque_calibration
+source_case_id: TC-EXEC-001
+kind: actuator
+commanded_torque_nm: 30.0
+torque_calibration_error_ratio: 0.06
+expected:
+  actuator_state: NORMAL
+  max_torque_error_ratio: 0.10
+  safe_to_operate: true
+schema_version: 3

@@ -1,0 +1,37 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from warehouse_robot_interfaces/msg/RecoveryStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module warehouse_robot_interfaces {
+  module msg {
+    module RecoveryStatus_Constants {
+      const uint8 STATE_IDLE = 0;
+      const uint8 STATE_RUNNING = 1;
+      const uint8 STATE_SUCCEEDED = 2;
+      const uint8 STATE_FAILED = 3;
+    };
+    struct RecoveryStatus {
+      uint8 state;
+
+      string state_label;
+
+      string mission_id;
+
+      string stage;
+
+      string strategy;
+
+      uint32 attempt;
+
+      uint32 maximum_attempts;
+
+      uint16 trigger_error_code;
+
+      string reason;
+
+      builtin_interfaces::msg::Time stamp;
+    };
+  };
+};

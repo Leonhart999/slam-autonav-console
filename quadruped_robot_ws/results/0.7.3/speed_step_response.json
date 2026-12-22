@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "speed_step_response",
+  "source_case_id": "TC-MOT-012",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "rise_time_seconds": 0.76,
+    "overshoot_mps": 0.0,
+    "final_speed_mps": 0.5
+  }
+}

@@ -1,0 +1,334 @@
+/* 割草仿真页面共用样式（类名统一以 mower- 开头，颜色全部来自控制台主题变量） */
+.mower-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.mower-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.mower-cols.stretch {
+  align-items: stretch;
+}
+.mower-cols.stretch > .panel {
+  display: flex;
+  flex-direction: column;
+}
+.mower-cols.stretch > .panel > .body {
+  flex: 1;
+}
+.mower-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.mower-cols.stretch > .mower-stack > .panel:last-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.mower-cols.stretch > .mower-stack > .panel:last-child > .body {
+  flex: 1;
+}
+.mower-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.mower-span-2 {
+  grid-column: span 2;
+}
+@media (max-width: 1180px) {
+  .mower-cols,
+  .mower-cols-3 {
+    grid-template-columns: 1fr;
+  }
+  .mower-span-2 {
+    grid-column: auto;
+  }
+}
+.mower-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px 16px;
+  align-items: end;
+}
+.mower-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.mower-field > span {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.mower-field small {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+.mower-field.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding-bottom: 2px;
+  font-size: 13px;
+  color: var(--ink);
+}
+.mower-field.check > span {
+  font-weight: 500;
+}
+.mower-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+.mower-hint {
+  font-size: 12px;
+  color: var(--ink-3);
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.mower-kv {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 13px;
+}
+.mower-kv dt {
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+.mower-kv dd {
+  margin: 0;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.mower-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 10px;
+}
+.mower-stat {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(var(--accent-rgb), 0.045);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  min-width: 0;
+}
+.mower-stat .label {
+  font-size: 11px;
+  color: var(--ink-3);
+}
+.mower-stat .value {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mower-stat .sub {
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  overflow-wrap: anywhere;
+}
+.mower-stat.ok {
+  background: color-mix(in srgb, var(--ok) 7%, transparent);
+}
+.mower-stat.warn {
+  background: color-mix(in srgb, var(--warn) 8%, transparent);
+}
+.mower-stat.bad {
+  background: color-mix(in srgb, var(--bad) 8%, transparent);
+}
+.mower-pre {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: rgba(var(--tint-rgb), 0.05);
+  padding: 10px 12px;
+  border-radius: 10px;
+  max-height: 220px;
+  overflow: auto;
+  margin: 0;
+}
+.mower-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.mower-list li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(var(--paper-rgb), 0.4);
+  min-width: 0;
+}
+.mower-list li .grow {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mower-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.mower-empty {
+  color: var(--ink-3);
+  font-size: 12.5px;
+  padding: 8px 0;
+}
+.mower-monitor {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow: auto;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(var(--tint-rgb), 0.05);
+  margin: 0;
+}
+.mower-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warn) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 26%, transparent);
+  font-size: 13px;
+  color: var(--ink);
+}
+.mower-banner.danger {
+  background: color-mix(in srgb, var(--bad) 10%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 26%, transparent);
+}
+.mower-banner .push {
+  margin-left: auto;
+}
+.mower-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.mower-section-title {
+  margin: 14px 0 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.03em;
+}
+.mower-section-title:first-child {
+  margin-top: 0;
+}
+.mower-bar {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--hairline);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.mower-bar > i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent-grad);
+  transition: width 0.4s ease;
+}
+.mower-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+@media (max-width: 900px) {
+  .mower-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+.mower-chips.wrap .chip {
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  min-height: 22px;
+  padding: 3px 9px;
+  line-height: 1.35;
+  text-align: left;
+}
+
+.mower-expect {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.mower-expect > div {
+  overflow-wrap: anywhere;
+}
+
+/* 表格/列表里的删除链接按钮：用主题的深红 --bad 提高浅色主题下的对比度 */
+.mower-page .el-button.is-link.el-button--danger {
+  color: var(--bad);
+}
+.mower-page .el-button.is-link.el-button--danger:hover {
+  color: color-mix(in srgb, var(--bad) 80%, var(--ink));
+}
+
+/* 草坪预览面板标题右侧快捷图标（放大/缩小/复位视角/放大选框/恢复选框） */
+.mower-map-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.mower-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  color: var(--ink-2);
+  background: rgba(var(--tint-rgb), 0.06);
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.mower-tool-btn:hover {
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.14);
+}
+.mower-tool-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}

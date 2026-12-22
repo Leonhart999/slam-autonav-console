@@ -1,0 +1,11 @@
+string scenario_file
+string result_dir
+uint32 repeats
+---
+bool success
+string report_path
+string message
+---
+string stage
+float32 progress
+uint32 iteration

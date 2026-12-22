@@ -1,0 +1,11 @@
+test_auto_falls_back_to_nano_but_explicit_gpu_fails (__main__.VisionModelTest) ... GPU 不可用，切换 YOLO26n CPU：CUDA 初始化失败
+ok
+test_invalid_candidates_and_limit (__main__.VisionModelTest) ... ok
+test_model_hash_and_filename_guard (__main__.VisionModelTest) ... ok
+test_portrait_inverse_and_clipping (__main__.VisionModelTest) ... ok
+test_rgb_normalization_and_centered_letterbox (__main__.VisionModelTest) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.052s
+
+OK

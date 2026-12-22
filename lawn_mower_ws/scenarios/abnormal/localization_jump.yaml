@@ -1,0 +1,23 @@
+scenario:
+  id: localization_jump
+  description: 作业中定位发生阶跃跳变，控制器按错误位姿行驶并偏离覆盖路径。
+  initial_battery: 1.0
+  timeout_sec: 90.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.20
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 2.0
+      type: set_localization_fault
+      mode: jump
+      jump_x: 1.5
+      jump_y: 1.2
+      jump_yaw: 0.60
+  expected:
+    final_state: ABORTED
+    minimum_coverage_ratio: 0.0

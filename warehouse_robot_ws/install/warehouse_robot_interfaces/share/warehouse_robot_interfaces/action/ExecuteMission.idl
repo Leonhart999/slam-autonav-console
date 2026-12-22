@@ -1,0 +1,31 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from warehouse_robot_interfaces/action/ExecuteMission.action
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Pose2D.idl"
+
+module warehouse_robot_interfaces {
+  module action {
+    struct ExecuteMission_Goal {
+      geometry_msgs::msg::Pose2D pickup;
+
+      geometry_msgs::msg::Pose2D dropoff;
+
+      geometry_msgs::msg::Pose2D charger;
+    };
+    struct ExecuteMission_Result {
+      boolean success;
+
+      string final_state;
+
+      string message;
+    };
+    struct ExecuteMission_Feedback {
+      string stage;
+
+      float progress;
+
+      geometry_msgs::msg::Pose2D current_pose;
+    };
+  };
+};

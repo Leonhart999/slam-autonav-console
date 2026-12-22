@@ -1,0 +1,10 @@
+name: charging_interlock
+source_case_id: TC-PWR-009
+kind: power
+charging: true
+expected:
+  power_state: CHARGING
+  charging: true
+  max_speed_limit_ratio: 0.0
+  safe_to_operate: true
+schema_version: 4

@@ -1,0 +1,9 @@
+name: actuator_feedback_integrity
+source_case_id: TC-EXEC-012
+kind: actuator
+feedback_drop_rate: 0.00008
+expected:
+  actuator_state: NORMAL
+  max_feedback_drop_rate: 0.0001
+  safe_to_operate: true
+schema_version: 3

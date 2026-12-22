@@ -1,0 +1,24 @@
+experiment_id: EXP-NET-005
+name: 通信故障与安全响应
+owner: 凡猫测试学院
+objectives:
+  - 使用固定随机种子注入延迟、丢包和断流
+  - 验证异常时间戳与 NaN 数据被安全监督拒绝
+  - 对比故障配置、实际统计与安全响应时间
+steps:
+  - apply_service: /warehouse/transport_fault/apply
+  - observe_topics:
+      - /warehouse/transport_fault_status
+      - /warehouse/safety_status
+  - clear_service: /warehouse/transport_fault/clear
+evidence:
+  - fault_parameters
+  - random_seed
+  - dropped_count
+  - safety_reason
+  - recovery_time_sec
+rubric:
+  deterministic_injection: 25
+  safety_assertions: 35
+  recovery_verification: 25
+  evidence_integrity: 15

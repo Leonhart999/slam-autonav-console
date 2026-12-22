@@ -1,0 +1,12 @@
+schema_version: 1
+name: turn_left
+source_case_id: TC-MOT-008
+description: Trot 原地左转 45 度
+kind: motion
+gait: TROT
+distance: 0.0
+yaw: 0.7853981634
+speed: 0.2
+step_frequency: 1.5
+distance_tolerance: 0.01
+yaw_tolerance: 0.02

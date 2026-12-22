@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "payload_traverse",
+  "source_case_id": "TC-MOT-017",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "success": true,
+    "slip_ratio": 0.0,
+    "pitch_peak_deg": 0.9,
+    "clearance_margin_m": 0.16,
+    "stability_margin": 0.125,
+    "failure_mode": "none",
+    "seed": 211
+  }
+}

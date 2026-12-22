@@ -1,0 +1,44 @@
+running egg_info
+creating ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info
+writing ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety
+copying warehouse_robot_safety/input_validation.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety
+copying warehouse_robot_safety/safety_logic.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety
+copying warehouse_robot_safety/safety_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety
+copying warehouse_robot_safety/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety
+copying warehouse_robot_safety/freshness.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety/input_validation.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety/safety_logic.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety/safety_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/build/lib/warehouse_robot_safety/freshness.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety/input_validation.py to input_validation.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety/safety_logic.py to safety_logic.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety/safety_node.py to safety_node.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety/freshness.py to freshness.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_safety -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/share/warehouse_robot_safety
+running install_egg_info
+Copying ../../build/warehouse_robot_safety/warehouse_robot_safety.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/python3.10/site-packages/warehouse_robot_safety-0.5.0-py3.10.egg-info
+running install_scripts
+Installing safety_node script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_safety/lib/warehouse_robot_safety
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_safety/install.log'

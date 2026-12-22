@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "terrain_entry_slope",
+  "source_case_id": "TC-TERR-002",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "x": 4.6,
+    "y": 2.4,
+    "z": 0.04,
+    "yaw": 3.141593,
+    "recommended_speed": 0.08,
+    "recommended_unstable_deg": 25.0
+  }
+}

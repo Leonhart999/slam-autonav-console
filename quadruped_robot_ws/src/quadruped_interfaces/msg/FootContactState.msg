@@ -1,0 +1,9 @@
+std_msgs/Header header
+bool front_left_contact
+bool front_right_contact
+bool rear_left_contact
+bool rear_right_contact
+float64 front_left_force
+float64 front_right_force
+float64 rear_left_force
+float64 rear_right_force

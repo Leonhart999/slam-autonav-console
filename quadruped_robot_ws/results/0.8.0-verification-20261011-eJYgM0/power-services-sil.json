@@ -1,0 +1,962 @@
+[
+  {
+    "name": "invalid_capacity",
+    "response": {
+      "accepted": false,
+      "message": "capacity_wh must be positive"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 606198225
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": false,
+        "estimation_source": "static_profile_oracle",
+        "instantaneous_power_w": 200.0,
+        "average_power_w": 200.0,
+        "peak_power_w": 0.0,
+        "consumed_energy_wh": 0.0,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.0,
+        "actual_runtime_minutes": 0.0,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 150.0,
+        "projected_range_km": 4.5,
+        "state_of_health": 1.0,
+        "time_scale": 1.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 606198225
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "NORMAL",
+        "soc_percent": 100.0,
+        "reference_soc_percent": 98.0,
+        "soc_error_percent": 2.0,
+        "voltage_v": 48.0,
+        "current_a": 8.0,
+        "temperature_c": 30.0,
+        "power_w": 200.0,
+        "estimated_runtime_minutes": 150.0,
+        "estimated_range_km": 4.5,
+        "speed_limit_ratio": 1.0,
+        "return_home_required": false,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "power metrics within 0.8.0 limits"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 677076033
+          },
+          "frame_id": ""
+        },
+        "state_name": "IDLE",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "0.8.0 startup self-test passed; initial_state=IDLE; contacts=4; power_speed_limit=1.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 653074242
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 0,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 675113547
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "invalid_time_scale",
+    "response": {
+      "accepted": false,
+      "message": "time_scale must be in [0.1, 1000]"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 606198225
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": false,
+        "estimation_source": "static_profile_oracle",
+        "instantaneous_power_w": 200.0,
+        "average_power_w": 200.0,
+        "peak_power_w": 0.0,
+        "consumed_energy_wh": 0.0,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.0,
+        "actual_runtime_minutes": 0.0,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 150.0,
+        "projected_range_km": 4.5,
+        "state_of_health": 1.0,
+        "time_scale": 1.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 606198225
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "NORMAL",
+        "soc_percent": 100.0,
+        "reference_soc_percent": 98.0,
+        "soc_error_percent": 2.0,
+        "voltage_v": 48.0,
+        "current_a": 8.0,
+        "temperature_c": 30.0,
+        "power_w": 200.0,
+        "estimated_runtime_minutes": 150.0,
+        "estimated_range_km": 4.5,
+        "speed_limit_ratio": 1.0,
+        "return_home_required": false,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "power metrics within 0.8.0 limits"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 677076033
+          },
+          "frame_id": ""
+        },
+        "state_name": "IDLE",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "0.8.0 startup self-test passed; initial_state=IDLE; contacts=4; power_speed_limit=1.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 653074242
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 0,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673297,
+            "nanosec": 675113547
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "soc_18",
+    "response": {
+      "accepted": true,
+      "message": "endurance profile valid"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673299,
+            "nanosec": 606303878
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.0,
+        "average_power_w": 34.99999999999999,
+        "peak_power_w": 35.0,
+        "consumed_energy_wh": 0.3889068484306335,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.6666974544525146,
+        "actual_runtime_minutes": 0.03333487272262573,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 153.6190168312618,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 20.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673299,
+            "nanosec": 606303878
+          },
+          "frame_id": ""
+        },
+        "state": 1,
+        "state_name": "WARNING",
+        "soc_percent": 17.922218630313875,
+        "reference_soc_percent": 17.922218630313875,
+        "soc_error_percent": 0.0,
+        "voltage_v": 41.36608919659842,
+        "current_a": 0.8461036728335092,
+        "temperature_c": 25.000127167737872,
+        "power_w": 34.99999999999999,
+        "estimated_runtime_minutes": 153.6190168312618,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 0.6,
+        "return_home_required": true,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "low battery; speed limited"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673299,
+            "nanosec": 676877922
+          },
+          "frame_id": ""
+        },
+        "state_name": "IDLE",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "0.8.0 startup self-test passed; initial_state=IDLE; contacts=4; power_speed_limit=0.60"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673299,
+            "nanosec": 653265687
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 0,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673299,
+            "nanosec": 695108948
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "soc_8",
+    "response": {
+      "accepted": true,
+      "message": "endurance profile valid"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673301,
+            "nanosec": 606205981
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.0,
+        "average_power_w": 35.00000000000001,
+        "peak_power_w": 35.0,
+        "consumed_energy_wh": 0.38888422515657217,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.6666586716969808,
+        "actual_runtime_minutes": 0.03333293358484904,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 67.90476989973158,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 20.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673301,
+            "nanosec": 606205981
+          },
+          "frame_id": ""
+        },
+        "state": 2,
+        "state_name": "CRITICAL",
+        "soc_percent": 7.922223154968686,
+        "reference_soc_percent": 7.922223154968686,
+        "soc_error_percent": 0.0,
+        "voltage_v": 40.56475240952699,
+        "current_a": 0.8628180358813076,
+        "temperature_c": 25.000132233575307,
+        "power_w": 35.00000000000001,
+        "estimated_runtime_minutes": 67.90476989973158,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 0.3,
+        "return_home_required": true,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "critical battery; return and sit-down required"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673301,
+            "nanosec": 696974412
+          },
+          "frame_id": ""
+        },
+        "state_name": "IDLE",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "0.8.0 startup self-test passed; initial_state=IDLE; contacts=4; power_speed_limit=0.30"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673301,
+            "nanosec": 703101480
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 0,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673301,
+            "nanosec": 695335035
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "soc_4",
+    "response": {
+      "accepted": true,
+      "message": "endurance profile valid"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673303,
+            "nanosec": 706195947
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.0,
+        "average_power_w": 35.0,
+        "peak_power_w": 35.0,
+        "consumed_energy_wh": 0.4083245250913832,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.6999849001566569,
+        "actual_runtime_minutes": 0.034999245007832844,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 33.58572938555763,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 20.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673303,
+            "nanosec": 706195947
+          },
+          "frame_id": ""
+        },
+        "state": 4,
+        "state_name": "PROTECTED",
+        "soc_percent": 3.9183350949817233,
+        "reference_soc_percent": 3.9183350949817233,
+        "soc_error_percent": 0.0,
+        "voltage_v": 40.24389103029877,
+        "current_a": 0.8696972162470562,
+        "temperature_c": 25.000141060254936,
+        "power_w": 35.0,
+        "estimated_runtime_minutes": 33.58572938555763,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 0.0,
+        "return_home_required": true,
+        "charging": false,
+        "safe_to_operate": false,
+        "reason": "battery depleted; controlled shutdown required"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673303,
+            "nanosec": 696933575
+          },
+          "frame_id": ""
+        },
+        "state_name": "SAFE_STOP",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "safety stop latched: power PROTECTED: battery depleted; controlled shutdown required; contacts=4; power_speed_limit=0.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673303,
+            "nanosec": 703286756
+          },
+          "frame_id": ""
+        },
+        "mode": 2,
+        "mode_name": "SAFE_STOP",
+        "command_enabled": false,
+        "stop_latched": true,
+        "rejected_command_count": 1,
+        "reason": "power PROTECTED: battery depleted; controlled shutdown required"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673303,
+            "nanosec": 715297153
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "restore_does_not_resume",
+    "response": {
+      "accepted": true,
+      "message": "endurance profile valid"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673305,
+            "nanosec": 706462140
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.0,
+        "average_power_w": 35.00000000000001,
+        "peak_power_w": 35.0,
+        "consumed_energy_wh": 0.3889405979050531,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.6667553106943767,
+        "actual_runtime_minutes": 0.03333776553471883,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 856.4761018321626,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 20.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673305,
+            "nanosec": 706462140
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "NORMAL",
+        "soc_percent": 99.922211880419,
+        "reference_soc_percent": 99.922211880419,
+        "soc_error_percent": 0.0,
+        "voltage_v": 47.9353649616599,
+        "current_a": 0.7301498596702594,
+        "temperature_c": 25.000094710906037,
+        "power_w": 35.00000000000001,
+        "estimated_runtime_minutes": 856.4761018321626,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 1.0,
+        "return_home_required": false,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "power metrics within 0.8.0 limits"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673305,
+            "nanosec": 716934646
+          },
+          "frame_id": ""
+        },
+        "state_name": "SAFE_STOP",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "safety stop latched: power PROTECTED: battery depleted; controlled shutdown required; contacts=4; power_speed_limit=1.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673305,
+            "nanosec": 703134642
+          },
+          "frame_id": ""
+        },
+        "mode": 2,
+        "mode_name": "SAFE_STOP",
+        "command_enabled": false,
+        "stop_latched": true,
+        "rejected_command_count": 1,
+        "reason": "power PROTECTED: battery depleted; controlled shutdown required"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673305,
+            "nanosec": 735287564
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "explicit_recovery",
+    "response": {
+      "safety_reset": {
+        "success": true,
+        "message": "explicit safety reset accepted"
+      },
+      "control_recover": {
+        "success": true,
+        "message": "control recovered to STAND"
+      }
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673308,
+            "nanosec": 706277320
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.003921147552994,
+        "average_power_w": 57.82929354464093,
+        "peak_power_w": 149.1139484722663,
+        "consumed_energy_wh": 1.6063935772247835,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 1.6666918913523356,
+        "actual_runtime_minutes": 0.08333459456761677,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 517.1015337111567,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 20.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673308,
+            "nanosec": 706277320
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "NORMAL",
+        "soc_percent": 99.67872128455505,
+        "reference_soc_percent": 99.67872128455505,
+        "soc_error_percent": 0.0,
+        "voltage_v": 47.915855384050495,
+        "current_a": 0.7305289839238505,
+        "temperature_c": 25.00100740679094,
+        "power_w": 57.82929354464093,
+        "estimated_runtime_minutes": 517.1015337111567,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 1.0,
+        "return_home_required": false,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "power metrics within 0.8.0 limits"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673308,
+            "nanosec": 756963257
+          },
+          "frame_id": ""
+        },
+        "state_name": "STAND",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "control recovered to STAND; send a new WALK/TROT command; contacts=4; power_speed_limit=1.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673308,
+            "nanosec": 753076906
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 1,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673308,
+            "nanosec": 755149193
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "real_time_scale",
+    "response": {
+      "accepted": true,
+      "message": "endurance profile valid"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673311,
+            "nanosec": 706286070
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.0,
+        "average_power_w": 35.00006371051221,
+        "peak_power_w": 35.00128488163036,
+        "consumed_energy_wh": 0.029166321996373326,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.04999931812286377,
+        "actual_runtime_minutes": 0.04999931812286377,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 857.0912975701325,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 1.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673311,
+            "nanosec": 706286070
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "NORMAL",
+        "soc_percent": 99.99416673560073,
+        "reference_soc_percent": 99.99416673560073,
+        "soc_error_percent": 0.0,
+        "voltage_v": 47.941128372276204,
+        "current_a": 0.7300620821482084,
+        "temperature_c": 25.000007106022338,
+        "power_w": 35.00006371051221,
+        "estimated_runtime_minutes": 857.0912975701325,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 1.0,
+        "return_home_required": false,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "power metrics within 0.8.0 limits"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673311,
+            "nanosec": 757107982
+          },
+          "frame_id": ""
+        },
+        "state_name": "STAND",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "control recovered to STAND; send a new WALK/TROT command; contacts=4; power_speed_limit=1.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673311,
+            "nanosec": 753091315
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 1,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673311,
+            "nanosec": 775194257
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  },
+  {
+    "name": "reset_endurance",
+    "response": {
+      "success": true,
+      "message": "endurance integrator reset"
+    },
+    "latest": {
+      "energy": {
+        "header": {
+          "stamp": {
+            "sec": 1791673313,
+            "nanosec": 206253858
+          },
+          "frame_id": ""
+        },
+        "dynamic_mode": true,
+        "estimation_source": "joint_velocity_proxy",
+        "instantaneous_power_w": 35.0,
+        "average_power_w": 35.0,
+        "peak_power_w": 35.0,
+        "consumed_energy_wh": 0.09722237984339396,
+        "usable_capacity_wh": 500.0,
+        "equivalent_runtime_minutes": 0.16666693687438966,
+        "actual_runtime_minutes": 0.008333346843719482,
+        "equivalent_distance_m": 0.0,
+        "actual_distance_m": 0.0,
+        "energy_per_km_wh": 0.0,
+        "projected_runtime_minutes": 856.9761902059828,
+        "projected_range_km": 0.0,
+        "state_of_health": 1.0,
+        "time_scale": 20.0
+      },
+      "power": {
+        "header": {
+          "stamp": {
+            "sec": 1791673313,
+            "nanosec": 206253858
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "NORMAL",
+        "soc_percent": 99.98055552403133,
+        "reference_soc_percent": 99.98055552403133,
+        "soc_error_percent": 0.0,
+        "voltage_v": 47.940038147138054,
+        "current_a": 0.7300786848057239,
+        "temperature_c": 25.000023685464043,
+        "power_w": 35.0,
+        "estimated_runtime_minutes": 856.9761902059829,
+        "estimated_range_km": 0.0,
+        "speed_limit_ratio": 1.0,
+        "return_home_required": false,
+        "charging": false,
+        "safe_to_operate": true,
+        "reason": "power metrics within 0.8.0 limits"
+      },
+      "robot": {
+        "header": {
+          "stamp": {
+            "sec": 1791673313,
+            "nanosec": 297035410
+          },
+          "frame_id": ""
+        },
+        "state_name": "STAND",
+        "gait_name": "NONE",
+        "command_active": false,
+        "linear_x": 0.0,
+        "angular_z": 0.0,
+        "error_code": 0,
+        "detail": "control recovered to STAND; send a new WALK/TROT command; contacts=4; power_speed_limit=1.00"
+      },
+      "safety": {
+        "header": {
+          "stamp": {
+            "sec": 1791673313,
+            "nanosec": 303140607
+          },
+          "frame_id": ""
+        },
+        "mode": 0,
+        "mode_name": "READY",
+        "command_enabled": true,
+        "stop_latched": false,
+        "rejected_command_count": 1,
+        "reason": "posture and contact state stable"
+      },
+      "estimation": {
+        "header": {
+          "stamp": {
+            "sec": 1791673313,
+            "nanosec": 295183245
+          },
+          "frame_id": ""
+        },
+        "state": 0,
+        "state_name": "STABLE",
+        "roll_deg": 0.0,
+        "pitch_deg": 0.0,
+        "contact_count": 4,
+        "reason": "posture and contact state stable"
+      }
+    },
+    "passed": true
+  }
+]

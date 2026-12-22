@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "software_version": "0.8.0",
+  "scenario": "step_boundary_safe_fail",
+  "source_case_id": "TC-TERR-007",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "success": false,
+    "slip_ratio": 0.0,
+    "pitch_peak_deg": 7.72,
+    "clearance_margin_m": -0.02,
+    "stability_margin": -0.125,
+    "failure_mode": "insufficient_clearance",
+    "seed": 208
+  }
+}

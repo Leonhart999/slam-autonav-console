@@ -1,0 +1,10 @@
+schema_version: 1
+name: turn_stride_left
+source_case_id: TC-MOT-008
+description: 正角速度命令产生左小右大的髋屈伸幅值差
+kind: release_contract
+check: yaw_stride_differential
+gait: WALK
+speed_mps: 0.10
+angular_z: 0.50
+min_range_delta_rad: 0.05

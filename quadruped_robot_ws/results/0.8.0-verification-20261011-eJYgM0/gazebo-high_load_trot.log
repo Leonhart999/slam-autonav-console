@@ -1,0 +1,226 @@
+[INFO] [launch]: All log files can be found below /home/zack/.ros/log/2026-10-11-07-04-45-812384-zack-497928
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [497953]
+[INFO] [robot_state_publisher-2]: process started with pid [497955]
+[INFO] [gazebo_visualization_bridge.py-3]: process started with pid [497957]
+[INFO] [spawn_entity.py-4]: process started with pid [497965]
+[INFO] [estimator_node-5]: process started with pid [497967]
+[INFO] [perception_node-6]: process started with pid [497969]
+[INFO] [power_node-7]: process started with pid [497971]
+[INFO] [energy_visualization-8]: process started with pid [497973]
+[INFO] [safety_node-9]: process started with pid [497975]
+[INFO] [control_node-10]: process started with pid [497977]
+[INFO] [fault_node-11]: process started with pid [497979]
+[INFO] [gazebo_command_bridge.py-12]: process started with pid [497981]
+[INFO] [gazebo_contact_bridge.py-13]: process started with pid [497983]
+[robot_state_publisher-2] [INFO] [1791673486.773534114] [quadruped_robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1791673486.773735845] [quadruped_robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1791673486.773757141] [quadruped_robot_state_publisher]: got segment front_depth_camera_optical_frame
+[robot_state_publisher-2] [INFO] [1791673486.773770827] [quadruped_robot_state_publisher]: got segment front_left_foot
+[robot_state_publisher-2] [INFO] [1791673486.773782525] [quadruped_robot_state_publisher]: got segment front_left_hip_abduction_link
+[robot_state_publisher-2] [INFO] [1791673486.773794282] [quadruped_robot_state_publisher]: got segment front_left_lower_leg
+[robot_state_publisher-2] [INFO] [1791673486.773805933] [quadruped_robot_state_publisher]: got segment front_left_upper_leg
+[robot_state_publisher-2] [INFO] [1791673486.773816898] [quadruped_robot_state_publisher]: got segment front_right_foot
+[robot_state_publisher-2] [INFO] [1791673486.773828592] [quadruped_robot_state_publisher]: got segment front_right_hip_abduction_link
+[robot_state_publisher-2] [INFO] [1791673486.773839756] [quadruped_robot_state_publisher]: got segment front_right_lower_leg
+[robot_state_publisher-2] [INFO] [1791673486.773850890] [quadruped_robot_state_publisher]: got segment front_right_upper_leg
+[robot_state_publisher-2] [INFO] [1791673486.773861618] [quadruped_robot_state_publisher]: got segment rear_left_foot
+[robot_state_publisher-2] [INFO] [1791673486.773872819] [quadruped_robot_state_publisher]: got segment rear_left_hip_abduction_link
+[robot_state_publisher-2] [INFO] [1791673486.773883928] [quadruped_robot_state_publisher]: got segment rear_left_lower_leg
+[robot_state_publisher-2] [INFO] [1791673486.773895203] [quadruped_robot_state_publisher]: got segment rear_left_upper_leg
+[robot_state_publisher-2] [INFO] [1791673486.773906120] [quadruped_robot_state_publisher]: got segment rear_right_foot
+[robot_state_publisher-2] [INFO] [1791673486.773917120] [quadruped_robot_state_publisher]: got segment rear_right_hip_abduction_link
+[robot_state_publisher-2] [INFO] [1791673486.773927755] [quadruped_robot_state_publisher]: got segment rear_right_lower_leg
+[robot_state_publisher-2] [INFO] [1791673486.773938026] [quadruped_robot_state_publisher]: got segment rear_right_upper_leg
+[robot_state_publisher-2] [INFO] [1791673486.773948024] [quadruped_robot_state_publisher]: got segment sensor_head
+[gazebo_visualization_bridge.py-3] [INFO] [1791673487.265342812] [quadruped_gazebo_visualization_bridge]: published 8 Gazebo terrain visuals in frame world
+[spawn_entity.py-4] [INFO] [1791673487.355945901] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-4] [INFO] [1791673487.356245874] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-4] [INFO] [1791673487.358094123] [spawn_entity]: Waiting for entity xml on robot_description
+[gzserver-1] [INFO] [1791673487.744724797] [gazebo.gazebo_ros_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1791673487.745533966] [gazebo.gazebo_ros_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-4] [INFO] [1791673488.316620139] [spawn_entity]: Waiting for service /spawn_entity, timeout = 30
+[spawn_entity.py-4] [INFO] [1791673488.316902283] [spawn_entity]: Waiting for service /spawn_entity
+[spawn_entity.py-4] [INFO] [1791673488.320235907] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1791673488.754535994] [quadruped.front_depth_camera_plugin]: Publishing camera info to [/quadruped/front_depth_camera/camera_info]
+[gzserver-1] [INFO] [1791673488.755344312] [quadruped.front_depth_camera_plugin]: Publishing depth camera info to [/quadruped/front_depth_camera/depth/camera_info]
+[gzserver-1] [INFO] [1791673488.755970221] [quadruped.front_depth_camera_plugin]: Publishing pointcloud to [/quadruped/front_depth_camera/points]
+[gzserver-1] [INFO] [1791673488.769806624] [front_left_contact_plugin]: Publishing contact states to [/quadruped/gazebo/front_left/contacts]
+[spawn_entity.py-4] [INFO] [1791673488.782636374] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [fanmao_quadruped]
+[gzserver-1] [INFO] [1791673488.820111427] [front_right_contact_plugin]: Publishing contact states to [/quadruped/gazebo/front_right/contacts]
+[gzserver-1] [INFO] [1791673488.826109856] [rear_left_contact_plugin]: Publishing contact states to [/quadruped/gazebo/rear_left/contacts]
+[gzserver-1] [INFO] [1791673488.833130292] [rear_right_contact_plugin]: Publishing contact states to [/quadruped/gazebo/rear_right/contacts]
+[gzserver-1] [INFO] [1791673488.899231981] [gazebo_ros2_control]: Loading gazebo_ros2_control plugin
+[gzserver-1] [INFO] [1791673488.905592774] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in namespace: /
+[gzserver-1] [INFO] [1791673488.905652231] [gazebo_ros2_control]: Starting gazebo_ros2_control plugin in ros 2 node: gazebo_ros2_control
+[gzserver-1] [INFO] [1791673488.910410564] [gazebo_ros2_control]: connected to service!! quadruped_robot_state_publisher
+[gzserver-1] [INFO] [1791673488.911132564] [gazebo_ros2_control]: Received urdf from param server, parsing...
+[gzserver-1] [INFO] [1791673488.911160085] [gazebo_ros2_control]: Loading parameter files /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_gazebo/share/quadruped_gazebo/config/controllers.yaml
+[gzserver-1] [INFO] [1791673488.919684681] [gazebo_ros2_control]: Loading joint: front_left_hip_abduction
+[gzserver-1] [INFO] [1791673488.919730473] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.919737809] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.919746915] [gazebo_ros2_control]: 			 found initial value: 0.000000
+[gzserver-1] [INFO] [1791673488.919757345] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.919764090] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.919809956] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.919816802] [gazebo_ros2_control]: Loading joint: front_left_hip_flexion
+[gzserver-1] [INFO] [1791673488.919821314] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.919828093] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.919833640] [gazebo_ros2_control]: 			 found initial value: 0.650000
+[gzserver-1] [INFO] [1791673488.919839324] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.919843482] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.919850441] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.919861786] [gazebo_ros2_control]: Loading joint: front_left_knee
+[gzserver-1] [INFO] [1791673488.919866833] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.919871579] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.919876897] [gazebo_ros2_control]: 			 found initial value: -1.300000
+[gzserver-1] [INFO] [1791673488.919882518] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.919887237] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.919893799] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.919899867] [gazebo_ros2_control]: Loading joint: front_right_hip_abduction
+[gzserver-1] [INFO] [1791673488.919904609] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.919909361] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.919914053] [gazebo_ros2_control]: 			 found initial value: 0.000000
+[gzserver-1] [INFO] [1791673488.919919037] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.919923623] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.919940551] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.919946856] [gazebo_ros2_control]: Loading joint: front_right_hip_flexion
+[gzserver-1] [INFO] [1791673488.919951874] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.919956796] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.919963199] [gazebo_ros2_control]: 			 found initial value: 0.650000
+[gzserver-1] [INFO] [1791673488.920011563] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920016560] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920023973] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920029511] [gazebo_ros2_control]: Loading joint: front_right_knee
+[gzserver-1] [INFO] [1791673488.920034393] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920039014] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920043667] [gazebo_ros2_control]: 			 found initial value: -1.300000
+[gzserver-1] [INFO] [1791673488.920048906] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920053430] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920059815] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920065328] [gazebo_ros2_control]: Loading joint: rear_left_hip_abduction
+[gzserver-1] [INFO] [1791673488.920070087] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920074455] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920078808] [gazebo_ros2_control]: 			 found initial value: 0.000000
+[gzserver-1] [INFO] [1791673488.920083792] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920088474] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920100785] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920106253] [gazebo_ros2_control]: Loading joint: rear_left_hip_flexion
+[gzserver-1] [INFO] [1791673488.920111137] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920115541] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920119871] [gazebo_ros2_control]: 			 found initial value: 0.650000
+[gzserver-1] [INFO] [1791673488.920125256] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920129656] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920136587] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920142499] [gazebo_ros2_control]: Loading joint: rear_left_knee
+[gzserver-1] [INFO] [1791673488.920147403] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920151786] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920157339] [gazebo_ros2_control]: 			 found initial value: -1.300000
+[gzserver-1] [INFO] [1791673488.920162471] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920167272] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920174096] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920183469] [gazebo_ros2_control]: Loading joint: rear_right_hip_abduction
+[gzserver-1] [INFO] [1791673488.920193412] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920200690] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920205683] [gazebo_ros2_control]: 			 found initial value: 0.000000
+[gzserver-1] [INFO] [1791673488.920210828] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920215332] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920225962] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920234196] [gazebo_ros2_control]: Loading joint: rear_right_hip_flexion
+[gzserver-1] [INFO] [1791673488.920239064] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920243564] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920248808] [gazebo_ros2_control]: 			 found initial value: 0.650000
+[gzserver-1] [INFO] [1791673488.920254181] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920258784] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920265958] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920275840] [gazebo_ros2_control]: Loading joint: rear_right_knee
+[gzserver-1] [INFO] [1791673488.920283032] [gazebo_ros2_control]: 	State:
+[gzserver-1] [INFO] [1791673488.920290879] [gazebo_ros2_control]: 		 position
+[gzserver-1] [INFO] [1791673488.920295319] [gazebo_ros2_control]: 			 found initial value: -1.300000
+[gzserver-1] [INFO] [1791673488.920300705] [gazebo_ros2_control]: 		 velocity
+[gzserver-1] [INFO] [1791673488.920305045] [gazebo_ros2_control]: 	Command:
+[gzserver-1] [INFO] [1791673488.920311226] [gazebo_ros2_control]: 		 effort
+[gzserver-1] [INFO] [1791673488.920347930] [resource_manager]: Initialize hardware 'QuadrupedGazeboSystem' 
+[gzserver-1] [INFO] [1791673488.920484439] [resource_manager]: Successful initialization of hardware 'QuadrupedGazeboSystem'
+[gzserver-1] [INFO] [1791673488.920582074] [resource_manager]: 'configure' hardware 'QuadrupedGazeboSystem' 
+[gzserver-1] [INFO] [1791673488.920595148] [resource_manager]: Successful 'configure' of hardware 'QuadrupedGazeboSystem'
+[gzserver-1] [INFO] [1791673488.920626031] [resource_manager]: 'activate' hardware 'QuadrupedGazeboSystem' 
+[gzserver-1] [INFO] [1791673488.920634330] [resource_manager]: Successful 'activate' of hardware 'QuadrupedGazeboSystem'
+[gzserver-1] [INFO] [1791673488.920697579] [gazebo_ros2_control]: Loading controller_manager
+[INFO] [spawn_entity.py-4]: process has finished cleanly [pid 497965]
+[INFO] [spawner-14]: process started with pid [498325]
+[gzserver-1] [WARN] [1791673488.944186952] [gazebo_ros2_control]:  Desired controller update period (0.004 s) is slower than the gazebo simulation period (0.001 s).
+[gzserver-1] [INFO] [1791673488.944406278] [gazebo_ros2_control]: Loaded gazebo_ros2_control.
+[spawner-14] [INFO] [1791673489.568445424] [spawner_joint_state_broadcaster]: waiting for service /controller_manager/list_controllers to become available...
+[gzserver-1] [INFO] [1791673490.322068110] [controller_manager]: Loading controller 'joint_state_broadcaster'
+[spawner-14] [INFO] [1791673490.338443853] [spawner_joint_state_broadcaster]: [94mLoaded [1mjoint_state_broadcaster[0m
+[gzserver-1] [INFO] [1791673490.339828889] [controller_manager]: Configuring controller 'joint_state_broadcaster'
+[gzserver-1] [INFO] [1791673490.340207078] [joint_state_broadcaster]: 'joints' or 'interfaces' parameter is empty. All available state interfaces will be published
+[gzserver-1] [INFO] [1791673490.347582906] [controller_manager]: Loading controller 'quadruped_controller'
+[gzserver-1] [WARN] [1791673490.369593770] [quadruped_controller]: [Deprecated]: "allow_nonzero_velocity_at_trajectory_end" is set to true. The default behavior will change to false.
+[spawner-14] [INFO] [1791673490.370375979] [spawner_joint_state_broadcaster]: [94mLoaded [1mquadruped_controller[0m
+[gzserver-1] [INFO] [1791673490.370648862] [controller_manager]: Configuring controller 'quadruped_controller'
+[gzserver-1] [INFO] [1791673490.370913606] [quadruped_controller]: No specific joint names are used for command interfaces. Using 'joints' parameter.
+[gzserver-1] [WARN] [1791673490.370970020] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371165658] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371261335] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371338330] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371415348] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371488677] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371571642] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371647520] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371720269] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371811429] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371888287] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [WARN] [1791673490.371974045] [quadruped_controller]: 'ff_velocity_scale' parameters is not defined under 'gains.<joint_name>.' structure. Maybe you are using deprecated format 'ff_velocity_scale/<joint_name>'!
+[gzserver-1] [INFO] [1791673490.372046142] [quadruped_controller]: Command interfaces are [effort] and state interfaces are [position velocity].
+[gzserver-1] [INFO] [1791673490.372107879] [quadruped_controller]: Using 'splines' interpolation method.
+[gzserver-1] [INFO] [1791673490.373617545] [quadruped_controller]: Controller state will be published at 50.00 Hz.
+[gzserver-1] [INFO] [1791673490.375413522] [quadruped_controller]: Action status changes will be monitored at 20.00 Hz.
+[INFO] [spawner-14]: process has finished cleanly [pid 498325]
+[INFO] [ros2-15]: process started with pid [498383]
+[INFO] [ros2-16]: process started with pid [498385]
+[ros2-16] waiting for service to become available...
+[ros2-15] [INFO] [1791673492.063173422] [_ros2cli_498383]: waiting for service /controller_manager/switch_controller to become available...
+[ros2-16] requester: making request: std_srvs.srv.Empty_Request()
+[ros2-16] 
+[ros2-16] response:
+[ros2-16] std_srvs.srv.Empty_Response()
+[ros2-16] 
+[ros2-15] Successfully switched controllers
+[INFO] [ros2-16]: process has finished cleanly [pid 498385]
+[INFO] [ros2-15]: process has finished cleanly [pid 498383]
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [gazebo_contact_bridge.py-13]: sending signal 'SIGINT' to process[gazebo_contact_bridge.py-13]
+[INFO] [gazebo_command_bridge.py-12]: sending signal 'SIGINT' to process[gazebo_command_bridge.py-12]
+[INFO] [fault_node-11]: sending signal 'SIGINT' to process[fault_node-11]
+[INFO] [control_node-10]: sending signal 'SIGINT' to process[control_node-10]
+[INFO] [safety_node-9]: sending signal 'SIGINT' to process[safety_node-9]
+[INFO] [energy_visualization-8]: sending signal 'SIGINT' to process[energy_visualization-8]
+[ERROR] [gazebo_command_bridge.py-12]: process has died [pid 497981, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_gazebo/lib/quadruped_gazebo/gazebo_command_bridge.py --ros-args --params-file /tmp/launch_params_zehzii4x'].
+[ERROR] [fault_node-11]: process has died [pid 497979, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_fault_injection/lib/quadruped_fault_injection/fault_node --ros-args --params-file /tmp/launch_params_y7k58tdq'].
+[INFO] [power_node-7]: sending signal 'SIGINT' to process[power_node-7]
+[ERROR] [control_node-10]: process has died [pid 497977, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_control/lib/quadruped_control/control_node --ros-args --params-file /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_bringup/share/quadruped_bringup/config/quadruped_0_8_0.yaml --params-file /tmp/launch_params_zao3tqw5'].
+[ERROR] [safety_node-9]: process has died [pid 497975, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_safety/lib/quadruped_safety/safety_node --ros-args --params-file /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_bringup/share/quadruped_bringup/config/quadruped_0_8_0.yaml --params-file /tmp/launch_params_vnsmqost'].
+[INFO] [perception_node-6]: sending signal 'SIGINT' to process[perception_node-6]
+[ERROR] [energy_visualization-8]: process has died [pid 497973, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_power/lib/quadruped_power/energy_visualization --ros-args --params-file /tmp/launch_params_wj_ke4cq'].
+[INFO] [estimator_node-5]: sending signal 'SIGINT' to process[estimator_node-5]
+[INFO] [gazebo_visualization_bridge.py-3]: sending signal 'SIGINT' to process[gazebo_visualization_bridge.py-3]
+[INFO] [robot_state_publisher-2]: sending signal 'SIGINT' to process[robot_state_publisher-2]
+[INFO] [gzserver-1]: sending signal 'SIGINT' to process[gzserver-1]
+[ERROR] [perception_node-6]: process has died [pid 497969, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_perception/lib/quadruped_perception/perception_node --ros-args --params-file /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_bringup/share/quadruped_bringup/config/quadruped_0_8_0.yaml --params-file /tmp/launch_params_j8h6h6gy'].
+[ERROR] [power_node-7]: process has died [pid 497971, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_power/lib/quadruped_power/power_node --ros-args --params-file /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_bringup/share/quadruped_bringup/config/quadruped_0_8_0.yaml --params-file /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_power/share/quadruped_power/config/endurance/high_load_trot.yaml --params-file /tmp/launch_params_0a7cadq7'].
+[ERROR] [estimator_node-5]: process has died [pid 497967, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_state_estimation/lib/quadruped_state_estimation/estimator_node --ros-args --params-file /home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_bringup/share/quadruped_bringup/config/quadruped_0_8_0.yaml --params-file /tmp/launch_params_ia3jwr54'].
+[robot_state_publisher-2] [INFO] [1791673511.509908117] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gazebo_visualization_bridge.py-3]: process has died [pid 497957, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_gazebo/lib/quadruped_gazebo/gazebo_visualization_bridge.py --ros-args -r __node:=quadruped_gazebo_visualization_bridge --params-file /tmp/launch_params_n58vtgll'].
+[ERROR] [robot_state_publisher-2]: process has died [pid 497955, exit code -2, cmd '/opt/ros/humble/lib/robot_state_publisher/robot_state_publisher --ros-args -r __node:=quadruped_robot_state_publisher --params-file /tmp/launch_params_9admt9no'].
+[gazebo_contact_bridge.py-13] Traceback (most recent call last):
+[gazebo_contact_bridge.py-13]   File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_gazebo/lib/quadruped_gazebo/gazebo_contact_bridge.py", line 74, in <module>
+[gazebo_contact_bridge.py-13]     main()
+[gazebo_contact_bridge.py-13]   File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_gazebo/lib/quadruped_gazebo/gazebo_contact_bridge.py", line 68, in main
+[gazebo_contact_bridge.py-13]     node.destroy_node()
+[gazebo_contact_bridge.py-13]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/node.py", line 1696, in destroy_node
+[gazebo_contact_bridge.py-13]     self.__node.destroy_when_not_in_use()
+[gazebo_contact_bridge.py-13] KeyboardInterrupt
+[ERROR] [gazebo_contact_bridge.py-13]: process has died [pid 497983, exit code -2, cmd '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_gazebo/lib/quadruped_gazebo/gazebo_contact_bridge.py --ros-args --params-file /tmp/launch_params_zy5wspcx'].
+[INFO] [gzserver-1]: process has finished cleanly [pid 497953]

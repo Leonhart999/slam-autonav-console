@@ -1,0 +1,9 @@
+schema_version: 1
+name: walk_support_duty
+source_case_id: TC-GAIT-002
+description: Walk 步态单腿支撑占空比及三腿支撑时间满足稳定性要求
+kind: release_contract
+check: walk_support_duty
+samples: 400
+min_leg_duty_factor: 0.75
+min_three_leg_support_ratio: 0.90

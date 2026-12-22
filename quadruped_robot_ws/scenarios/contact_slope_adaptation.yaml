@@ -1,0 +1,13 @@
+name: contact_slope_adaptation
+source_case_id: TC-SENS-012
+kind: sensor_health
+contact_false_positive_ratio: 0.07
+contact_false_negative_ratio: 0.08
+contact_delay_ms: 18.0
+expected:
+  sensor_health_state: DEGRADED
+  max_contact_false_positive_ratio: 0.10
+  max_contact_false_negative_ratio: 0.10
+  max_contact_delay_ms: 20.0
+  safe_to_operate: true
+schema_version: 6

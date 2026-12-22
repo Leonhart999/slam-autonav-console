@@ -1,0 +1,20 @@
+scenario:
+  id: lidar_dropout_stop
+  description: 激光断流后进入失效安全停车并由无进展保护中止任务
+  initial_battery: 1.0
+  timeout_sec: 45.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.60
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: true
+  events:
+    - at_sec: 1.0
+      type: set_lidar
+      value: false
+  expected:
+    final_state: ABORTED
+    minimum_coverage_ratio: 0.0

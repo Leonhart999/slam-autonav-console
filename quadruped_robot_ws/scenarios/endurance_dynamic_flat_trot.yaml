@@ -1,0 +1,16 @@
+schema_version: 5
+name: endurance_dynamic_flat_trot
+source_case_id: TC-PWR-003
+description: 平地 Trot 高功率工况的动态续航积分
+kind: endurance
+power_w: 335.0
+speed_mps: 0.30
+time_scale: 20.0
+duration_seconds: 60.0
+expected:
+  power_state: NORMAL
+  soc_monotonic: true
+  min_average_power_w: 334.9
+  max_average_power_w: 335.1
+  min_energy_per_km_wh: 310.0
+  max_energy_per_km_wh: 310.3

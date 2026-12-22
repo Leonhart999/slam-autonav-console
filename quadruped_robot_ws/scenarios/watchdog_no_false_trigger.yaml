@@ -1,0 +1,11 @@
+name: watchdog_no_false_trigger
+source_case_id: TC-SAFE-006
+kind: reliability
+uptime_hours: 4.0
+watchdog_false_trigger_count: 0
+expected:
+  reliability_state: NORMAL
+  max_watchdog_false_trigger_count: 0
+  safe_to_operate: true
+  release_ready: true
+schema_version: 5

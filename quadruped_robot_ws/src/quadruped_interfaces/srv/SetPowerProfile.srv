@@ -1,0 +1,12 @@
+float64 soc_percent
+float64 reference_soc_percent
+float64 capacity_wh
+float64 voltage_v
+float64 current_a
+float64 temperature_c
+float64 load_power_w
+float64 speed_mps
+bool charging
+---
+bool accepted
+string message

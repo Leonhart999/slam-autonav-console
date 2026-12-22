@@ -1,0 +1,13 @@
+name: abnormal_phantom_obstacle
+description: 幻影障碍物异常：在正前方 0.45 m 注入虚假激光回波，验证碰撞监控减速/停障与恢复。
+warehouse_scenario: normal_operation
+mission:
+  preset: aisle_transfer
+fault:
+  fault_type: phantom_obstacle
+  value: 0.45
+  duration_sec: 8.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

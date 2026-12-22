@@ -1,0 +1,21 @@
+quadruped_sil:
+  ros__parameters:
+    update_rate: 50.0
+    joint_response_rate: 10.0
+    motion_command_timeout: 0.30
+
+quadruped_control_node:
+  ros__parameters:
+    command_rate: 50.0
+    step_frequency: 1.5
+
+quadruped_estimator:
+  ros__parameters:
+    warning_deg: 8.0
+    unstable_deg: 15.0
+    fallen_deg: 35.0
+    stale_seconds: 0.50
+
+quadruped_safety_node:
+  ros__parameters:
+    startup_grace_seconds: 1.0

@@ -1,0 +1,12 @@
+name: app_reconnect
+source_case_id: TC-HMI-007
+kind: hmi
+reconnect_attempts: 20
+reconnect_successes: 19
+expected:
+  hmi_state: NORMAL
+  min_reconnect_success_ratio: 0.95
+  app_connected: true
+  state_synchronized: true
+  safe_to_operate: true
+schema_version: 5

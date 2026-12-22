@@ -1,0 +1,10 @@
+name: mpc_timing
+source_case_id: TC-CTRL-003
+kind: control_performance
+mpc_solve_time_ms: 3.6
+mpc_period_ms: 5.0
+expected:
+  control_state: NOMINAL
+  max_mpc_solve_time_ms: 4.0
+  mpc_fallback: false
+schema_version: 3

@@ -1,0 +1,21 @@
+scenario:
+  id: pause_and_resume
+  description: 作业中暂停两秒后恢复。
+  initial_battery: 1.0
+  timeout_sec: 420.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.05
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    enable_recharge: false
+  events:
+    - at_sec: 3.0
+      type: pause
+    - at_sec: 5.0
+      type: resume
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.05
+    minimum_return_count: 0

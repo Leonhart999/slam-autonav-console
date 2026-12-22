@@ -1,0 +1,15 @@
+schema_version: 2
+name: stairs_down_standard
+source_case_id: TC-TERR-006
+description: 12 厘米标准楼梯下行
+kind: terrain
+terrain: stairs
+gait: WALK
+speed_mps: 0.12
+step_height_m: 0.12
+friction: 0.9
+seed: 207
+expected:
+  success: true
+  max_slip_ratio: 0.05
+  min_stability_margin: 0.20

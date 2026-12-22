@@ -317,9 +317,25 @@ body::after {
 .el-button--primary:not(.is-disabled):not(.is-link):not(.is-text):hover {
   filter: brightness(1.08);
 }
-.el-button--default:not(.is-link):not(.is-text) {
+/* Element Plus gives default-size buttons the class el-button--default, so this glass fill must only apply
+   to buttons without a colored type; otherwise disabled primary/success/danger buttons get a translucent
+   white background while keeping their white text (making the label invisible). */
+.el-button:not(.el-button--primary):not(.el-button--success):not(.el-button--warning):not(.el-button--danger):not(.el-button--info):not(.is-link):not(.is-text) {
   --el-button-bg-color: rgba(var(--paper-rgb), 0.75);
   --el-button-disabled-bg-color: rgba(var(--paper-rgb), 0.45);
+}
+/* Disabled colored buttons: readable grey label with a muted fill instead of white-on-pale-primary. */
+.el-button--primary.is-disabled:not(.is-link):not(.is-text),
+.el-button--primary.is-disabled:not(.is-link):not(.is-text):hover {
+  --el-button-disabled-text-color: var(--ink-3);
+  --el-button-disabled-bg-color: rgba(var(--tint-rgb), 0.08);
+  --el-button-disabled-border-color: var(--hairline);
+  color: var(--ink-3);
+  background-image: none;
+  background-color: var(--el-button-disabled-bg-color);
+  border-color: var(--el-button-disabled-border-color);
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 /* Element Plus' default warning text (#e6a23c) on its pale amber alert fill is only ~2.0:1 in the light look;

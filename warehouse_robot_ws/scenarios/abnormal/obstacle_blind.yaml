@@ -1,0 +1,13 @@
+name: abnormal_obstacle_blind
+description: 无法识别动态障碍物异常：屏蔽行人与叉车激光回波，验证安全碰撞条锁存与告警响应。
+warehouse_scenario: mixed_traffic
+mission:
+  preset: cross_zone
+fault:
+  fault_type: obstacle_blind
+  value: 1.0
+  duration_sec: 12.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

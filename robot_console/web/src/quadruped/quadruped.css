@@ -1,0 +1,296 @@
+/* 四足机器狗仿真页面统一样式（qp-* 命名空间，适配浅色/深色磨砂玻璃 HUD 主题） */
+.qp-page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.qp-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.qp-cols.asymmetric {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  /* 左列 3D 视图铺满整列宽高，与右列面板上下对齐、下方占满 */
+  align-items: stretch;
+}
+
+.qp-cols.stretch {
+  align-items: stretch;
+}
+
+.qp-cols.stretch > .panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.qp-cols.stretch > .panel > .body {
+  flex: 1;
+}
+
+.qp-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.qp-cols-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 1180px) {
+  .qp-cols,
+  .qp-cols.asymmetric,
+  .qp-cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.qp-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 960px) {
+  .qp-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.qp-kpi {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--glass);
+  backdrop-filter: var(--blur);
+  box-shadow: inset 0 0 0 1px var(--hairline), 0 4px 16px -10px rgba(var(--shade-rgb), 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.qp-kpi.ok {
+  background: color-mix(in srgb, var(--ok) 9%, var(--glass));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 28%, transparent);
+}
+
+.qp-kpi.warn {
+  background: color-mix(in srgb, var(--warn) 9%, var(--glass));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 28%, transparent);
+}
+
+.qp-kpi.bad {
+  background: color-mix(in srgb, var(--bad) 10%, var(--glass));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bad) 30%, transparent);
+}
+
+.qp-kpi span {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qp-kpi strong {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qp-kpi small {
+  font-size: 11.5px;
+  color: var(--ink-3);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qp-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 10px 14px;
+  align-items: end;
+}
+
+.qp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.qp-field .el-select,
+.qp-field .el-input-number {
+  width: 100%;
+}
+
+.qp-field > span {
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.qp-field small {
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.4;
+}
+
+.qp-field.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding-bottom: 2px;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.qp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.qp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.qp-foot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.qp-foot-card {
+  padding: 8px 10px;
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: rgba(var(--accent-rgb), 0.045);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.qp-foot-card strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.qp-foot-card.contact {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ok) 36%, transparent);
+  background: color-mix(in srgb, var(--ok) 9%, transparent);
+}
+
+.qp-foot-card.air {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 36%, transparent);
+  background: color-mix(in srgb, var(--warn) 9%, transparent);
+}
+
+.qp-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px 10px;
+}
+
+.qp-kv-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(var(--accent-rgb), 0.045);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  min-width: 0;
+}
+
+.qp-kv-item span {
+  font-size: 11px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qp-kv-item strong {
+  font-size: 13px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.qp-log {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.5;
+  max-height: 280px;
+  overflow: auto;
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+.qp-note {
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin: 0 0 10px;
+}
+
+.qp-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.qp-evidence a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  text-decoration: none;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  background: rgba(var(--accent-rgb), 0.06);
+  transition: box-shadow 0.15s, background 0.15s;
+}
+
+.qp-evidence a:hover {
+  box-shadow: inset 0 0 0 1px var(--accent);
+  background: rgba(var(--accent-rgb), 0.12);
+}

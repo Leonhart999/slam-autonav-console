@@ -1,0 +1,12 @@
+string target
+string fault_type
+bool active
+float64 value
+float64 duration_sec
+float64 remaining_sec
+uint64 seed
+uint64 received_count
+uint64 forwarded_count
+uint64 dropped_count
+uint64 duplicated_count
+builtin_interfaces/Time stamp

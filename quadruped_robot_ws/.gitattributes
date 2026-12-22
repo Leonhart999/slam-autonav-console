@@ -1,0 +1,4 @@
+# ROS executables are commonly launched from WSL even when the workspace lives
+# on an NTFS checkout. Keep their shebang lines executable on Linux.
+/scripts/*.sh text eol=lf
+/src/quadruped_gazebo/scripts/*.py text eol=lf

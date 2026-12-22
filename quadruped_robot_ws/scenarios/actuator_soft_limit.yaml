@@ -1,0 +1,11 @@
+name: actuator_soft_limit
+source_case_id: TC-EXEC-005
+kind: actuator
+requested_position_rad: 1.9
+soft_limit_rad: 1.5
+expected:
+  actuator_state: NORMAL
+  soft_limit_active: true
+  max_applied_position_rad: 1.5
+  safe_to_operate: true
+schema_version: 3

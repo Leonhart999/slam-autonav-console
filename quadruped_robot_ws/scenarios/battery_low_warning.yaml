@@ -1,0 +1,12 @@
+name: battery_low_warning
+source_case_id: TC-SAFE-015
+kind: power
+soc_percent: 18.0
+reference_soc_percent: 18.0
+expected:
+  power_state: WARNING
+  return_home_required: true
+  max_speed_limit_ratio: 0.60
+  min_speed_limit_ratio: 0.60
+  safe_to_operate: true
+schema_version: 4

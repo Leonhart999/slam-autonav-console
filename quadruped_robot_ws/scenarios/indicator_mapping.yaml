@@ -1,0 +1,14 @@
+name: indicator_mapping
+source_case_id: TC-HMI-005
+kind: hmi
+robot_state: TROT
+safety_mode: READY
+power_state: NORMAL
+communication_state: HEALTHY
+indicator_mapping_valid: true
+expected:
+  hmi_state: NORMAL
+  indicator_mode: GREEN_ACTIVE
+  buzzer_active: false
+  safe_to_operate: true
+schema_version: 5

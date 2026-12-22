@@ -1,0 +1,14 @@
+name: standard_endurance
+source_case_id: TC-PWR-001
+kind: power
+soc_percent: 100.0
+reference_soc_percent: 100.0
+capacity_wh: 500.0
+load_power_w: 200.0
+speed_mps: 0.5
+expected:
+  power_state: NORMAL
+  min_runtime_minutes: 120.0
+  min_range_km: 4.0
+  safe_to_operate: true
+schema_version: 4

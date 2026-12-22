@@ -1,0 +1,36 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from warehouse_robot_interfaces/msg/LocalizationStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module warehouse_robot_interfaces {
+  module msg {
+    module LocalizationStatus_Constants {
+      const uint8 STATE_UNINITIALIZED = 0;
+      const uint8 STATE_INITIALIZING = 1;
+      const uint8 STATE_LOCALIZED = 2;
+      const uint8 STATE_STALE = 3;
+      const uint8 STATE_UNCERTAIN = 4;
+    };
+    struct LocalizationStatus {
+      boolean localized;
+
+      uint8 state;
+
+      string state_label;
+
+      double position_variance;
+
+      double yaw_variance;
+
+      double data_age_sec;
+
+      string map_id;
+
+      string map_checksum;
+
+      builtin_interfaces::msg::Time stamp;
+    };
+  };
+};

@@ -1,0 +1,9 @@
+name: host_realtime_latency
+source_case_id: TC-CTRL-002
+kind: control_performance
+host_latency_us: 82.0
+expected:
+  control_state: NOMINAL
+  max_host_latency_us: 100.0
+  safe_to_execute: true
+schema_version: 3

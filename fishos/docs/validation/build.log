@@ -1,0 +1,258 @@
+[信息] 编译日志：/tmp/fishos-install-validation/logs/install-20260917-100659.log
+All system dependencies have been satisfied
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Warning (dev) at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:438 (message):
+  The package name passed to `find_package_handle_standard_args` (tinyxml2)
+  does not match the name of the calling package (TinyXML2).  This can lead
+  to problems in calling code that expects `find_package` result variables
+  (e.g., `_FOUND`) to follow a certain pattern.
+Call Stack (most recent call first):
+  cmake/modules/FindTinyXML2.cmake:40 (find_package_handle_standard_args)
+  /opt/ros/humble/share/fastrtps/cmake/fastrtps-config.cmake:51 (find_package)
+  CMakeLists.txt:153 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found tinyxml2: /usr/lib/x86_64-linux-gnu/libtinyxml2.so
+-- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /tmp/fishos-install-validation/build-xrce
+[  4%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/AgentInstance.cpp.o
+[  4%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/Agent.cpp.o
+[  7%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/Root.cpp.o
+[  9%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/processor/Processor.cpp.o
+[ 11%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/client/ProxyClient.cpp.o
+[ 14%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/participant/Participant.cpp.o
+[ 16%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/topic/Topic.cpp.o
+[ 19%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/publisher/Publisher.cpp.o
+[ 21%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/subscriber/Subscriber.cpp.o
+[ 23%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/datawriter/DataWriter.cpp.o
+[ 26%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/datareader/DataReader.cpp.o
+[ 28%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/requester/Requester.cpp.o
+[ 30%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/replier/Replier.cpp.o
+[ 33%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/object/XRCEObject.cpp.o
+[ 35%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/types/XRCETypes.cpp.o
+[ 38%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/types/MessageHeader.cpp.o
+[ 40%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/types/SubMessageHeader.cpp.o
+[ 42%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/message/InputMessage.cpp.o
+[ 45%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/message/OutputMessage.cpp.o
+[ 47%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/utils/ArgumentParser.cpp.o
+[ 50%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/Server.cpp.o
+[ 52%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/stream_framing/StreamFramingProtocol.cpp.o
+[ 54%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/custom/CustomAgent.cpp.o
+[ 57%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/udp/UDPv4AgentLinux.cpp.o
+[ 59%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/udp/UDPv6AgentLinux.cpp.o
+[ 61%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/tcp/TCPv4AgentLinux.cpp.o
+[ 64%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/tcp/TCPv6AgentLinux.cpp.o
+[ 66%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/serial/SerialAgentLinux.cpp.o
+[ 69%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/serial/TermiosAgentLinux.cpp.o
+[ 71%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/serial/MultiSerialAgentLinux.cpp.o
+[ 73%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/serial/MultiTermiosAgentLinux.cpp.o
+[ 76%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/serial/PseudoTerminalAgentLinux.cpp.o
+[ 78%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/can/CanAgentLinux.cpp.o
+[ 80%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/discovery/DiscoveryServerLinux.cpp.o
+[ 83%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/transport/discovery/DiscoveryServer.cpp.o
+[ 85%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/types/TopicPubSubType.cpp.o
+[ 88%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/xmlobjects/xmlobjects.cpp.o
+[ 90%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/middleware/fast/FastEntities.cpp.o
+[ 92%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/middleware/fast/FastMiddleware.cpp.o
+[ 95%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/middleware/fastdds/FastDDSEntities.cpp.o
+[ 97%] Building CXX object CMakeFiles/microxrcedds_agent.dir/src/cpp/middleware/fastdds/FastDDSMiddleware.cpp.o
+[100%] Linking CXX shared library libmicroxrcedds_agent.so
+[100%] Built target microxrcedds_agent
+-- Install configuration: "Release"
+-- Installing: /tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so.2.4.2
+-- Installing: /tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so.2.4
+-- Set runtime path of "/tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so.2.4.2" to ""
+-- Installing: /tmp/fishos-install-validation/deps/lib/libmicroxrcedds_agent.so
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/stream_framing
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/stream_framing/StreamFramingProtocol.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery/DiscoveryServerWindows.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery/DiscoveryServerLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/discovery/DiscoveryServer.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv4AgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv4AgentWindows.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv6AgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/udp/UDPv6AgentWindows.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/MultiSerialEndPoint.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/CanEndPoint.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/SerialEndPoint.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/CustomEndPoint.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/IPv4EndPoint.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/endpoint/IPv6EndPoint.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/TransportRc.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/TermiosAgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/baud_rate_table_linux.h
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/MultiTermiosAgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/MultiSerialAgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/SerialAgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/serial/PseudoTerminalAgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv6AgentWindows.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPConnection.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPServerBase.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv6AgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv4AgentWindows.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/tcp/TCPv4AgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/can
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/can/CanAgentLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/custom
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/custom/CustomAgent.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/util
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/util/InterfaceWindows.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/util/InterfaceLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/Server.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/SessionManager.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/p2p
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/p2p/AgentDiscovererLinux.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/transport/p2p/AgentDiscoverer.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/types
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/types/Optional.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/types/TopicPubSubType.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/types/SubMessageHeader.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/types/MessageHeader.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/types/XRCETypes.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/replier
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/replier/Replier.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/object
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/object/XRCEObject.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/AgentInstance.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/logger
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/logger/Logger.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/publisher
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/publisher/Publisher.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/Middleware.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fast
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fast/FastMiddleware.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fast/FastEntities.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/ced
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/ced/CedEntities.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/ced/CedMiddleware.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/utils
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/utils/Callbacks.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fastdds
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fastdds/FastDDSEntities.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/middleware/fastdds/FastDDSMiddleware.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/ProxyClient.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/SessionInfo.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/Session.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/stream
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/stream/InputStream.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/client/session/stream/OutputStream.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/message
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/message/OutputMessage.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/message/Packet.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/message/InputMessage.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/processor
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/processor/Processor.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/datareader
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/datareader/DataReader.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/topic
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/topic/Topic.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/requester
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/requester/Requester.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/ArgumentParser.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/SharedMutexPriority.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/SeqNum.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/SharedMutex.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Time.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Conversion.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Functions.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/TokenBucket.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/utils/Color.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/Agent.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/reader
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/reader/Reader.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/scheduler
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/scheduler/PacketScheduler.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/scheduler/Scheduler.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/participant
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/participant/Participant.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/Root.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/subscriber
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/subscriber/Subscriber.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/datawriter
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/datawriter/DataWriter.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/visibility.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/p2p
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/p2p/InternalClient.hpp
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/p2p/InternalClientManager.hpp
+-- Installing: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentTargets.cmake
+-- Installing: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentTargets-release.cmake
+-- Installing: /tmp/fishos-install-validation/deps/include/uxr/agent/config.hpp
+-- Installing: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/LICENSE
+-- Installing: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentConfig.cmake
+-- Installing: /tmp/fishos-install-validation/deps/share/microxrcedds_agent/cmake/microxrcedds_agentConfigVersion.cmake
+Starting >>> micro_ros_msgs
+--- stderr: micro_ros_msgs
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    MICROROSAGENT_SUPERBUILD
+
+
+---
+Finished <<< micro_ros_msgs [6.66s]
+Starting >>> micro_ros_setup
+--- stderr: micro_ros_setup
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    MICROROSAGENT_SUPERBUILD
+    PYTHON_EXECUTABLE
+
+
+---
+Finished <<< micro_ros_setup [0.75s]
+Starting >>> micro_ros_agent
+--- stderr: micro_ros_agent
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    PYTHON_EXECUTABLE
+
+
+---
+Finished <<< micro_ros_agent [6.71s]
+
+Summary: 3 packages finished [14.4s]
+  3 packages had stderr output: micro_ros_agent micro_ros_msgs micro_ros_setup
+/tmp/fishos-install-validation/install/micro_ros_agent
+/opt/ros/humble
+
+[完成] Agent 构建成功。尚未启动 Agent，也未发送任何运动命令。
+终端 A：/tmp/fishos-install-validation/bin/start-agent.sh
+终端 B：source /tmp/fishos-install-validation/bin/env.sh
+验证话题后，架空车轮遥控：/tmp/fishos-install-validation/bin/teleop.sh
+小车配置：udp_client，端口 18888，Domain 73。
+192.168.123.100 dev eno1 src 192.168.123.222 uid 1000
+    cache
+把上面 src 后的电脑 IP 写入小车 udpserver_ip；不要写小车自身 IP。
+检查防火墙：sudo ufw status；仅已启用且未放行时执行：
+sudo ufw allow from 192.168.123.100 to any port 18888 proto udp

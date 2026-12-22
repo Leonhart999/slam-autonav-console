@@ -1,0 +1,12 @@
+schema_version: 1
+name: fall_detection
+source_case_id: TC-STAB-008
+description: 18 度横滚触发失稳与锁存安全停止
+kind: fault
+fault:
+  type: imu_roll_deg
+  value: 18.0
+  duration: 2.0
+expected:
+  estimation_state: UNSTABLE
+  safety_mode: SAFE_STOP

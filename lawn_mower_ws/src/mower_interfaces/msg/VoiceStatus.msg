@@ -1,0 +1,9 @@
+builtin_interfaces/Time stamp
+bool enabled
+string state
+string backend
+string current_event_id
+uint32 queue_size
+uint32 played_count
+uint32 dropped_count
+string last_error

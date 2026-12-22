@@ -1,0 +1,18 @@
+scenario:
+  id: flower_bed_exclusion
+  description: 覆盖轨迹绕开花坛膨胀禁区。
+  initial_battery: 1.0
+  timeout_sec: 420.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.98
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: true
+    enable_recharge: true
+  events: []
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.98
+    minimum_return_count: 0

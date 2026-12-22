@@ -1,0 +1,44 @@
+
+> fanmao-desktop@0.9.0 check
+> npm run lint && npm run format:check && npm run build
+
+
+> fanmao-desktop@0.9.0 lint
+> eslint . --max-warnings 0
+
+
+> fanmao-desktop@0.9.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> fanmao-desktop@0.9.0 build
+> npm run typecheck && electron-vite build
+
+
+> fanmao-desktop@0.9.0 typecheck
+> tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json
+
+vite v7.3.6 building ssr environment for production...
+transforming...
+✓ 27 modules transformed.
+rendering chunks...
+out/main/camera-worker.js            2.58 kB
+out/main/video-recorder-worker.js    7.59 kB
+out/main/index.js                  151.98 kB
+✓ built in 297ms
+vite v7.3.6 building ssr environment for production...
+transforming...
+✓ 1 modules transformed.
+rendering chunks...
+out/preload/index.js  7.16 kB
+✓ built in 15ms
+vite v7.3.6 building client environment for production...
+transforming...
+✓ 1946 modules transformed.
+rendering chunks...
+../../out/renderer/index.html                     0.47 kB
+../../out/renderer/assets/index-DnBgj1W4.css    168.34 kB
+../../out/renderer/assets/index-C-DrvhPf.js   1,234.51 kB
+✓ built in 1.21s

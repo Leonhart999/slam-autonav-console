@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.1.0",
+  "scenario": "quaternion_norm",
+  "source_case_id": "TC-SENS-013",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "quaternion_norm": 1.0,
+    "absolute_error": 1.1102230246251565e-16
+  }
+}

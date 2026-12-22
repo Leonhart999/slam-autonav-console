@@ -1,0 +1,9 @@
+name: command_link_timeout
+source_case_id: TC-SAFE-007
+kind: communication
+command_age_seconds: 0.80
+expected:
+  communication_state: STALE
+  command_link_alive: false
+  safe_to_operate: false
+schema_version: 4

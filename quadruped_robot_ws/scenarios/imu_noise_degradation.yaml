@@ -1,0 +1,15 @@
+name: imu_noise_degradation
+source_case_id: FI-003
+kind: sensor_health
+fault_type: imu_high_noise
+fault_value: 0.8
+fault_duration: 1.0
+expected:
+  sensor_health_state: DEGRADED
+  max_imu_gyro_bias_dps: 0.8
+  max_estimator_covariance: 0.2
+  safe_to_operate: true
+  reset_required: false
+  active_fault: imu_high_noise
+  safety_mode: READY
+schema_version: 6

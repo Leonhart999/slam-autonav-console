@@ -1,0 +1,14 @@
+name: aisle_blocked_replan
+description: A closed aisle is written into the occupancy map before navigation.
+warehouse_scenario: aisle_blocked
+static_obstacle:
+  x: -2.35
+  y: 0.95
+  width: 0.60
+  height: 1.05
+mission:
+  preset: aisle_transfer
+expected:
+  planner: uses_alternate_aisle
+  safety_latch: false
+  collision_count: 0

@@ -1,0 +1,9 @@
+name: watchdog_overrun
+source_case_id: TC-SAFE-005/FI-015
+kind: control_performance
+loop_period_ms: 2.0
+loop_jitter_ms: 0.60
+expected:
+  control_state: UNSAFE
+  safe_to_execute: false
+schema_version: 4

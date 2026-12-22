@@ -1,0 +1,15 @@
+schema_version: 5
+name: endurance_dynamic_standby
+source_case_id: TC-PWR-002
+description: 待机电子负载在加速时间下持续消耗 SOC
+kind: endurance
+power_w: 35.0
+speed_mps: 0.0
+time_scale: 50.0
+duration_seconds: 120.0
+expected:
+  power_state: NORMAL
+  soc_monotonic: true
+  min_soc_percent: 88.2
+  max_soc_percent: 88.4
+  min_projected_runtime_minutes: 750.0

@@ -1,0 +1,21 @@
+experiment_id: EXP-HWA-004
+name: 硬件 Profile 与驱动健康
+owner: 凡猫测试学院
+objectives:
+  - 识别 SIL、Gazebo 与实机模式的能力边界
+  - 校验底盘、雷达、电池、急停与碰撞输入契约
+  - 使用硬件状态阻止不完整配置接收任务
+steps:
+  - launch: warehouse_robot_bringup warehouse_robot.launch.py mode:=sil
+  - observe_topic: /warehouse/hardware_status
+  - validate_profile: sil
+evidence:
+  - profile_name
+  - capabilities
+  - missing_requirements
+  - hardware_ready
+rubric:
+  profile_validation: 30
+  health_interpretation: 35
+  safety_boundary: 20
+  evidence_integrity: 15

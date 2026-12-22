@@ -1,0 +1,22 @@
+lawn:
+  id: simple_lawn_v1
+  frame_id: map
+  bounds:
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+  resolution: 0.10
+  safety_margin: 0.25
+  cutting_width: 0.42
+  overlap_ratio: 0.10
+  charging_dock:
+    x: -3.6
+    y: -2.6
+    yaw: 0.0
+  exclusion_zones:
+    - id: flower_bed
+      type: circle
+      x: 1.2
+      y: 0.8
+      radius: 0.65

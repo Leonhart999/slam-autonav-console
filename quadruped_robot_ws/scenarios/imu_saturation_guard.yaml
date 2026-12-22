@@ -1,0 +1,9 @@
+name: imu_saturation_guard
+source_case_id: TC-SENS-003
+kind: sensor_health
+imu_saturation_frames: 0
+expected:
+  sensor_health_state: NOMINAL
+  max_imu_saturation_frames: 0
+  safe_to_operate: true
+schema_version: 6

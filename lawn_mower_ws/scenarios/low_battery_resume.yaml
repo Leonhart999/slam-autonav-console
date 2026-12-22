@@ -1,0 +1,26 @@
+scenario:
+  id: low_battery_resume
+  description: 正常接单后注入低电，返充、充电并恢复作业。
+  initial_battery: 0.35
+  timeout_sec: 180.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.05
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    enable_recharge: true
+  events:
+    - at_sec: 4.0
+      type: set_battery
+      percentage: 0.19
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.05
+    minimum_return_count: 1
+    required_voice_events:
+      - mission_started
+      - low_battery_return
+      - charging_started
+      - charging_complete
+      - mission_completed

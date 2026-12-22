@@ -1,0 +1,11 @@
+# Inject an obstacle perception fault into the SIL sensors.
+# Supported modes: none (clear), blind_dynamic (ignore dynamic obstacles),
+# blind_all (ignore every obstacle), phantom (add a false obstacle circle).
+string mode
+float32 phantom_x
+float32 phantom_y
+float32 phantom_radius
+---
+bool success
+string message
+string active_mode

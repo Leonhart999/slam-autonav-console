@@ -1,0 +1,10 @@
+name: perception_reflective_surface
+source_case_id: TC-PERC-006
+kind: perception
+terrain_profile: flat
+reflectivity: 0.95
+expected:
+  perception_state: DEGRADED
+  min_hole_ratio: 0.25
+  safe_to_traverse: true
+  all_footholds_safe: true

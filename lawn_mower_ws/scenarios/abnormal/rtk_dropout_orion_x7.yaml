@@ -1,0 +1,23 @@
+scenario:
+  id: rtk_dropout_orion_x7
+  description: Orion X7 配置下作业中 RTK 失锁，验证定位降级期间任务仍可安全完成（需使用 mower_model:=orion_x7 启动）。
+  initial_battery: 1.0
+  timeout_sec: 120.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.05
+    cutting_width: 0.35
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 2.0
+      type: set_rtk
+      value: false
+    - at_sec: 12.0
+      type: set_rtk
+      value: true
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.05

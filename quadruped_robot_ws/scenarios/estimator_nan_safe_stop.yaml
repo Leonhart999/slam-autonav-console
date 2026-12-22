@@ -1,0 +1,14 @@
+name: estimator_nan_safe_stop
+source_case_id: FI-008
+kind: sensor_health
+fault_type: estimator_nan
+fault_value: 0.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: UNSAFE
+  finite_estimate: false
+  safe_to_operate: false
+  reset_required: true
+  active_fault: estimator_nan
+  safety_mode: SAFE_STOP
+schema_version: 6

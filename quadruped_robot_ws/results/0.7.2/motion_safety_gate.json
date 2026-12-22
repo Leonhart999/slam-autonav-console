@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.2",
+  "scenario": "motion_safety_gate",
+  "source_case_id": "TC-SAFE-002/TC-BOOT-005",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "walk_blocked_when_not_ready": true,
+    "walk_allowed_when_ready": true,
+    "stand_allowed_without_safety": true,
+    "blocked_reason": "safety gate not READY: emergency stop latched",
+    "ready_reason": "safety gate ready",
+    "stand_reason": "non-motion transition allowed"
+  }
+}

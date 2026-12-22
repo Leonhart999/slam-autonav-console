@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.1.0",
+  "scenario": "stand_accuracy",
+  "source_case_id": "TC-MOT-001",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "max_joint_error_rad": 0.0,
+    "joint_count": 12
+  }
+}

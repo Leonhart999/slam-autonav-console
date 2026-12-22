@@ -1,0 +1,60 @@
+running egg_info
+creating ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info
+writing ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+copying warehouse_robot_tests/scenario_runner.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+copying warehouse_robot_tests/scenario_model.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+copying warehouse_robot_tests/result_writer.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+copying warehouse_robot_tests/scenario_suite_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+copying warehouse_robot_tests/scenario_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+copying warehouse_robot_tests/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests/scenario_runner.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests/scenario_model.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests/result_writer.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests/scenario_suite_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests/scenario_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/build/lib/warehouse_robot_tests/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests/scenario_runner.py to scenario_runner.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests/scenario_model.py to scenario_model.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests/result_writer.py to result_writer.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests/scenario_suite_cli.py to scenario_suite_cli.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests/scenario_cli.py to scenario_cli.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_tests -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/launch
+copying launch/warehouse_scenario.launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/launch
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/scenarios
+copying ../../scenarios/baseline.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/scenarios
+copying ../../scenarios/mixed_traffic.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/scenarios
+copying ../../scenarios/station_occupied.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/scenarios
+copying ../../scenarios/low_battery.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/scenarios
+copying ../../scenarios/aisle_blocked.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/scenarios
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/launch_test
+copying launch_test/warehouse_stack_launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/launch_test
+copying launch_test/warehouse_unified_stack_launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/share/warehouse_robot_tests/launch_test
+running install_egg_info
+Copying ../../build/warehouse_robot_tests/warehouse_robot_tests.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/python3.10/site-packages/warehouse_robot_tests-0.5.0-py3.10.egg-info
+running install_scripts
+Installing run_scenario script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/warehouse_robot_tests
+Installing run_scenario_suite script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/warehouse_robot_tests
+Installing scenario_runner script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_tests/lib/warehouse_robot_tests
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_tests/install.log'

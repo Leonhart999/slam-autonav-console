@@ -1,0 +1,11 @@
+name: imu_timing_jitter
+source_case_id: TC-SENS-005
+kind: sensor_health
+imu_jitter_ratio: 0.06
+imu_max_interval_ratio: 1.50
+expected:
+  sensor_health_state: NOMINAL
+  max_imu_jitter_ratio: 0.10
+  max_imu_max_interval_ratio: 2.0
+  safe_to_operate: true
+schema_version: 6

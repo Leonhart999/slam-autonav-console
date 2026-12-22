@@ -1,0 +1,42 @@
+running egg_info
+creating ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info
+writing ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics
+copying warehouse_robot_diagnostics/diagnostics_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics
+copying warehouse_robot_diagnostics/capture_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics
+copying warehouse_robot_diagnostics/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics
+copying warehouse_robot_diagnostics/snapshot.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics/diagnostics_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics/capture_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/build/lib/warehouse_robot_diagnostics/snapshot.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics/diagnostics_node.py to diagnostics_node.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics/capture_cli.py to capture_cli.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics/snapshot.py to snapshot.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_diagnostics -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/share/warehouse_robot_diagnostics
+running install_egg_info
+Copying ../../build/warehouse_robot_diagnostics/warehouse_robot_diagnostics.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/python3.10/site-packages/warehouse_robot_diagnostics-0.5.0-py3.10.egg-info
+running install_scripts
+Installing capture_configuration script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/warehouse_robot_diagnostics
+Installing diagnostics_node script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_diagnostics/lib/warehouse_robot_diagnostics
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_diagnostics/install.log'

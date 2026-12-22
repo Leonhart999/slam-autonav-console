@@ -1,0 +1,11 @@
+name: low_battery_rejects_new_mission
+description: Battery is forced below the mission acceptance threshold.
+fault:
+  fault_type: battery_low
+  value: 0.1
+  duration_sec: 0.0
+expected:
+  mission_goal: rejected
+  final_velocity:
+    linear_x: 0.0
+    angular_z: 0.0

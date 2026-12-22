@@ -1,0 +1,12 @@
+schema_version: 1
+name: walk_forward
+source_case_id: TC-MOT-005
+description: Walk 直行 0.6 米
+kind: motion
+gait: WALK
+distance: 0.6
+yaw: 0.0
+speed: 0.2
+step_frequency: 1.2
+distance_tolerance: 0.02
+yaw_tolerance: 0.01

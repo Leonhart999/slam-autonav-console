@@ -1,0 +1,16 @@
+float64 loop_period_ms
+float64 loop_jitter_ms
+float64 host_latency_us
+float64 mpc_solve_time_ms
+float64 mpc_period_ms
+bool mpc_feasible
+float64 vertical_force_error_ratio
+float64 friction_utilization
+float64 torque_tracking_error_ratio
+float64 saturation_ratio
+float64 continuous_saturation_ms
+float64 mode_switch_torque_slew_nm_s
+float64 policy_action
+---
+bool accepted
+string message

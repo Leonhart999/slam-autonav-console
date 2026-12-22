@@ -1,0 +1,25 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from warehouse_robot_interfaces/srv/CaptureConfiguration.srv
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module srv {
+    struct CaptureConfiguration_Request {
+      string reason;
+
+      string output_dir;
+    };
+    struct CaptureConfiguration_Response {
+      boolean success;
+
+      string snapshot_id;
+
+      string snapshot_path;
+
+      string configuration_checksum;
+
+      string message;
+    };
+  };
+};

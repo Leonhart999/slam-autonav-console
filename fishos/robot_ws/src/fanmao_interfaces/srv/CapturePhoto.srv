@@ -1,0 +1,7 @@
+string camera_ip
+string task_id
+string station_id
+---
+bool success
+string path
+string message

@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_power/lib/quadruped_power/endurance_mission", line 33, in <module>
+    sys.exit(load_entry_point('quadruped-power', 'console_scripts', 'endurance_mission')())
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/quadruped_power/endurance_mission.py", line 93, in main
+    node.run(args.gait, args.speed, args.actual_seconds)
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/quadruped_power/endurance_mission.py", line 56, in run
+    self.wait_until_ready()
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/quadruped_power/endurance_mission.py", line 39, in wait_until_ready
+    raise RuntimeError(f"safety gate not ready: {reason}")
+RuntimeError: safety gate not ready: tilt 132.8deg exceeds fallen threshold
+[ros2run]: Process exited with failure 1

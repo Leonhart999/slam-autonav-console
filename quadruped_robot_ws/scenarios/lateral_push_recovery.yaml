@@ -1,0 +1,15 @@
+schema_version: 2
+name: lateral_push_recovery
+source_case_id: TC-STAB-001
+description: 行走中 60 牛侧向扰动保持稳定裕度
+kind: terrain
+terrain: flat
+gait: WALK
+speed_mps: 0.2
+friction: 1.0
+lateral_push_n: 60.0
+seed: 212
+expected:
+  success: true
+  max_slip_ratio: 0.05
+  min_stability_margin: 0.15

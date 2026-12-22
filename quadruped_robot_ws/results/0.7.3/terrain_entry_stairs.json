@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "terrain_entry_stairs",
+  "source_case_id": "TC-TERR-005",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "x": 1.7,
+    "y": -2.3,
+    "z": 0.04,
+    "yaw": 0.0,
+    "recommended_speed": 0.08,
+    "recommended_unstable_deg": 25.0
+  }
+}

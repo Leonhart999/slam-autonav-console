@@ -1,0 +1,29 @@
+{
+  "package_name": "warehouse_robot_interfaces",
+  "non_idl_tuples": [
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:action/ExecuteMission.action",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:action/RunScenario.action",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/FaultState.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/HardwareStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/LocalizationStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/ConfigurationSnapshot.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/MissionMetrics.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/MissionStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/RecoveryStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/SafetyStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/SystemMetrics.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/TrainingStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:msg/TransportFaultStatus.msg",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ApplyTransportFault.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ApplyFault.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/CaptureConfiguration.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ClearTransportFault.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ClearFault.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ControlMission.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ControlTraining.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ExportReport.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ResetHardware.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/ResetSafety.srv",
+    "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/src/warehouse_robot_interfaces:srv/SetScenario.srv"
+  ]
+}

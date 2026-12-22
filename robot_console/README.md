@@ -118,6 +118,30 @@ it opens through `xdg-open`. To stop the console, press Ctrl+C in its terminal. 
 SLAM and navigation processes it started; if FAST-LIO is still running, it saves the map first. A fresh
 install has no maps. Build one on the Mapping page and save it before you use the Navigation page.
 
+## Real robot control (fishos-main integration)
+
+The console can also drive a real Fanmao/FishBot using the control logic of
+[fishos](../fishos): the backend (`robot_console/fishos.py`) starts fishos's
+`tools/run-backend.sh` (the same supervisor/device-bridge JSON-lines protocol the Electron desktop app
+uses) plus its offline tools (`run-region-store.sh`, `run-monitor.sh`, `run-map-backup.sh`,
+`check-desktop-environment.py`). No robot-control logic is duplicated here.
+
+The sidebar gains a **Real robot** group with six pages: Device & Teleop (`/robot/control`),
+Robot Mapping (`/robot/mapping`), Regions (`/robot/regions`), Task Center (`/robot/tasks`),
+ROS Monitor (`/robot/monitor`) and Diagnostics (`/robot/diagnostics`). Configure the fishos checkout and
+workspace in `console.yaml` (or the `FISHOS_ROOT`, `FISHBOT_DESKTOP_WS`, `FANMAO_MAPS_DIR`,
+`FANMAO_DATA_DIR` environment variables):
+
+```yaml
+fishos:
+  root: ''                  # empty = bundled fishos/ of the merged repo (or ~/fishos)
+  workspace: ~/fishbot_ws   # chassis Agent workspace (bin/env.sh)
+  maps_dir: ~/fishbot_maps  # real-robot maps used for mapping, regions and tasks
+```
+
+See [docs/fishos-migration.md](docs/fishos-migration.md) for the architecture, API list and the features
+still to port (patrol plans, camera/vision, bag recording, calibration, fleet).
+
 ## Configuration
 
 The shipped settings are in `config/console.yaml`, `config/stacks.yaml` and `config/mapping_presets.yaml`.

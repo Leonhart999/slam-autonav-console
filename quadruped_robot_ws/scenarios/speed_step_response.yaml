@@ -1,0 +1,10 @@
+schema_version: 1
+name: speed_step_response
+source_case_id: TC-MOT-012
+description: 速度阶跃经加速度限制器平滑上升且不产生超调
+kind: release_contract
+check: speed_step_limiter
+target_speed_mps: 0.50
+max_accel_mps2: 0.60
+max_rise_time_seconds: 1.50
+max_overshoot_mps: 0.10

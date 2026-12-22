@@ -1,0 +1,116 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Ground
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 20
+      Color: 120; 125; 132
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Gazebo Terrain
+      Enabled: true
+      Topic:
+        Depth: 1
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /quadruped/gazebo/terrain_markers
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Endurance Status
+      Enabled: true
+      Topic:
+        Depth: 1
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /quadruped/energy_markers
+    - Class: rviz_default_plugins/RobotModel
+      Name: Quadruped
+      Enabled: true
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/PointCloud2
+      Name: Front Depth Cloud
+      Enabled: true
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+        Value: /quadruped/front_depth_camera/points
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: AxisColor
+      Axis: Z
+      Use Fixed Frame: true
+    - Class: rviz_default_plugins/Path
+      Name: Gazebo Ground Truth Path
+      Enabled: true
+      Topic:
+        Depth: 10
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /quadruped/gazebo/path
+      Line Style: Lines
+      Line Width: 0.03
+      Color: 64; 220; 255
+    - Class: rviz_default_plugins/Odometry
+      Name: Gazebo Ground Truth
+      Enabled: true
+      Topic:
+        Depth: 10
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /quadruped/odom
+      Shape:
+        Value: Arrow
+        Color: 255; 190; 40
+        Alpha: 0.8
+        Shaft Length: 0.35
+        Shaft Radius: 0.025
+        Head Length: 0.12
+        Head Radius: 0.06
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+  Enabled: true
+  Global Options:
+    Background Color: 28; 32; 38
+    Fixed Frame: world
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+      Hide Inactive Objects: true
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Transformation:
+    Current:
+      Class: rviz_default_plugins/TF
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 4.8
+      Focal Point:
+        X: 0.0
+        Y: 0.0
+        Z: 0.25
+      Name: Gazebo 联动视角
+      Pitch: 0.48
+      Target Frame: base_footprint
+      Value: Orbit (rviz)
+      Yaw: 0.78
+Window Geometry:
+  Width: 1280
+  Height: 800

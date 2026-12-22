@@ -1,0 +1,9 @@
+name: rl_action_clamp
+source_case_id: TC-CTRL-012
+kind: control_performance
+policy_action: 1.35
+expected:
+  control_state: NOMINAL
+  command_clamped: true
+  safe_to_execute: true
+schema_version: 3

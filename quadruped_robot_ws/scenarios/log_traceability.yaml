@@ -1,0 +1,11 @@
+name: log_traceability
+source_case_id: TC-HMI-008
+kind: hmi
+log_completeness_ratio: 1.0
+timestamp_continuous: true
+expected:
+  hmi_state: NORMAL
+  min_log_completeness_ratio: 1.0
+  timestamp_continuous: true
+  safe_to_operate: true
+schema_version: 5

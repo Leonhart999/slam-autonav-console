@@ -1,0 +1,49 @@
+running egg_info
+creating ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info
+writing ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build/lib/warehouse_robot_bringup
+copying warehouse_robot_bringup/lifecycle_orchestrator.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build/lib/warehouse_robot_bringup
+copying warehouse_robot_bringup/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build/lib/warehouse_robot_bringup
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/python3.10/site-packages/warehouse_robot_bringup
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build/lib/warehouse_robot_bringup/lifecycle_orchestrator.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/python3.10/site-packages/warehouse_robot_bringup
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/build/lib/warehouse_robot_bringup/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/python3.10/site-packages/warehouse_robot_bringup
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/python3.10/site-packages/warehouse_robot_bringup/lifecycle_orchestrator.py to lifecycle_orchestrator.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/python3.10/site-packages/warehouse_robot_bringup/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_bringup -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/launch
+copying launch/warehouse_visual.launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/launch
+copying launch/warehouse_robot.launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/launch
+copying launch/warehouse_mvp.launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/launch
+copying launch/warehouse_nav2.launch.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/launch
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/config
+copying config/nav2.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/config
+copying config/mvp.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/config
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/maps
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/maps/warehouse_v2
+copying maps/warehouse_v2/warehouse_v2.pgm -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/maps/warehouse_v2
+copying maps/warehouse_v2/metadata.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/maps/warehouse_v2
+copying maps/warehouse_v2/checksums.sha256 -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/maps/warehouse_v2
+copying maps/warehouse_v2/warehouse_v2.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/share/warehouse_robot_bringup/maps/warehouse_v2
+running install_egg_info
+Copying ../../build/warehouse_robot_bringup/warehouse_robot_bringup.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/python3.10/site-packages/warehouse_robot_bringup-0.5.0-py3.10.egg-info
+running install_scripts
+Installing lifecycle_orchestrator script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_bringup/lib/warehouse_robot_bringup
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_bringup/install.log'

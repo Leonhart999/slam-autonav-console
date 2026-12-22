@@ -1,0 +1,11 @@
+name: control_loop_jitter
+source_case_id: TC-CTRL-001
+kind: control_performance
+loop_period_ms: 2.0
+loop_jitter_ms: 0.08
+expected:
+  control_state: NOMINAL
+  max_loop_p99_ms: 2.2
+  max_loop_max_ms: 3.0
+  safe_to_execute: true
+schema_version: 3

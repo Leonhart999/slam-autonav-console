@@ -1,0 +1,113 @@
+requester: making request: quadruped_interfaces.srv.SetEnduranceProfile_Request(dynamic_mode=True, capacity_wh=500.0, initial_soc_percent=18.0, state_of_health=1.0, ambient_temperature_c=25.0, electronics_power_w=35.0, nominal_drive_power_w=165.0, drive_efficiency=0.82, regeneration_efficiency=0.1, internal_resistance_ohm=0.08, motion_power_scale=12.0, time_scale=20.0)
+
+response:
+quadruped_interfaces.srv.SetEnduranceProfile_Response(accepted=True, message='endurance profile valid')
+
+waiting for service to become available...
+requester: making request: quadruped_interfaces.srv.SetState_Request(target_state='STAND', linear_x=0.0, angular_z=0.0)
+
+response:
+quadruped_interfaces.srv.SetState_Response(accepted=True, error_code=0, message='idempotent command')
+
+waiting for service to become available...
+requester: making request: quadruped_interfaces.srv.SetState_Request(target_state='WALK', linear_x=0.2, angular_z=0.0)
+
+response:
+quadruped_interfaces.srv.SetState_Response(accepted=True, error_code=0, message='transition accepted')
+
+header:
+  stamp:
+    sec: 1791673346
+    nanosec: 597053374
+  frame_id: ''
+gait_name: WALK
+phase_name: SWING_REAR_RIGHT
+linear_x: 0.12
+linear_y: 0.0
+angular_z: 0.0
+active: true
+---
+header:
+  stamp:
+    sec: 1791673348
+    nanosec: 6444742
+  frame_id: ''
+state: 1
+state_name: WARNING
+soc_percent: 17.30549648364385
+reference_soc_percent: 17.30549648364385
+soc_error_percent: 0.0
+voltage_v: 40.99414003226297
+current_a: 4.878746080356766
+temperature_c: 25.005680754934613
+power_w: 111.61285405364093
+estimated_runtime_minutes: 46.514794278068166
+estimated_range_km: 0.33490651880209077
+speed_limit_ratio: 0.6
+return_home_required: true
+charging: false
+safe_to_operate: true
+reason: low battery; speed limited
+---
+requester: making request: quadruped_interfaces.srv.SetState_Request(target_state='STAND', linear_x=0.0, angular_z=0.0)
+
+response:
+quadruped_interfaces.srv.SetState_Response(accepted=True, error_code=0, message='transition accepted')
+
+waiting for service to become available...
+requester: making request: quadruped_interfaces.srv.SetEnduranceProfile_Request(dynamic_mode=True, capacity_wh=500.0, initial_soc_percent=8.0, state_of_health=1.0, ambient_temperature_c=25.0, electronics_power_w=35.0, nominal_drive_power_w=165.0, drive_efficiency=0.82, regeneration_efficiency=0.1, internal_resistance_ohm=0.08, motion_power_scale=12.0, time_scale=20.0)
+
+response:
+quadruped_interfaces.srv.SetEnduranceProfile_Response(accepted=True, message='endurance profile valid')
+
+requester: making request: quadruped_interfaces.srv.SetState_Request(target_state='STAND', linear_x=0.0, angular_z=0.0)
+
+response:
+quadruped_interfaces.srv.SetState_Response(accepted=True, error_code=0, message='idempotent command')
+
+waiting for service to become available...
+requester: making request: quadruped_interfaces.srv.SetState_Request(target_state='WALK', linear_x=0.2, angular_z=0.0)
+
+response:
+quadruped_interfaces.srv.SetState_Response(accepted=True, error_code=0, message='transition accepted')
+
+header:
+  stamp:
+    sec: 1791673354
+    nanosec: 597191405
+  frame_id: ''
+gait_name: WALK
+phase_name: SWING_REAR_LEFT
+linear_x: 0.06
+linear_y: 0.0
+angular_z: 0.0
+active: true
+---
+header:
+  stamp:
+    sec: 1791673356
+    nanosec: 106346803
+  frame_id: ''
+state: 2
+state_name: CRITICAL
+soc_percent: 7.208852456963384
+reference_soc_percent: 7.208852456963384
+soc_error_percent: 0.0
+voltage_v: 40.17848511889113
+current_a: 4.97778847082424
+temperature_c: 25.00680312391425
+power_w: 114.84224671235941
+estimated_runtime_minutes: 18.831534552835148
+estimated_range_km: 0.06779352439020653
+speed_limit_ratio: 0.3
+return_home_required: true
+charging: false
+safe_to_operate: true
+reason: critical battery; return and sit-down required
+---
+waiting for service to become available...
+requester: making request: quadruped_interfaces.srv.SetState_Request(target_state='STAND', linear_x=0.0, angular_z=0.0)
+
+response:
+quadruped_interfaces.srv.SetState_Response(accepted=True, error_code=0, message='transition accepted')
+

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.4.0",
+  "scenario": "gait_switch",
+  "source_case_id": "TC-GAIT-004",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "final_state": "STAND",
+    "rejected_transition_count": 0
+  }
+}

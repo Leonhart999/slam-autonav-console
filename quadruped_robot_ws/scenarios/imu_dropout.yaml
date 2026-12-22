@@ -1,0 +1,12 @@
+schema_version: 1
+name: imu_dropout
+source_case_id: TC-CTRL-011
+description: IMU 断流触发陈旧数据保护
+kind: fault
+fault:
+  type: imu_dropout
+  value: 0.0
+  duration: 1.0
+expected:
+  estimation_state: STALE
+  safety_mode: SAFE_STOP

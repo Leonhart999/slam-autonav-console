@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "software_version": "0.8.0",
+  "scenario": "overspeed_command_clamp",
+  "source_case_id": "TC-MOT-014/TC-SAFE-011",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "command_clamped": true,
+    "limited_linear_x": 0.5,
+    "limited_angular_z": -1.0
+  }
+}

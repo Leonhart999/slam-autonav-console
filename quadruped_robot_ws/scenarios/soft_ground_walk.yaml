@@ -1,0 +1,15 @@
+schema_version: 2
+name: soft_ground_walk
+source_case_id: TC-TERR-013
+description: 软地接触条件下低速 Walk
+kind: terrain
+terrain: soft_ground
+gait: WALK
+speed_mps: 0.2
+friction: 0.7
+compliance: 0.35
+seed: 209
+expected:
+  success: true
+  max_slip_ratio: 0.20
+  min_stability_margin: 0.75

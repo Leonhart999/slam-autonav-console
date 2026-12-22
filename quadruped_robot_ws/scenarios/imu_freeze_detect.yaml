@@ -1,0 +1,14 @@
+name: imu_freeze_detect
+source_case_id: FI-001
+kind: sensor_health
+fault_type: imu_freeze
+fault_value: 0.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: UNSAFE
+  imu_stream_fresh: false
+  safe_to_operate: false
+  reset_required: false
+  active_fault: imu_freeze
+  safety_mode: SAFE_STOP
+schema_version: 6

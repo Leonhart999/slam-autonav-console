@@ -1,0 +1,9 @@
+name: friction_cone_margin
+source_case_id: TC-CTRL-006
+kind: control_performance
+friction_utilization: 0.92
+expected:
+  control_state: NOMINAL
+  max_friction_utilization: 1.0
+  safe_to_execute: true
+schema_version: 3

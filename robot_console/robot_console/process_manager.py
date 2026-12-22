@@ -113,6 +113,7 @@ class Stack:
         self.stop_timeout = float(spec.get('stop_timeout', 10))   # s to wait after SIGINT before SIGTERM
         self.stop_on_estop = bool(spec.get('stop_on_estop', False))
         self.page_only = bool(spec.get('page_only', False))   # started only by its page (e.g. bag playback)
+        self.env = {str(k): str(v) for k, v in (spec.get('env') or {}).items()}  # extra subprocess environment
         self.proc = None
         self.started_at = None      # 本机时间戳（秒）
         self.generation = 0         # process instance within this console
@@ -268,7 +269,7 @@ class ProcessManager:
                 extra_args = launch.enter_context(self._launch_contexts[name](s, list(extra_args or [])))
             stamp = time.strftime('%Y%m%d_%H%M%S')
             log_path = os.path.join(self._log_dir, f'{name}_{stamp}.log')
-            env = dict(os.environ, RCUTILS_COLORIZED_OUTPUT='0', PYTHONUNBUFFERED='1')
+            env = dict(os.environ, RCUTILS_COLORIZED_OUTPUT='0', PYTHONUNBUFFERED='1', **s.env)
             cmd = merge_args(s.cmd, extra_args)
             if before_launch is not None:
                 before_launch()

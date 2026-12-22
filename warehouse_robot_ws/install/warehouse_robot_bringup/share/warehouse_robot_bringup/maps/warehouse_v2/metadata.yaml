@@ -1,0 +1,9 @@
+map_id: WAREHOUSE_V2
+map_version: 2.0.0
+generated_on: 2026-08-17
+owner: 凡猫测试学院
+frame_id: map
+width_cells: 240
+height_cells: 160
+checksum_sha256: c28306e48c6437fc70ce643731f308e2b07f7ad7a7684f695a19fc9678f5bfae
+source: warehouse_robot_visualization.warehouse_layout

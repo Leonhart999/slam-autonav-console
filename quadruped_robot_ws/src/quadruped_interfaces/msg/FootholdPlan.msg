@@ -1,0 +1,9 @@
+std_msgs/Header header
+string terrain_class
+string[] leg_names
+float64[] x_m
+float64[] y_m
+float64[] z_m
+bool[] safe
+bool all_safe
+string reason

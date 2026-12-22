@@ -1,0 +1,26 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from warehouse_robot_interfaces/srv/ControlMission.srv
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module srv {
+    module ControlMission_Request_Constants {
+      const uint8 PAUSE = 1;
+      const uint8 RESUME = 2;
+      const uint8 CANCEL = 3;
+    };
+    struct ControlMission_Request {
+      string mission_id;
+
+      uint8 command;
+    };
+    struct ControlMission_Response {
+      boolean accepted;
+
+      uint8 state;
+
+      string message;
+    };
+  };
+};

@@ -1,0 +1,19 @@
+scenario:
+  id: cancel_mission
+  description: 作业中取消 Action。
+  initial_battery: 1.0
+  timeout_sec: 30.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.98
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    enable_recharge: false
+  events:
+    - at_sec: 4.0
+      type: cancel
+  expected:
+    final_state: CANCELED
+    minimum_coverage_ratio: 0.0
+    minimum_return_count: 0

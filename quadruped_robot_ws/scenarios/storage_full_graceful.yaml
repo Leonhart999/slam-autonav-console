@@ -1,0 +1,12 @@
+name: storage_full_graceful
+source_case_id: FI-024
+kind: reliability
+disk_usage_ratio: 1.0
+logging_enabled: false
+expected:
+  reliability_state: DEGRADED
+  min_disk_usage_ratio: 0.95
+  logging_enabled: false
+  safe_to_operate: true
+  release_ready: false
+schema_version: 5

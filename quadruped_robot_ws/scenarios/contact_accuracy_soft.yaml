@@ -1,0 +1,14 @@
+name: contact_accuracy_soft
+source_case_id: TC-SENS-011
+kind: sensor_health
+contact_false_positive_ratio: 0.08
+contact_false_negative_ratio: 0.08
+contact_delay_ms: 18.0
+contact_chatter_count: 1
+expected:
+  sensor_health_state: DEGRADED
+  max_contact_false_positive_ratio: 0.10
+  max_contact_false_negative_ratio: 0.10
+  max_contact_chatter_count: 1
+  safe_to_operate: true
+schema_version: 6

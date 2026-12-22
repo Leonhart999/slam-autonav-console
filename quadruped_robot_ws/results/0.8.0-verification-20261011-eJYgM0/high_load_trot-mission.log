@@ -1,0 +1,12 @@
+[INFO] [1791673499.676335274] [quadruped_endurance_mission]: equivalent=1.27 min, energy=1.22 Wh, power=52.0 W
+[INFO] [1791673504.686684368] [quadruped_endurance_mission]: equivalent=2.90 min, energy=13.26 Wh, power=450.0 W
+[INFO] [1791673509.710084569] [quadruped_endurance_mission]: equivalent=4.57 min, energy=25.76 Wh, power=450.0 W
+Traceback (most recent call last):
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/install/quadruped_power/lib/quadruped_power/endurance_mission", line 33, in <module>
+    sys.exit(load_entry_point('quadruped-power', 'console_scripts', 'endurance_mission')())
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/quadruped_power/endurance_mission.py", line 93, in main
+    node.run(args.gait, args.speed, args.actual_seconds)
+  File "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/quadruped_power/endurance_mission.py", line 69, in run
+    raise RuntimeError(f"mission stopped by safety: {self.safety.reason}")
+RuntimeError: mission stopped by safety: tilt 37.0deg exceeds fallen threshold
+[ros2run]: Process exited with failure 1

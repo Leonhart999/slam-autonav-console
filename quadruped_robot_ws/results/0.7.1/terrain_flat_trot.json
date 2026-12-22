@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.1",
+  "scenario": "terrain_flat_trot",
+  "source_case_id": "TC-TERR-001",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "success": true,
+    "slip_ratio": 0.0,
+    "pitch_peak_deg": 1.8,
+    "clearance_margin_m": 0.11,
+    "stability_margin": 1.0,
+    "failure_mode": "none",
+    "seed": 202
+  }
+}

@@ -1,0 +1,21 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from warehouse_robot_interfaces/srv/ApplyFault.srv
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module srv {
+    struct ApplyFault_Request {
+      string fault_type;
+
+      double value;
+
+      double duration_sec;
+    };
+    struct ApplyFault_Response {
+      boolean accepted;
+
+      string message;
+    };
+  };
+};

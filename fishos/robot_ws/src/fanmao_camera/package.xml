@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fanmao_camera</name><version>0.3.0</version>
+  <description>Fanmao camera runtime package.</description>
+  <maintainer email="fanmao@example.invalid">fanmao</maintainer>
+  <license>UNLICENSED</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>fanmao_bringup</exec_depend>
+  <exec_depend>fanmao_interfaces</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>python3-pil</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

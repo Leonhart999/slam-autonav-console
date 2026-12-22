@@ -1,0 +1,19 @@
+experiment_id: EXP-SAF-003
+name: 传感器断流、安全停车与复位门禁
+owner: 凡猫测试学院
+objectives:
+  - 注入激光雷达断流
+  - 验证数据超时触发零速门禁
+  - 验证故障未恢复时禁止安全复位
+steps:
+  - fault: scan_dropout
+  - observe_topic: /warehouse/safety_status
+  - call_service: /safety/reset
+evidence:
+  - safety_reason
+  - scan_age_sec
+  - reset_response
+rubric:
+  fault_injection: 25
+  safety_assertions: 45
+  evidence_integrity: 30

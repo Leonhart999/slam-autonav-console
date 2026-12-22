@@ -1,0 +1,10 @@
+✔ cruise editor, map selection, templates, execution and failure controls (4160.789352ms)
+✔ task setup, initial pose, confirmation, region/point goals, cancellation and history (8067.159175ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8323.650051

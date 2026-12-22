@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "software_version": "0.4.0",
+  "total": 56,
+  "passed": 56,
+  "failed": 0,
+  "scenarios": [
+    {
+      "name": "actuator_command_latency",
+      "source_case_id": "TC-EXEC-011",
+      "passed": true
+    },
+    {
+      "name": "actuator_feedback_integrity",
+      "source_case_id": "TC-EXEC-012",
+      "passed": true
+    },
+    {
+      "name": "actuator_overcurrent_protection",
+      "source_case_id": "TC-EXEC-004/FI-021",
+      "passed": true
+    },
+    {
+      "name": "actuator_soft_limit",
+      "source_case_id": "TC-EXEC-005",
+      "passed": true
+    },
+    {
+      "name": "actuator_thermal_derate",
+      "source_case_id": "TC-EXEC-006/TC-EXEC-007",
+      "passed": true
+    },
+    {
+      "name": "actuator_torque_calibration",
+      "source_case_id": "TC-EXEC-001",
+      "passed": true
+    },
+    {
+      "name": "command_timeout",
+      "source_case_id": "TC-SAFE-005",
+      "passed": true
+    },
+    {
+      "name": "control_loop_jitter",
+      "source_case_id": "TC-CTRL-001",
+      "passed": true
+    },
+    {
+      "name": "cross_slope_10",
+      "source_case_id": "TC-TERR-004",
+      "passed": true
+    },
+    {
+      "name": "emergency_stop",
+      "source_case_id": "TC-MOT-013",
+      "passed": true
+    },
+    {
+      "name": "fall_detection",
+      "source_case_id": "TC-STAB-008",
+      "passed": true
+    },
+    {
+      "name": "foothold_gap_avoidance",
+      "source_case_id": "TC-GAIT-012",
+      "passed": true
+    },
+    {
+      "name": "friction_cone_margin",
+      "source_case_id": "TC-CTRL-006",
+      "passed": true
+    },
+    {
+      "name": "gait_switch",
+      "source_case_id": "TC-GAIT-004",
+      "passed": true
+    },
+    {
+      "name": "ground_force_balance",
+      "source_case_id": "TC-CTRL-005",
+      "passed": true
+    },
+    {
+      "name": "host_realtime_latency",
+      "source_case_id": "TC-CTRL-002",
+      "passed": true
+    },
+    {
+      "name": "illegal_transition",
+      "source_case_id": "TC-BOOT-005",
+      "passed": true
+    },
+    {
+      "name": "imu_dropout",
+      "source_case_id": "TC-CTRL-011",
+      "passed": true
+    },
+    {
+      "name": "joint_bus_disconnect",
+      "source_case_id": "FI-019",
+      "passed": true
+    },
+    {
+      "name": "lateral_push_recovery",
+      "source_case_id": "TC-STAB-001",
+      "passed": true
+    },
+    {
+      "name": "low_friction_safe_fail",
+      "source_case_id": "TC-TERR-015",
+      "passed": true
+    },
+    {
+      "name": "mode_switch_smooth",
+      "source_case_id": "TC-CTRL-009",
+      "passed": true
+    },
+    {
+      "name": "mpc_failure_fallback",
+      "source_case_id": "TC-CTRL-004/FI-016",
+      "passed": true
+    },
+    {
+      "name": "mpc_timing",
+      "source_case_id": "TC-CTRL-003",
+      "passed": true
+    },
+    {
+      "name": "nonfinite_command",
+      "source_case_id": "TC-CTRL-010",
+      "passed": true
+    },
+    {
+      "name": "payload_traverse",
+      "source_case_id": "TC-MOT-017",
+      "passed": true
+    },
+    {
+      "name": "perception_dark_surface",
+      "source_case_id": "TC-PERC-007",
+      "passed": true
+    },
+    {
+      "name": "perception_flat_accuracy",
+      "source_case_id": "TC-PERC-001",
+      "passed": true
+    },
+    {
+      "name": "perception_low_light_degrade",
+      "source_case_id": "TC-PERC-005",
+      "passed": true
+    },
+    {
+      "name": "perception_map_refresh",
+      "source_case_id": "TC-PERC-003",
+      "passed": true
+    },
+    {
+      "name": "perception_occlusion_degrade",
+      "source_case_id": "TC-PERC-009",
+      "passed": true
+    },
+    {
+      "name": "perception_reflective_surface",
+      "source_case_id": "TC-PERC-006",
+      "passed": true
+    },
+    {
+      "name": "perception_stale_safe_stop",
+      "source_case_id": "FI-011",
+      "passed": true
+    },
+    {
+      "name": "perception_step_edge",
+      "source_case_id": "TC-PERC-002",
+      "passed": true
+    },
+    {
+      "name": "perception_strong_light",
+      "source_case_id": "TC-PERC-004",
+      "passed": true
+    },
+    {
+      "name": "perception_time_sync",
+      "source_case_id": "TC-PERC-010",
+      "passed": true
+    },
+    {
+      "name": "perception_transparent_reject",
+      "source_case_id": "TC-PERC-008",
+      "passed": true
+    },
+    {
+      "name": "quaternion_norm",
+      "source_case_id": "TC-SENS-013",
+      "passed": true
+    },
+    {
+      "name": "rl_action_clamp",
+      "source_case_id": "TC-CTRL-012",
+      "passed": true
+    },
+    {
+      "name": "slope_down_15",
+      "source_case_id": "TC-TERR-003",
+      "passed": true
+    },
+    {
+      "name": "slope_up_15",
+      "source_case_id": "TC-TERR-002",
+      "passed": true
+    },
+    {
+      "name": "soft_ground_walk",
+      "source_case_id": "TC-TERR-013",
+      "passed": true
+    },
+    {
+      "name": "speed_tracking",
+      "source_case_id": "TC-MOT-010",
+      "passed": true
+    },
+    {
+      "name": "stairs_down_standard",
+      "source_case_id": "TC-TERR-006",
+      "passed": true
+    },
+    {
+      "name": "stairs_up_standard",
+      "source_case_id": "TC-TERR-005",
+      "passed": true
+    },
+    {
+      "name": "stand_accuracy",
+      "source_case_id": "TC-MOT-001",
+      "passed": true
+    },
+    {
+      "name": "startup_self_test",
+      "source_case_id": "TC-BOOT-001",
+      "passed": true
+    },
+    {
+      "name": "state_transition",
+      "source_case_id": "TC-BOOT-004",
+      "passed": true
+    },
+    {
+      "name": "step_boundary_safe_fail",
+      "source_case_id": "TC-TERR-007",
+      "passed": true
+    },
+    {
+      "name": "terrain_flat_trot",
+      "source_case_id": "TC-TERR-001",
+      "passed": true
+    },
+    {
+      "name": "terrain_flat_walk",
+      "source_case_id": "TC-TERR-001",
+      "passed": true
+    },
+    {
+      "name": "torque_saturation_budget",
+      "source_case_id": "TC-CTRL-008",
+      "passed": true
+    },
+    {
+      "name": "torque_tracking",
+      "source_case_id": "TC-CTRL-007",
+      "passed": true
+    },
+    {
+      "name": "trot_pattern",
+      "source_case_id": "TC-GAIT-001",
+      "passed": true
+    },
+    {
+      "name": "turn_left",
+      "source_case_id": "TC-MOT-008",
+      "passed": true
+    },
+    {
+      "name": "walk_forward",
+      "source_case_id": "TC-MOT-005",
+      "passed": true
+    }
+  ]
+}

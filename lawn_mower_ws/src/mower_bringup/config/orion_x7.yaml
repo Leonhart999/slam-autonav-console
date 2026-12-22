@@ -1,0 +1,55 @@
+mower_simulation:
+  ros__parameters:
+    product_profile: orion_x7
+    model_name: Sunseeker Orion X7 compatible profile
+    drive_type: AWD + rear-wheel steering
+    localization_mode: RTK + VSLAM + IMU + wheel odometry
+    body_length: 0.741
+    body_width: 0.513
+    body_height: 0.259
+    mass_kg: 14.3
+    cutting_width: 0.35
+    maximum_speed_mps: 0.45
+    maximum_slope_degrees: 35.0
+    battery_voltage: 20.0
+    battery_capacity_ah: 10.0
+    charger_current_a: 5.0
+    energy_model_enabled: true
+    idle_power_w: 8.0
+    drive_power_w: 80.0
+    blade_power_w: 120.0
+    waterproof_rating: IPX5
+    all_wheel_drive: true
+    rear_wheel_steering: true
+    stereo_camera: true
+    rtk_enabled: true
+    lidar_enabled: false
+    ultrasonic_enabled: false
+    kinematic_approximation: true
+
+mower_sensors:
+  ros__parameters:
+    stereo_enabled: true
+    camera_baseline: 0.12
+    lidar_enabled: false
+    ultrasonic_enabled: false
+
+mower_safety:
+  ros__parameters:
+    max_linear_speed: 0.45
+
+mower_perception:
+  ros__parameters:
+    scan_topic: /mower/vision_scan
+    scan_source_label: binocular_vision
+    ultrasonic_enabled: false
+    maximum_speed: 0.45
+
+mower_mission:
+  ros__parameters:
+    cutting_width: 0.35
+    max_linear_speed: 0.42
+
+mower_visualization:
+  ros__parameters:
+    cutting_width: 0.35

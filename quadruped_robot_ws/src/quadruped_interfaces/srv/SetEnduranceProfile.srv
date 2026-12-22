@@ -1,0 +1,15 @@
+bool dynamic_mode
+float64 capacity_wh
+float64 initial_soc_percent
+float64 state_of_health
+float64 ambient_temperature_c
+float64 electronics_power_w
+float64 nominal_drive_power_w
+float64 drive_efficiency
+float64 regeneration_efficiency
+float64 internal_resistance_ohm
+float64 motion_power_scale
+float64 time_scale
+---
+bool accepted
+string message

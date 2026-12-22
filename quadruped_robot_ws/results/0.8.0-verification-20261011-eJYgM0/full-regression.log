@@ -1,0 +1,582 @@
+version check passed: 0.8.0 across 18 packages
+robot name is: fanmao_quadruped
+---------- Successfully Parsed XML ---------------
+root Link: base_footprint has 1 child(ren)
+    child(1):  base_link
+        child(1):  front_left_hip_abduction_link
+            child(1):  front_left_upper_leg
+                child(1):  front_left_lower_leg
+                    child(1):  front_left_foot
+        child(2):  front_right_hip_abduction_link
+            child(1):  front_right_upper_leg
+                child(1):  front_right_lower_leg
+                    child(1):  front_right_foot
+        child(3):  rear_left_hip_abduction_link
+            child(1):  rear_left_upper_leg
+                child(1):  rear_left_lower_leg
+                    child(1):  rear_left_foot
+        child(4):  rear_right_hip_abduction_link
+            child(1):  rear_right_upper_leg
+                child(1):  rear_right_lower_leg
+                    child(1):  rear_right_foot
+        child(5):  sensor_head
+            child(1):  front_depth_camera_optical_frame
+Check complete
+Starting >>> quadruped_interfaces
+Starting >>> quadruped_gait
+Starting >>> quadruped_description
+Finished <<< quadruped_description [0.33s]
+Finished <<< quadruped_gait [1.24s]
+Finished <<< quadruped_interfaces [11.9s]
+Starting >>> quadruped_control
+Starting >>> quadruped_communication
+Starting >>> quadruped_fault_injection
+Starting >>> quadruped_hmi
+Starting >>> quadruped_perception
+Starting >>> quadruped_power
+Starting >>> quadruped_reliability
+Starting >>> quadruped_sensor_health
+Starting >>> quadruped_state_estimation
+Finished <<< quadruped_control [3.07s]
+Starting >>> quadruped_actuator
+Starting >>> quadruped_safety
+Starting >>> quadruped_simulation
+Finished <<< quadruped_power [3.08s]
+Finished <<< quadruped_sensor_health [3.07s]
+Finished <<< quadruped_state_estimation [3.08s]
+Finished <<< quadruped_reliability [3.71s]
+Finished <<< quadruped_perception [3.73s]
+Finished <<< quadruped_hmi [3.74s]
+Finished <<< quadruped_communication [3.75s]
+Finished <<< quadruped_fault_injection [3.76s]
+Finished <<< quadruped_simulation [1.72s]
+Finished <<< quadruped_safety [1.73s]
+Finished <<< quadruped_actuator [1.74s]
+Starting >>> quadruped_bringup
+Finished <<< quadruped_bringup [1.36s]
+Starting >>> quadruped_gazebo
+Finished <<< quadruped_gazebo [0.47s]
+Starting >>> quadruped_tests
+Finished <<< quadruped_tests [1.42s]
+
+Summary: 18 packages finished [20.2s]
+Starting >>> quadruped_interfaces
+Starting >>> quadruped_gait
+Starting >>> quadruped_description
+Finished <<< quadruped_interfaces [0.26s]
+Starting >>> quadruped_communication
+Starting >>> quadruped_fault_injection
+Starting >>> quadruped_hmi
+Starting >>> quadruped_perception
+Starting >>> quadruped_power
+Starting >>> quadruped_reliability
+Starting >>> quadruped_sensor_health
+Starting >>> quadruped_state_estimation
+--- output: quadruped_gait
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gait/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gait
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 7 items
+
+test/test_gait.py .......                                                [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gait/pytest.xml -
+============================== 7 passed in 0.03s ===============================
+---
+Finished <<< quadruped_gait [2.02s]
+--- output: quadruped_description
+UpdateCTestConfiguration  from :/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/CTestConfiguration.ini
+Parse Config file:/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/CTestConfiguration.ini
+   Site: zack
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261010-2256 - Experimental
+UpdateCTestConfiguration  from :/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/CTestConfiguration.ini
+Parse Config file:/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/CTestConfiguration.ini
+Test project /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: model_contract
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/test_results/quadruped_description/model_contract.xunit.xml" "--package-name" "quadruped_description" "--output-file" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/ament_cmake_pytest/model_contract.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_description/test/test_model_contract.py" "-o" "cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/ament_cmake_pytest/model_contract/.cache" "--junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/test_results/quadruped_description/model_contract.xunit.xml" "--junit-prefix=quadruped_description"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description':
+1:  - /usr/bin/python3 -u -m pytest /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_description/test/test_model_contract.py -o cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/ament_cmake_pytest/model_contract/.cache --junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/test_results/quadruped_description/model_contract.xunit.xml --junit-prefix=quadruped_description
+1: ============================= test session starts ==============================
+1: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+1: cachedir: build/quadruped_description/ament_cmake_pytest/model_contract/.cache
+1: rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws
+1: plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+1: collected 5 items
+1: 
+1: ../../src/quadruped_description/test/test_model_contract.py .....        [100%]
+1: 
+1: - generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/test_results/quadruped_description/model_contract.xunit.xml -
+1: ============================== 5 passed in 0.01s ===============================
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_description/test_results/quadruped_description/model_contract.xunit.xml'
+1/1 Test #1: model_contract ...................   Passed    0.39 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+pytest    =   0.39 sec*proc (1 test)
+
+Total Test time (real) =   0.39 sec
+---
+Finished <<< quadruped_description [2.01s]
+Starting >>> quadruped_control
+--- output: quadruped_communication
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_communication/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_communication
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 5 items
+
+test/test_model.py .....                                                 [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_communication/pytest.xml -
+============================== 5 passed in 0.03s ===============================
+---
+Finished <<< quadruped_communication [2.03s]
+--- output: quadruped_fault_injection
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_fault_injection/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_fault_injection
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 4 items
+
+test/test_validation.py ....                                             [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_fault_injection/pytest.xml -
+============================== 4 passed in 0.02s ===============================
+---
+Finished <<< quadruped_fault_injection [2.03s]
+--- output: quadruped_hmi
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_hmi/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_hmi
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 5 items
+
+test/test_model.py .....                                                 [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_hmi/pytest.xml -
+============================== 5 passed in 0.04s ===============================
+---
+Finished <<< quadruped_hmi [2.03s]
+--- output: quadruped_perception
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_perception/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_perception
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 9 items
+
+test/test_model.py .........                                             [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_perception/pytest.xml -
+============================== 9 passed in 0.05s ===============================
+---
+Finished <<< quadruped_perception [2.02s]
+--- output: quadruped_power
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_power
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 14 items
+
+test/test_endurance.py .......                                           [ 50%]
+test/test_endurance_profiles.py ..                                       [ 64%]
+test/test_model.py .....                                                 [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_power/pytest.xml -
+============================== 14 passed in 0.06s ==============================
+---
+Finished <<< quadruped_power [2.02s]
+--- output: quadruped_reliability
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_reliability/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_reliability
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 5 items
+
+test/test_model.py .....                                                 [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_reliability/pytest.xml -
+============================== 5 passed in 0.03s ===============================
+---
+Finished <<< quadruped_reliability [2.01s]
+--- output: quadruped_sensor_health
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_sensor_health/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_sensor_health
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 6 items
+
+test/test_model.py ......                                                [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_sensor_health/pytest.xml -
+============================== 6 passed in 0.04s ===============================
+---
+Finished <<< quadruped_sensor_health [2.25s]
+--- output: quadruped_state_estimation
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_state_estimation/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_state_estimation
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 4 items
+
+test/test_logic.py ....                                                  [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_state_estimation/pytest.xml -
+============================== 4 passed in 0.02s ===============================
+---
+Finished <<< quadruped_state_estimation [2.31s]
+--- output: quadruped_control
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_control/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_control
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 17 items
+
+test/test_command_limiter.py ...                                         [ 17%]
+test/test_motion_gate.py ..                                              [ 29%]
+test/test_performance.py .....                                           [ 58%]
+test/test_posture_and_state.py .......                                   [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_control/pytest.xml -
+============================== 17 passed in 0.19s ==============================
+---
+Finished <<< quadruped_control [0.76s]
+Starting >>> quadruped_actuator
+Starting >>> quadruped_safety
+Starting >>> quadruped_simulation
+--- output: quadruped_actuator
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_actuator/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_actuator
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 6 items
+
+test/test_model.py ......                                                [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_actuator/pytest.xml -
+============================== 6 passed in 0.03s ===============================
+---
+Finished <<< quadruped_actuator [0.74s]
+--- output: quadruped_safety
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_safety/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_safety
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 5 items
+
+test/test_logic.py .....                                                 [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_safety/pytest.xml -
+============================== 5 passed in 0.03s ===============================
+---
+Finished <<< quadruped_safety [0.81s]
+--- output: quadruped_simulation
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_simulation/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_simulation
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 5 items
+
+test/test_model.py .....                                                 [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_simulation/pytest.xml -
+============================== 5 passed in 0.03s ===============================
+---
+Finished <<< quadruped_simulation [1.04s]
+Starting >>> quadruped_bringup
+--- output: quadruped_bringup
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_bringup/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_bringup
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 3 items
+
+test/test_launch_contract.py ...                                         [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_bringup/pytest.xml -
+============================== 3 passed in 0.03s ===============================
+---
+Finished <<< quadruped_bringup [0.58s]
+Starting >>> quadruped_gazebo
+--- output: quadruped_gazebo
+UpdateCTestConfiguration  from :/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/CTestConfiguration.ini
+Parse Config file:/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/CTestConfiguration.ini
+   Site: zack
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261010-2256 - Experimental
+UpdateCTestConfiguration  from :/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/CTestConfiguration.ini
+Parse Config file:/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/CTestConfiguration.ini
+Test project /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: gazebo_contract
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/gazebo_contract.xunit.xml" "--package-name" "quadruped_gazebo" "--output-file" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/gazebo_contract.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_gazebo_contract.py" "-o" "cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/gazebo_contract/.cache" "--junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/gazebo_contract.xunit.xml" "--junit-prefix=quadruped_gazebo"
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo':
+1:  - /usr/bin/python3 -u -m pytest /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_gazebo_contract.py -o cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/gazebo_contract/.cache --junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/gazebo_contract.xunit.xml --junit-prefix=quadruped_gazebo
+1: ============================= test session starts ==============================
+1: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+1: cachedir: build/quadruped_gazebo/ament_cmake_pytest/gazebo_contract/.cache
+1: rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws
+1: plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+1: collected 6 items
+1: 
+1: ../../src/quadruped_gazebo/test/test_gazebo_contract.py ......           [100%]
+1: 
+1: - generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/gazebo_contract.xunit.xml -
+1: ============================== 6 passed in 0.02s ===============================
+1: -- run_test.py: return code 0
+1: -- run_test.py: verify result file '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/gazebo_contract.xunit.xml'
+1/4 Test #1: gazebo_contract ..................   Passed    0.36 sec
+test 2
+    Start 2: terrain_model
+
+2: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_model.xunit.xml" "--package-name" "quadruped_gazebo" "--output-file" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/terrain_model.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_terrain_model.py" "-o" "cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/terrain_model/.cache" "--junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_model.xunit.xml" "--junit-prefix=quadruped_gazebo"
+2: Test timeout computed to be: 60
+2: -- run_test.py: invoking following command in '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo':
+2:  - /usr/bin/python3 -u -m pytest /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_terrain_model.py -o cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/terrain_model/.cache --junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_model.xunit.xml --junit-prefix=quadruped_gazebo
+2: ============================= test session starts ==============================
+2: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+2: cachedir: build/quadruped_gazebo/ament_cmake_pytest/terrain_model/.cache
+2: rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws
+2: plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+2: collected 4 items
+2: 
+2: ../../src/quadruped_gazebo/test/test_terrain_model.py ....               [100%]
+2: 
+2: - generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_model.xunit.xml -
+2: ============================== 4 passed in 0.01s ===============================
+2: -- run_test.py: return code 0
+2: -- run_test.py: verify result file '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_model.xunit.xml'
+2/4 Test #2: terrain_model ....................   Passed    0.37 sec
+test 3
+    Start 3: visualization
+
+3: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/visualization.xunit.xml" "--package-name" "quadruped_gazebo" "--output-file" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/visualization.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_visualization.py" "-o" "cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/visualization/.cache" "--junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/visualization.xunit.xml" "--junit-prefix=quadruped_gazebo"
+3: Test timeout computed to be: 60
+3: -- run_test.py: invoking following command in '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo':
+3:  - /usr/bin/python3 -u -m pytest /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_visualization.py -o cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/visualization/.cache --junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/visualization.xunit.xml --junit-prefix=quadruped_gazebo
+3: ============================= test session starts ==============================
+3: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+3: cachedir: build/quadruped_gazebo/ament_cmake_pytest/visualization/.cache
+3: rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws
+3: plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+3: collected 2 items
+3: 
+3: ../../src/quadruped_gazebo/test/test_visualization.py ..                 [100%]
+3: 
+3: - generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/visualization.xunit.xml -
+3: ============================== 2 passed in 0.01s ===============================
+3: -- run_test.py: return code 0
+3: -- run_test.py: verify result file '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/visualization.xunit.xml'
+3/4 Test #3: visualization ....................   Passed    0.36 sec
+test 4
+    Start 4: terrain_presets
+
+4: Test command: /usr/bin/python3 "-u" "/opt/ros/humble/share/ament_cmake_test/cmake/run_test.py" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_presets.xunit.xml" "--package-name" "quadruped_gazebo" "--output-file" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/terrain_presets.txt" "--command" "/usr/bin/python3" "-u" "-m" "pytest" "/home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_terrain_presets.py" "-o" "cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/terrain_presets/.cache" "--junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_presets.xunit.xml" "--junit-prefix=quadruped_gazebo"
+4: Test timeout computed to be: 60
+4: -- run_test.py: invoking following command in '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo':
+4:  - /usr/bin/python3 -u -m pytest /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_gazebo/test/test_terrain_presets.py -o cache_dir=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/ament_cmake_pytest/terrain_presets/.cache --junit-xml=/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_presets.xunit.xml --junit-prefix=quadruped_gazebo
+4: ============================= test session starts ==============================
+4: platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+4: cachedir: build/quadruped_gazebo/ament_cmake_pytest/terrain_presets/.cache
+4: rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws
+4: plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+4: collected 3 items
+4: 
+4: ../../src/quadruped_gazebo/test/test_terrain_presets.py ...              [100%]
+4: 
+4: - generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_presets.xunit.xml -
+4: ============================== 3 passed in 0.01s ===============================
+4: -- run_test.py: return code 0
+4: -- run_test.py: verify result file '/home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_gazebo/test_results/quadruped_gazebo/terrain_presets.xunit.xml'
+4/4 Test #4: terrain_presets ..................   Passed    0.35 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+pytest    =   1.43 sec*proc (4 tests)
+
+Total Test time (real) =   1.43 sec
+---
+Finished <<< quadruped_gazebo [1.50s]
+Starting >>> quadruped_tests
+--- output: quadruped_tests
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-6.2.5, py-1.10.0, pluggy-0.13.0
+cachedir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_tests/.pytest_cache
+rootdir: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/src/quadruped_tests
+plugins: launch-testing-ros-0.19.14, ament-copyright-0.12.15, ament-xmllint-0.12.15, ament-lint-0.12.15, ament-flake8-0.12.15, launch-testing-1.0.15, ament-pep257-0.12.15, cov-3.0.0, colcon-core-0.21.3
+collected 2 items
+
+test/test_reporting_and_scenarios.py ..                                  [100%]
+
+- generated xml file: /home/zack/worksuite/robotic/examples/quadruped_robot_ws/build/quadruped_tests/pytest.xml -
+============================== 2 passed in 0.37s ===============================
+---
+Finished <<< quadruped_tests [1.00s]
+
+Summary: 18 packages finished [7.45s]
+Summary: 122 tests, 0 errors, 0 failures, 0 skipped
+preflight passed: 18 packages and 127 scenarios available
+actuator_command_latency: PASS
+actuator_feedback_integrity: PASS
+actuator_overcurrent_protection: PASS
+actuator_soft_limit: PASS
+actuator_thermal_derate: PASS
+actuator_torque_calibration: PASS
+app_reconnect: PASS
+app_state_sync: PASS
+battery_low_warning: PASS
+battery_overcurrent_protection: PASS
+battery_undervoltage_protection: PASS
+can_bus_load: PASS
+can_current_noise: PASS
+can_error_monitor: PASS
+charging_interlock: PASS
+command_link_timeout: PASS
+command_timeout: PASS
+contact_accuracy_hard: PASS
+contact_accuracy_soft: PASS
+contact_false_negative_safe_stop: PASS
+contact_false_positive_safe_stop: PASS
+contact_slope_adaptation: PASS
+control_loop_jitter: PASS
+cross_slope_10: PASS
+emergency_stop: PASS
+encoder_repeatability: PASS
+encoder_stuck_safe_stop: PASS
+encoder_zero_consistency: PASS
+endurance_dynamic_aged_battery: PASS
+endurance_dynamic_cold_battery: PASS
+endurance_dynamic_flat_trot: PASS
+endurance_dynamic_high_load: PASS
+endurance_dynamic_slope: PASS
+endurance_dynamic_standard_walk: PASS
+endurance_dynamic_standby: PASS
+estimator_jump_rejection: PASS
+estimator_latency_guard: PASS
+estimator_nan_safe_stop: PASS
+estimator_static_drift: PASS
+explicit_estop_recovery: PASS
+fall_detection: PASS
+foothold_gap_avoidance: PASS
+friction_cone_margin: PASS
+gait_switch: PASS
+ground_force_balance: PASS
+high_load_endurance: PASS
+host_interface_latency: PASS
+host_realtime_latency: PASS
+illegal_transition: PASS
+imu_dropout: PASS
+imu_freeze_detect: PASS
+imu_noise_degradation: PASS
+imu_outlier_rejection: PASS
+imu_resonance_monitor: PASS
+imu_saturation_guard: PASS
+imu_static_bias: PASS
+imu_temperature_drift: PASS
+imu_timing_jitter: PASS
+indicator_mapping: PASS
+interface_concurrency: PASS
+joint_bus_disconnect: PASS
+lateral_push_recovery: PASS
+lie_down_transition: PASS
+log_traceability: PASS
+long_running_stability: PASS
+low_friction_safe_fail: PASS
+main_process_crash: PASS
+malformed_input_rejection: PASS
+mode_switch_smooth: PASS
+motion_safety_gate: PASS
+mpc_failure_fallback: PASS
+mpc_timing: PASS
+multisource_time_sync: PASS
+nonfinite_command: PASS
+overspeed_command_clamp: PASS
+payload_traverse: PASS
+perception_dark_surface: PASS
+perception_flat_accuracy: PASS
+perception_low_light_degrade: PASS
+perception_map_refresh: PASS
+perception_occlusion_degrade: PASS
+perception_reflective_surface: PASS
+perception_stale_safe_stop: PASS
+perception_step_edge: PASS
+perception_strong_light: PASS
+perception_time_sync: PASS
+perception_transparent_reject: PASS
+quaternion_norm: PASS
+remote_command_mapping: PASS
+remote_control_latency: PASS
+remote_control_link_timeout: PASS
+remote_emergency_stop: PASS
+resource_leak_detection: PASS
+reverse_walk: PASS
+rl_action_clamp: PASS
+slope_down_15: PASS
+slope_up_15: PASS
+soc_accuracy: PASS
+soft_ground_walk: PASS
+speed_step_response: PASS
+speed_tracking: PASS
+stairs_down_standard: PASS
+stairs_up_standard: PASS
+stand_accuracy: PASS
+standard_endurance: PASS
+standby_endurance: PASS
+startup_self_test: PASS
+state_transition: PASS
+step_boundary_safe_fail: PASS
+storage_full_graceful: PASS
+terrain_entry_low_friction: PASS
+terrain_entry_slope: PASS
+terrain_entry_soft_ground: PASS
+terrain_entry_stairs: PASS
+terrain_flat_trot: PASS
+terrain_flat_walk: PASS
+torque_saturation_budget: PASS
+torque_tracking: PASS
+trot_pattern: PASS
+turn_left: PASS
+turn_stride_left: PASS
+turn_stride_right: PASS
+version_regression: PASS
+walk_forward: PASS
+walk_support_duty: PASS
+watchdog_no_false_trigger: PASS
+watchdog_overrun: PASS

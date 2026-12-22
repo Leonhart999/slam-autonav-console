@@ -1,0 +1,17 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from warehouse_robot_interfaces/srv/ResetSafety.srv
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module srv {
+    struct ResetSafety_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    struct ResetSafety_Response {
+      boolean success;
+
+      string message;
+    };
+  };
+};

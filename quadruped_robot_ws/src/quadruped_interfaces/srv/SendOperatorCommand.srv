@@ -1,0 +1,10 @@
+string source
+string command
+float64 linear_x
+float64 angular_z
+---
+bool accepted
+int32 error_code
+string message
+uint64 sequence
+string mapped_target

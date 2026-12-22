@@ -1,0 +1,5 @@
+{
+  "endpoint": "https://your-server.example/api/inspection/photos",
+  "token_env": "FANMAO_UPLOAD_TOKEN",
+  "allow_http": false
+}

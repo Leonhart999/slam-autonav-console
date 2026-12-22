@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "software_version": "0.2.0",
+  "scenario": "fall_detection",
+  "source_case_id": "TC-STAB-008",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "estimation_state": "UNSTABLE",
+    "safety_mode": "SAFE_STOP",
+    "stop_latched": true
+  }
+}

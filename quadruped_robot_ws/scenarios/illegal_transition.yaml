@@ -1,0 +1,9 @@
+schema_version: 1
+name: illegal_transition
+source_case_id: TC-BOOT-005
+description: IDLE 直接进入 WALK 必须拒绝
+kind: state
+transitions: [WALK]
+expected:
+  final_state: IDLE
+  rejected_transition_count: 1

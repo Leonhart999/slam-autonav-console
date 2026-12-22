@@ -1,0 +1,29 @@
+scenario:
+  id: obstacle_stop_and_resume
+  description: 前向障碍触发近障停车，障碍清除后继续原任务。
+  initial_battery: 1.0
+  timeout_sec: 300.0
+  goal:
+    lawn_id: sensor_safety_lawn
+    target_coverage_ratio: 0.60
+    cutting_width: 0.35
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 1.0
+      type: set_obstacle
+      value: true
+    - at_sec: 3.0
+      type: set_obstacle
+      value: false
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.60
+    minimum_return_count: 0
+    required_voice_events:
+      - mission_started
+      - obstacle_stop
+      - obstacle_cleared
+      - mission_completed

@@ -1,0 +1,6 @@
+# Supported commands: pause, resume, replan, skip.
+string command
+---
+bool success
+string state
+string message

@@ -1,0 +1,37 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from warehouse_robot_interfaces/msg/TrainingStatus.msg
+// generated code does not contain a copyright notice
+
+#include "builtin_interfaces/msg/Time.idl"
+
+module warehouse_robot_interfaces {
+  module msg {
+    module TrainingStatus_Constants {
+      const uint8 STATE_IDLE = 0;
+      const uint8 STATE_PREPARING = 1;
+      const uint8 STATE_RUNNING = 2;
+      const uint8 STATE_EVALUATING = 3;
+      const uint8 STATE_PASSED = 4;
+      const uint8 STATE_FAILED = 5;
+    };
+    struct TrainingStatus {
+      string experiment_id;
+
+      string experiment_name;
+
+      uint8 state;
+
+      string state_label;
+
+      string current_step;
+
+      float progress;
+
+      float score;
+
+      string result_path;
+
+      builtin_interfaces::msg::Time stamp;
+    };
+  };
+};

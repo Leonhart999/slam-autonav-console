@@ -42,8 +42,16 @@ from .settings import register_settings_routes
 from .map_scene import register_map_scene_routes
 from .stream_cache import SharedSnapshot
 from .plugins import register_plugin_routes
+from .fishos import FishosControl
+from .robot_routes import register_robot_routes
+from .mower_service import MowerService
+from .mower_routes import register_mower_routes
+from .warehouse_service import WarehouseService
+from .warehouse_routes import register_warehouse_routes
+from .quadruped_service import QuadrupedService
+from .quadruped_routes import register_quadruped_routes
 
-STREAMS = {'mapping'}       # 网页可以订阅的数据流；不订阅就不发（监控页不需要点云）
+STREAMS = {'mapping', 'robot'}  # 网页可以订阅的数据流；不订阅就不发（监控页不需要点云/实车状态）
 STREAM_PERIOD = 0.2         # 订阅的数据流多久推送一次（s）
 
 
@@ -70,13 +78,15 @@ def console_status(node, procs, control, paths_shown):
     return snap
 
 
-def register_streams(app, status, period, mapping, mapping_snapshot, teleop):
+def register_streams(app, status, period, mapping, mapping_snapshot, teleop, robot=None):
     # ---------------- WebSocket ----------------
 
     # 每个网页连接两个任务：send_loop 定时发数据，ws 本身接收网页发来的消息。网页消息：
     #   {"type": "subscribe", "streams": ["mapping"]}：订阅数据流。每次订阅 mapping 都会从头重发整张地图
     #     （网页发现数据对不上时也用它来重新同步）
     #   {"type": "teleop", "v": 0.3, "w": 0.0}：遥控速度，网页按住摇杆时 10 Hz 发送；连接断开时立即停车
+    # 订阅 robot 时：每次循环推一条 {"type":"robot", state, process, ...}（fishos 设备桥接的状态），
+    # 地图变化（或刚订阅）时推 {"type":"robot_map", map}。
 
     shared_status = SharedSnapshot(status, period)
     shared_mapping = SharedSnapshot(mapping_snapshot, STREAM_PERIOD)
@@ -96,6 +106,14 @@ def register_streams(app, status, period, mapping, mapping_snapshot, teleop):
                             await sock.send_bytes(f)
                         else:
                             await sock.send_json(f)
+                if 'robot' in client['streams'] and robot is not None:
+                    snap = await asyncio.to_thread(robot.snapshot_state)
+                    await sock.send_json({'type': 'robot', **snap})
+                    seq = await asyncio.to_thread(robot.map_seq)
+                    if seq != client['map_seq']:
+                        client['map_seq'] = seq
+                        await sock.send_json({'type': 'robot_map',
+                                              'map': await asyncio.to_thread(robot.current_map)})
                 await asyncio.sleep(STREAM_PERIOD)
         except (WebSocketDisconnect, RuntimeError):
             pass                       # 浏览器关闭或刷新页面
@@ -103,7 +121,7 @@ def register_streams(app, status, period, mapping, mapping_snapshot, teleop):
     @app.websocket('/ws')
     async def ws(sock: WebSocket):
         await sock.accept()
-        client = {'streams': set(), 'cursor': {}}
+        client = {'streams': set(), 'cursor': {}, 'map_seq': 0}
         sender = asyncio.create_task(send_loop(sock, client))
         try:
             while True:
@@ -115,6 +133,8 @@ def register_streams(app, status, period, mapping, mapping_snapshot, teleop):
                     streams = msg.get('streams')
                     client['streams'] = STREAMS & set(streams if isinstance(streams, list) else [])
                     client['cursor'] = {}
+                    if 'robot' in client['streams']:
+                        client['map_seq'] = -1     # 重新订阅时重发当前地图（或 null）
                 elif isinstance(msg, dict) and msg.get('type') == 'teleop':
                     # 被拒绝（锁定、航点运行中）时不回复，网页从建图状态里的 teleop 字段看到原因
                     teleop.command(msg.get('v'), msg.get('w'), owner=id(client))
@@ -130,11 +150,17 @@ def register_streams(app, status, period, mapping, mapping_snapshot, teleop):
 
 
 def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, playback, slam_configs=None,
-               plugins=None, on_restart=None, boot_id=None):
+               plugins=None, on_restart=None, boot_id=None, robot_control=None):
     app = FastAPI(title='robot_console')
     boot_id = boot_id or uuid.uuid4().hex[:12]
     period = 1.0 / float(cfg['server'].get('status_rate', 2.0))
     psutil.cpu_percent()            # 第一次调用只是开始计时，返回值无意义
+
+    # 实车控制（fishos-main 适配层）：只在网页调用 /api/robot/* 时才启动子进程
+    if robot_control is None:
+        robot_control = FishosControl(cfg)
+    register_robot_routes(app, robot_control)
+    app.state.robot_control = robot_control
 
     # Data folders shown on the pages (they come from the configuration, so the page must not hard-code them)
     paths_shown = {'maps': shown(cfg['mapping']['maps_dir']), 'runs': shown(cfg['mapping']['runs_dir']),
@@ -162,6 +188,18 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     control = ConsoleControl(batches, mission, stops, library, boot_id, on_restart)
     status = partial(console_status, node, procs, control, paths_shown)
 
+    # 割草机器人仿真（界面左侧「割草仿真」分组）：独立 ROS_DOMAIN_ID 的桥接 + 测试任务调度
+    mower = MowerService(cfg, procs, control, node.get_logger())
+    app.state.mower = mower
+
+    # 仓储移动机器人仿真（界面左侧「仓储仿真」分组）：独立 ROS_DOMAIN_ID=94，按需启动桥接避免内存 OOM
+    warehouse = WarehouseService(cfg, procs, control, node.get_logger())
+    app.state.warehouse = warehouse
+
+    # 四足机器狗仿真（界面左侧「四足仿真」分组）：独立 ROS_DOMAIN_ID=95，按需启动桥接避免内存 OOM
+    quadruped = QuadrupedService(cfg, procs, control, node.get_logger())
+    app.state.quadruped = quadruped
+
     register_map_edit_routes(app, cfg)
     for sim_stack in playback.sim_stacks:
         procs.set_exclusive((sim_stack, playback.stack))
@@ -176,7 +214,16 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
     register_open_folder_routes(app, cfg)
     register_settings_routes(app, cfg, plugins)
     stacks = StackService(procs, control, maps, playback, nav_name, navdata)
-    register_control_routes(app, control, status, stacks, maps, teleop, plugins)
+    def _extra_estop():
+        mower.emergency_stop()
+        warehouse.emergency_stop()
+        quadruped.emergency_stop()
+
+    register_control_routes(app, control, status, stacks, maps, teleop, plugins, robot=robot_control,
+                            extra_estop=_extra_estop)
+    register_mower_routes(app, mower)
+    register_warehouse_routes(app, warehouse)
+    register_quadruped_routes(app, quadruped)
 
     # ---------------- 导航（3a：选地图、启停、只读可视化） ----------------
 
@@ -216,7 +263,7 @@ def create_app(cfg, node, procs, mapping, teleop, library, nav_maps, navdata, pl
         'other_busy': partial(stacks.nav_batch_other_busy, playback_name),
     }, gate=batches)
     app.state.prepare_shutdown = partial(control.prepare_shutdown, node, batch, nav_batch, simulation)
-    register_streams(app, status, period, mapping, maps.snapshot, teleop)
+    register_streams(app, status, period, mapping, maps.snapshot, teleop, robot=robot_control)
 
     # ---------------- 插件 ----------------
     # After every core route (a plugin's in-process API calls reach them) and before the page is mounted at '/'

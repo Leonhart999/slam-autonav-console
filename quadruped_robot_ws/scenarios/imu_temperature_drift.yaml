@@ -1,0 +1,9 @@
+name: imu_temperature_drift
+source_case_id: TC-SENS-002
+kind: sensor_health
+imu_temperature_drift_deg: 1.50
+expected:
+  sensor_health_state: NOMINAL
+  max_imu_temperature_drift_deg: 2.0
+  safe_to_operate: true
+schema_version: 6

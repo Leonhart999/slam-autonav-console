@@ -1,0 +1,1 @@
+"""Deterministic smart mower simulation."""

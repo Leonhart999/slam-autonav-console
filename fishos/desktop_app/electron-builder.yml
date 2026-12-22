@@ -1,0 +1,107 @@
+appId: cn.fanmao.desktop
+productName: fanmao_bot
+asar: true
+npmRebuild: false
+beforePack: build/prepare-icons.mjs
+directories:
+  output: dist
+files:
+  - out/**/*
+  - package.json
+  - '!node_modules/**/*'
+extraResources:
+  - from: ../robot_ws/src
+    to: runtime/robot_ws/src
+    filter:
+      - '**/*'
+      - '!**/__pycache__/**'
+      - '!**/*.egg-info/**'
+      - '!**/test/**'
+      - '!**/tests/**'
+  - from: ../tools
+    to: runtime/tools
+    filter:
+      - '**/*'
+      - '!**/__pycache__/**'
+      - '!**/*.pyc'
+  - from: ../dependencies
+    to: runtime/dependencies
+  - from: ros
+    to: runtime/desktop_app/ros
+    filter:
+      - '**/*'
+  - from: ../scripts
+    to: runtime/scripts
+    filter:
+      - '**/*'
+      - '!**/__pycache__/**'
+  - from: ../config
+    to: runtime/config
+  - from: ../vendor
+    to: runtime/vendor
+  - from: ../docs
+    to: runtime/docs
+  - from: README.md
+    to: runtime/desktop_app/README.md
+  - from: docs-auto-inspection.md
+    to: runtime/desktop_app/docs-auto-inspection.md
+  - from: releases
+    to: releases
+    filter:
+      - '*.md'
+linux:
+  target:
+    - target: deb
+      arch:
+        - x64
+  executableName: fanmao
+  syncDesktopName: true
+  icon: build/icons
+  category: Utility
+  desktop:
+    entry:
+      Name: fanmao_bot
+      Comment: 设备遥控、SLAM 建图、区域管理与导航任务
+      StartupWMClass: fanmao
+deb:
+  afterInstall: build/after-install.tpl
+  afterRemove: build/after-remove.tpl
+  packageName: fanmao-desktop
+  maintainer: fanmao
+  artifactName: fanmao-desktop_${version}_amd64.${ext}
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - libasound2
+    - libatk1.0-0
+    - libatk-bridge2.0-0
+    - libatspi2.0-0
+    - libdrm2
+    - libgbm1
+    - libx11-6
+    - libxcb1
+    - libxext6
+    - libxfixes3
+    - libxrandr2
+    - libxcomposite1
+    - libxdamage1
+    - libcups2
+    - libpango-1.0-0
+    - libcairo2
+    - xdg-utils
+    - xterm
+    - sudo
+    - bash
+    - python3
+    - python3-venv
+    - python3-yaml
+    - python3-pil
+    - ffmpeg
+    - build-essential
+    - cmake
+    - util-linux
+    - iproute2
+    - procps

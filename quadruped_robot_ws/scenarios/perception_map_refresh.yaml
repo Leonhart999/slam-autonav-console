@@ -1,0 +1,10 @@
+name: perception_map_refresh
+source_case_id: TC-PERC-003
+kind: perception
+terrain_profile: cleared_obstacle
+expected:
+  perception_state: NOMINAL
+  terrain_class: FLAT
+  max_map_clear_delay_s: 2.0
+  max_height_error_m: 0.02
+  all_footholds_safe: true

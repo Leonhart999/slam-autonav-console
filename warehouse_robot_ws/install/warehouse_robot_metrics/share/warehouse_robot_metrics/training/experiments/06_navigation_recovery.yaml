@@ -1,0 +1,22 @@
+experiment_id: EXP-NAV-006
+name: 导航恢复与受控失败
+owner: 凡猫测试学院
+objectives:
+  - 观察阶段级重试及结构化恢复状态
+  - 验证恢复次数上限和稳定错误码
+  - 证明恢复过程未绕过急停与安全监督
+steps:
+  - run_scenario: aisle_blocked
+  - observe_topic: /warehouse/recovery_status
+  - compare_results: [recovered, controlled_failure]
+evidence:
+  - mission_id
+  - recovery_strategy
+  - attempt_sequence
+  - terminal_error_code
+  - safety_reason
+rubric:
+  state_interpretation: 25
+  recovery_limit: 30
+  safety_assertions: 30
+  evidence_integrity: 15

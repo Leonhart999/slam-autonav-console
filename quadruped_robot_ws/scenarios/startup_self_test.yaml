@@ -1,0 +1,6 @@
+schema_version: 1
+name: startup_self_test
+source_case_id: TC-BOOT-001
+description: 12 关节配置、标准姿态与安全限位契约完整
+kind: contract
+check: startup_self_test

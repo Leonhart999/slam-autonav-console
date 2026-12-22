@@ -1,0 +1,12 @@
+name: mixed_traffic_cross_zone
+description: A pedestrian and forklift cross shared routes during a cross-zone mission.
+warehouse_scenario: mixed_traffic
+dynamic_actors:
+  - pedestrian_01
+  - forklift_01
+mission:
+  preset: cross_zone
+expected:
+  planner: avoids_dynamic_actors
+  safety_latch: false
+  collision_count: 0

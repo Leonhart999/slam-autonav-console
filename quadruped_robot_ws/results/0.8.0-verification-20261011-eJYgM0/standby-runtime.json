@@ -1,0 +1,232 @@
+{
+  "profile": "standby",
+  "requested_seconds": 120,
+  "reset_response": "waiting for service to become available...\nrequester: making request: std_srvs.srv.Trigger_Request()\n\nresponse:\nstd_srvs.srv.Trigger_Response(success=True, message='endurance integrator reset')\n\n",
+  "before": {
+    "power": {
+      "header": {
+        "stamp": {
+          "sec": 5,
+          "nanosec": 700000000
+        },
+        "frame_id": ""
+      },
+      "state": 0,
+      "state_name": "NORMAL",
+      "soc_percent": 99.8447587152215,
+      "reference_soc_percent": 99.8447587152215,
+      "soc_error_percent": 0.0,
+      "voltage_v": 47.88811367794235,
+      "current_a": 1.243337740942163,
+      "temperature_c": 25.000276755592644,
+      "power_w": 50.80623865478276,
+      "estimated_runtime_minutes": 589.561998834305,
+      "estimated_range_km": 2.400369682542924,
+      "speed_limit_ratio": 1.0,
+      "return_home_required": false,
+      "charging": false,
+      "safe_to_operate": true,
+      "reason": "power metrics within 0.8.0 limits"
+    },
+    "safety": {
+      "header": {
+        "stamp": {
+          "sec": 5,
+          "nanosec": 700000000
+        },
+        "frame_id": ""
+      },
+      "mode": 1,
+      "mode_name": "WARNING",
+      "command_enabled": true,
+      "stop_latched": false,
+      "rejected_command_count": 0,
+      "reason": "reduced stability margin"
+    },
+    "estimation": {
+      "header": {
+        "stamp": {
+          "sec": 5,
+          "nanosec": 700000000
+        },
+        "frame_id": ""
+      },
+      "state": 1,
+      "state_name": "WARNING",
+      "roll_deg": -0.014962941362888263,
+      "pitch_deg": -13.019858640526513,
+      "contact_count": 4,
+      "reason": "reduced stability margin"
+    },
+    "energy": {
+      "header": {
+        "stamp": {
+          "sec": 5,
+          "nanosec": 700000000
+        },
+        "frame_id": ""
+      },
+      "dynamic_mode": true,
+      "estimation_source": "joint_velocity_proxy",
+      "instantaneous_power_w": 59.54109907831385,
+      "average_power_w": 50.80623865478276,
+      "peak_power_w": 59.54109907831385,
+      "consumed_energy_wh": 0.7762064238925145,
+      "usable_capacity_wh": 500.0,
+      "equivalent_runtime_minutes": 0.9166666666666669,
+      "actual_runtime_minutes": 0.018333333333333333,
+      "equivalent_distance_m": 3.3643217215236687,
+      "actual_distance_m": 0.03445533705588515,
+      "energy_per_km_wh": 230.717062202059,
+      "projected_runtime_minutes": 589.561998834305,
+      "projected_range_km": 2.163792260577997,
+      "state_of_health": 1.0,
+      "time_scale": 50.0
+    },
+    "robot": {
+      "header": {
+        "stamp": {
+          "sec": 5,
+          "nanosec": 800000000
+        },
+        "frame_id": ""
+      },
+      "state_name": "STAND",
+      "gait_name": "NONE",
+      "command_active": false,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "error_code": 0,
+      "detail": "0.8.0 startup self-test passed; initial_state=STAND; contacts=4; power_speed_limit=1.00"
+    },
+    "markers": {
+      "count": 3,
+      "text": [
+        "SOC 99.9% | 48 W\n218.9 Wh/km | remain 593.5 min"
+      ]
+    }
+  },
+  "command": [
+    "ros2",
+    "run",
+    "quadruped_power",
+    "endurance_mission",
+    "--gait",
+    "STAND",
+    "--speed",
+    "0.0",
+    "--actual-seconds",
+    "120"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 122.99578286000178,
+  "after": {
+    "power": {
+      "header": {
+        "stamp": {
+          "sec": 127,
+          "nanosec": 900000000
+        },
+        "frame_id": ""
+      },
+      "state": 0,
+      "state_name": "NORMAL",
+      "soc_percent": 83.97309308954762,
+      "reference_soc_percent": 83.97309308954762,
+      "soc_error_percent": 0.0,
+      "voltage_v": 46.634473845149486,
+      "current_a": 1.04217002517899,
+      "temperature_c": 25.024016886341943,
+      "power_w": 46.793888789642295,
+      "estimated_runtime_minutes": 538.3593579946373,
+      "estimated_range_km": 2.3128016402285763,
+      "speed_limit_ratio": 1.0,
+      "return_home_required": false,
+      "charging": false,
+      "safe_to_operate": true,
+      "reason": "power metrics within 0.8.0 limits"
+    },
+    "safety": {
+      "header": {
+        "stamp": {
+          "sec": 127,
+          "nanosec": 800000000
+        },
+        "frame_id": ""
+      },
+      "mode": 1,
+      "mode_name": "WARNING",
+      "command_enabled": true,
+      "stop_latched": false,
+      "rejected_command_count": 0,
+      "reason": "reduced stability margin"
+    },
+    "estimation": {
+      "header": {
+        "stamp": {
+          "sec": 127,
+          "nanosec": 800000000
+        },
+        "frame_id": ""
+      },
+      "state": 1,
+      "state_name": "WARNING",
+      "roll_deg": -0.03928102419859319,
+      "pitch_deg": -19.198295777754385,
+      "contact_count": 4,
+      "reason": "reduced stability margin"
+    },
+    "energy": {
+      "header": {
+        "stamp": {
+          "sec": 127,
+          "nanosec": 800000000
+        },
+        "frame_id": ""
+      },
+      "dynamic_mode": true,
+      "estimation_source": "joint_velocity_proxy",
+      "instantaneous_power_w": 49.86845777106778,
+      "average_power_w": 46.79242193737624,
+      "peak_power_w": 61.777686054442704,
+      "consumed_energy_wh": 80.06703309284326,
+      "usable_capacity_wh": 500.0,
+      "equivalent_runtime_minutes": 102.66666666666599,
+      "actual_runtime_minutes": 2.0533333333333332,
+      "equivalent_distance_m": 338.28370025455723,
+      "actual_distance_m": 3.556477752396077,
+      "energy_per_km_wh": 236.68605088744482,
+      "projected_runtime_minutes": 538.4627888710264,
+      "projected_range_km": 1.774219331188446,
+      "state_of_health": 1.0,
+      "time_scale": 50.0
+    },
+    "robot": {
+      "header": {
+        "stamp": {
+          "sec": 127,
+          "nanosec": 800000000
+        },
+        "frame_id": ""
+      },
+      "state_name": "STAND",
+      "gait_name": "NONE",
+      "command_active": false,
+      "linear_x": 0.0,
+      "angular_z": 0.0,
+      "error_code": 0,
+      "detail": "idempotent command; contacts=4; power_speed_limit=1.00"
+    },
+    "markers": {
+      "count": 3,
+      "text": [
+        "SOC 84.0% | 44 W\n236.8 Wh/km | remain 538.6 min"
+      ]
+    }
+  },
+  "samples": 1221,
+  "energy_monotonic": true,
+  "soc_monotonic": true,
+  "power_finite": true,
+  "mission_pass": true
+}

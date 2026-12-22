@@ -1,0 +1,29 @@
+warehouse_simulation:
+  ros__parameters:
+    update_rate_hz: 20.0
+    scan_rate_hz: 10.0
+    battery_drain_per_sec: 0.0002
+    initial_x: 0.0
+    initial_y: 0.0
+    initial_yaw: 0.0
+    dynamic_obstacle_enabled: false
+    scenario_name: normal_operation
+    static_map_obstacles_enabled: true
+    occupied_threshold: 50
+
+safety_supervisor:
+  ros__parameters:
+    max_linear_speed: 0.6
+    max_angular_speed: 1.5
+    command_timeout_sec: 0.5
+    publish_rate_hz: 20.0
+
+warehouse_mission:
+  ros__parameters:
+    max_linear_speed: 0.5
+    max_angular_speed: 1.2
+    distance_tolerance: 0.08
+    yaw_tolerance: 0.08
+    waypoint_timeout_sec: 45.0
+    low_battery_threshold: 0.15
+    critical_battery_threshold: 0.05

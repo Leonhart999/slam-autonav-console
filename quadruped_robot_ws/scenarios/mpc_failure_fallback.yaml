@@ -1,0 +1,9 @@
+name: mpc_failure_fallback
+source_case_id: TC-CTRL-004/FI-016
+kind: control_performance
+mpc_feasible: false
+expected:
+  control_state: FALLBACK
+  mpc_fallback: true
+  safe_to_execute: true
+schema_version: 3

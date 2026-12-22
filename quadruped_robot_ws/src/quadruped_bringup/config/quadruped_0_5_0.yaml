@@ -1,0 +1,59 @@
+quadruped_sil:
+  ros__parameters:
+    update_rate: 50.0
+    joint_response_rate: 10.0
+    motion_command_timeout: 0.30
+
+quadruped_control_node:
+  ros__parameters:
+    command_rate: 50.0
+    step_frequency: 1.5
+
+quadruped_control_diagnostics:
+  ros__parameters:
+    publish_rate: 20.0
+
+quadruped_actuator:
+  ros__parameters:
+    publish_rate: 20.0
+
+quadruped_power:
+  ros__parameters:
+    publish_rate: 10.0
+
+quadruped_communication:
+  ros__parameters:
+    publish_rate: 10.0
+
+quadruped_estimator:
+  ros__parameters:
+    warning_deg: 8.0
+    unstable_deg: 15.0
+    fallen_deg: 35.0
+    stale_seconds: 0.50
+
+quadruped_perception:
+  ros__parameters:
+    publish_rate: 10.0
+    freshness_timeout_seconds: 0.30
+    terrain_profile: flat
+    step_height_m: 0.12
+    obstacle_x_m: 0.55
+    light_lux: 500.0
+    reflectivity: 0.50
+    occlusion_ratio: 0.0
+    sync_error_ms: 2.0
+
+quadruped_safety_node:
+  ros__parameters:
+    startup_grace_seconds: 8.0
+    transition_grace_seconds: 5.0
+    unstable_debounce_seconds: 0.5
+
+quadruped_gazebo_command_bridge:
+  ros__parameters:
+    trajectory_duration: 0.25
+
+quadruped_gazebo_contact_bridge:
+  ros__parameters:
+    contact_timeout: 0.12

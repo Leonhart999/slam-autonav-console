@@ -1,0 +1,14 @@
+builtin_interfaces/Time stamp
+string state
+string source
+float32 front_distance
+float32 rear_distance
+float32 left_distance
+float32 right_distance
+float32 speed_limit
+bool lidar_fresh
+bool ultrasonic_front_fresh
+bool ultrasonic_left_fresh
+bool ultrasonic_right_fresh
+bool ultrasonic_rear_fresh
+string reason

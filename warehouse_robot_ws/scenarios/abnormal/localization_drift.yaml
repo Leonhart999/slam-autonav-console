@@ -1,0 +1,13 @@
+name: abnormal_localization_drift
+description: 定位持续漂移异常：注入 0.08 m/s 累积里程计漂移，验证 AMCL 定位健康告警与安全保护。
+warehouse_scenario: normal_operation
+mission:
+  preset: cross_zone
+fault:
+  fault_type: localization_drift
+  value: 0.08
+  duration_sec: 12.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

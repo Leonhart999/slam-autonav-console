@@ -1,0 +1,9 @@
+schema_version: 1
+name: gait_switch
+source_case_id: TC-GAIT-004
+description: Walk 与 Trot 可经允许迁移平滑切换
+kind: state
+transitions: [STAND, WALK, TROT, STAND]
+expected:
+  final_state: STAND
+  rejected_transition_count: 0

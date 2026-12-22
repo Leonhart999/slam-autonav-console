@@ -2,6 +2,43 @@
 
 All notable changes to this project are documented here.
 
+## [0.9.1] - 2026-12-21
+
+### Added
+
+- Warehouse simulation 3D live digital twin (`WarehouseMapCanvas`): epoxy floor with aisle markings, perimeter walls,
+  6 pallet-racking groups, 5 work stations, 3D AMR/forklift/pedestrian models, LiDAR scan rays and points, global/local
+  paths, trajectory, odometry drift ghost and scenario hazard barriers.
+- Camera modes **Follow / Free / Top** with layer toggles (Scan / Path / Trail / Odom / Grid), zoom, reset view and
+  expand/restore panel; the same toolbar is available on the warehouse overview, mission and fault injection pages.
+
+### Changed
+
+- Version bumped to 0.9.1 (`robot_console`, web, desktop, `robot_console/package.xml`).
+
+## [0.8.0] - 2026-12-20
+
+### Added
+
+- Merged the lawn mower ROS 2 simulation workspace (`lawn_mower_ws`, v0.5.0) into the project and added a numbered **割草仿真** group to the console sidebar with eight pages:
+  `01 割草仿真` (SIL start/stop and live status), `02 割草任务` (coverage planning, mission control, 2D lawn preview),
+  `03 场景库` (scenario library and evidence), `04 故障注入`, `05 可靠性测试`, `06 压力测试`,
+  `07 性能测试` and `08 异常场景仿真`.
+- Backend mower service (`robot_console/mower_service.py`, `mower_routes.py`, `mower_ros.py`): isolated ROS domain (93),
+  ProcessManager-managed `mower_sil` stack (`stacks.yaml`), live status aggregation, mission Action/Service control,
+  timed fault windows with auto recovery, audit log, persisted test jobs and evidence download.
+- Fault injection: sensor stream switches, dynamic obstacles, safety interlocks with confirmation, localization drift/jump
+  and perception blindness/phantom obstacles; reliability runs (pass rate, duration distribution, failure streaks),
+  stress tests (obstacle storm, sensor storm, mission cycle, mixed) and performance tests (mission KPIs, resources, topic rates).
+- Mower workspace v0.5.0: localization fault service `/mower/faults/set_localization`, perception fault service
+  `/mower/faults/set_perception`, `/mower/ground_truth`, `/mower/contact`, `scenarios/abnormal/` abnormal scenario library,
+  and new scenario events (`set_localization_fault`, `set_perception_fault`, `set_rtk`, `set_estop`, `set_bumper`, `set_tilted`, `reset_safety`).
+- Desktop package bundles `lawn_mower_ws` runtime (`resources/runtime/lawn_mower_ws`) and sources its overlay in the backend launcher.
+
+### Changed
+
+- Version bumped to 0.8.0 (`robot_console`, web, desktop, `sim_robot`, `lidar_nav`).
+
 ## [0.7.0] - 2026-12-13
 
 ### Added

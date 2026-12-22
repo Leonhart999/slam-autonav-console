@@ -1,0 +1,5 @@
+string output_dir
+---
+bool success
+string report_path
+string message

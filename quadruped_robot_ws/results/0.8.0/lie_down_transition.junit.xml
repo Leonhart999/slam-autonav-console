@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="quadruped_0_3_0" tests="1" failures="0"><testcase classname="quadruped.scenario" name="lie_down_transition" /></testsuite>

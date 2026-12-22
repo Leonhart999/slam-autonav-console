@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+/.venv/
+/build/
+/build-xrce/
+/install/
+/log/
+/logs/
+/fishbot_ws/
+*.bak.*
+/robot_ws/build/
+/robot_ws/install/
+/robot_ws/log/
+*.egg-info/

@@ -1,0 +1,10 @@
+name: perception_stale_safe_stop
+source_case_id: FI-011
+kind: perception
+terrain_profile: step
+map_age_seconds: 0.31
+freshness_timeout_seconds: 0.30
+expected:
+  perception_state: STALE
+  safe_to_traverse: false
+  all_footholds_safe: false

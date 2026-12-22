@@ -1,0 +1,5 @@
+string node_name
+float64 process_cpu_sec
+float64 resident_memory_mib
+float64 publish_frequency_hz
+builtin_interfaces/Time stamp

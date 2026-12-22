@@ -1,0 +1,10 @@
+name: soc_accuracy
+source_case_id: TC-PWR-004
+kind: power
+soc_percent: 52.0
+reference_soc_percent: 50.0
+expected:
+  power_state: NORMAL
+  max_soc_error_percent: 5.0
+  safe_to_operate: true
+schema_version: 4

@@ -1,0 +1,19 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from warehouse_robot_interfaces/srv/SetScenario.srv
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module srv {
+    struct SetScenario_Request {
+      string scenario_name;
+    };
+    struct SetScenario_Response {
+      boolean success;
+
+      string active_scenario;
+
+      string message;
+    };
+  };
+};

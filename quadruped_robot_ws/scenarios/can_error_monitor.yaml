@@ -1,0 +1,10 @@
+name: can_error_monitor
+source_case_id: TC-COMM-002
+kind: communication
+can_error_count_growth: 0
+can_bus_off_count: 0
+expected:
+  communication_state: HEALTHY
+  max_can_error_count_growth: 0
+  safe_to_operate: true
+schema_version: 4

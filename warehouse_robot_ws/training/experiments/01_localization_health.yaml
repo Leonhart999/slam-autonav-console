@@ -1,0 +1,19 @@
+experiment_id: EXP-LOC-001
+name: AMCL 定位健康与重定位
+owner: 凡猫测试学院
+objectives:
+  - 识别 map、odom、base_link 的 TF 关系
+  - 观察定位协方差与数据新鲜度
+  - 执行重定位并验证任务门禁
+steps:
+  - launch: warehouse_robot_bringup warehouse_nav2.launch.py rviz:=true panel:=true
+  - observe_topic: /warehouse/localization_status
+  - call_service: /warehouse/localization/reset
+evidence:
+  - localization_state_before
+  - localization_state_after
+  - map_id
+rubric:
+  health_interpretation: 35
+  reset_operation: 30
+  evidence_integrity: 35

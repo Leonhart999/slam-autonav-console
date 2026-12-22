@@ -1,0 +1,8 @@
+node_modules/
+out/
+dist/
+build/icons/
+*.log
+.env
+.env.*
+!.env.example

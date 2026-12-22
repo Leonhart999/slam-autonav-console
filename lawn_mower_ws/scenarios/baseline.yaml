@@ -1,0 +1,29 @@
+scenario:
+  id: baseline
+  description: 兼容 0.1.0 资产的快速自主割草冒烟场景。
+  lawn: ../lawns/simple_lawn.yaml
+  initial_pose:
+    x: -3.6
+    y: -2.6
+    yaw: 0.0
+  initial_battery: 1.0
+  timeout_sec: 120.0
+  safety_inputs:
+    emergency_stop: false
+    bumper: false
+    lifted: false
+    tilted: false
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.05
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events: []
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.05
+    minimum_return_count: 0
+    maximum_out_of_bounds_area: 0.0

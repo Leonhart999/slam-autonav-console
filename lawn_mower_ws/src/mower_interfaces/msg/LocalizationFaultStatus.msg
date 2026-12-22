@@ -1,0 +1,9 @@
+builtin_interfaces/Time stamp
+string mode
+float32 drift_x
+float32 drift_y
+float32 drift_yaw
+float32 offset_x
+float32 offset_y
+float32 offset_yaw
+string message

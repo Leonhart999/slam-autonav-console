@@ -1,0 +1,13 @@
+float64 can_load_ratio
+float64 can_peak_load_ratio
+uint64 can_error_count_growth
+uint64 can_bus_off_count
+float64 api_latency_ms
+float64 packet_loss_ratio
+float64 command_age_seconds
+float64 remote_control_age_seconds
+float64 sync_error_ms
+bool malformed_input_rejected
+---
+bool accepted
+string message

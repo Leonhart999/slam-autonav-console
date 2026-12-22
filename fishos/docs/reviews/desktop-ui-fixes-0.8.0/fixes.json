@@ -1,0 +1,557 @@
+{
+  "title": "Fish OS Desktop 0.8.0 界面修改验收",
+  "date": "2026-10-09",
+  "version": "0.8.0",
+  "scope": "8 个一级页面及任务、巡检、诊断、环境、标定、回放和设置子界面",
+  "basis": "../desktop-ui-audit-2026-10-09/audit-data.json",
+  "method": "人工截图复核 + 源码交叉审查 + 离线合成状态回归；未连接或操作真实机器人。未进行完整 WCAG 认证。",
+  "validation": {
+    "check": "ESLint、Prettier、TypeScript 与生产构建通过",
+    "regression": "13 个测试文件，20 项通过；固定巡航摘要最后调整后 tasks/cruise 两项补充回归通过",
+    "viewport": "人工复核 1280×840、1280×720 与 960×680；自动布局回归包含 1440×900、1920×1080",
+    "logs": [
+      "logs/check.log",
+      "logs/regression.log",
+      "logs/task-summary.log"
+    ]
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "title": "建立可读的字号与标题层级",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "共享字号、标题、关键状态与说明层级；保留字体栈。",
+      "screenshots": [
+        "screenshots/11-diagnostics.png",
+        "screenshots/14-chassis-parameters.png",
+        "screenshots/31-diagnostic-fault.png"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "首页围绕当前会话安排空间",
+      "priority": "P3",
+      "status": "已修改并复核",
+      "change": "增加随当前会话变化的下一步入口，压缩空日志。",
+      "screenshots": [
+        "screenshots/01-overview.png"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "连接详情展开时不要压扁视频与雷达",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "连接详情独立浮层，跟随卡片下沿定位，不压缩观察区或遮住连接动作。",
+      "screenshots": [
+        "screenshots/02-control-details.png",
+        "screenshots/26-control-compact-details.png"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "让遥控规则与实时反馈更容易扫读",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "遥控规则、速度和实测反馈分组，停止键简短且保持完整键盘提示。",
+      "screenshots": [
+        "screenshots/02-control-details.png",
+        "screenshots/26-control-compact-details.png"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "识别设置浮层独立于视频画面高度",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "识别设置使用独立浮层、明确关闭与 Esc 返回焦点。",
+      "screenshots": [
+        "screenshots/03-vision-settings.png"
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "建图保存区进入常驻操作区",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "地图、遥控与保存名称/按钮分区，保存操作常驻。",
+      "screenshots": [
+        "screenshots/04-mapping.png",
+        "screenshots/27-mapping-compact.png"
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "地图与选中区域属性并排展示",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "地图在左，区域列表与可滚动属性在右。",
+      "screenshots": [
+        "screenshots/05-regions.png",
+        "screenshots/28-regions-compact.png"
+      ]
+    },
+    {
+      "id": "F08",
+      "title": "区分可选工具与不可用工具",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "工具显示选中状态与当前操作说明，区分可用与不可用条件。",
+      "screenshots": [
+        "screenshots/05-regions.png",
+        "screenshots/28-regions-compact.png"
+      ]
+    },
+    {
+      "id": "F09",
+      "title": "即时任务先展示定位、目标和启动动作",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "准备态默认地图优先，定位、目标、启动前置；摄像头与录制按需展开。",
+      "screenshots": [
+        "screenshots/06-task-preparation.png"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "巡航准备表单分成少量明确步骤",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "路线、站点、执行设置分组；固定摘要含首末站、轮次和录制策略。",
+      "screenshots": [
+        "screenshots/07-cruise-preparation.png"
+      ]
+    },
+    {
+      "id": "F11",
+      "title": "运行详情减少遮挡观察画面",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "执行详情进入布局，明确收起；保留画面高度，窄窗口右栏滚动。",
+      "screenshots": [
+        "screenshots/19-task-runtime-detail.png",
+        "screenshots/29-task-runtime-compact.png"
+      ]
+    },
+    {
+      "id": "F12",
+      "title": "区分全局巡检调度与单计划参与状态",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "全局自动巡检调度与单计划参与状态分别表达。",
+      "screenshots": [
+        "screenshots/08-patrol-plans.png"
+      ]
+    },
+    {
+      "id": "F13",
+      "title": "巡检就绪检查采用短状态行",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "精简准备状态行，同时保留必要条件明细。",
+      "screenshots": [
+        "screenshots/08-patrol-plans.png"
+      ]
+    },
+    {
+      "id": "F14",
+      "title": "巡检计划编辑固定保存与返回入口",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "编辑主体滚动，保存和返回操作保留在固定区域。",
+      "screenshots": [
+        "screenshots/09-patrol-editor.png"
+      ]
+    },
+    {
+      "id": "F15",
+      "title": "执行记录空白时只保留一个清楚提示",
+      "priority": "P3",
+      "status": "已修改并复核",
+      "change": "空记录只显示一个说明和查看计划入口。",
+      "screenshots": [
+        "screenshots/30-patrol-records-empty.png"
+      ]
+    },
+    {
+      "id": "F16",
+      "title": "任务结果使用统一且明确的结果摘要",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "结果状态、时间、站点完成数和反馈统一展示。",
+      "screenshots": [
+        "screenshots/20-patrol-records.png"
+      ]
+    },
+    {
+      "id": "F17",
+      "title": "照片面板保留与当前记录的视线关系",
+      "priority": "P3",
+      "status": "已修改并复核",
+      "change": "照片替换记录详情区域，保留所选记录，提供返回及空态说明。",
+      "screenshots": [
+        "screenshots/21-patrol-photos.png"
+      ]
+    },
+    {
+      "id": "F18",
+      "title": "监视页减少永久说明与小字堆叠",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "压缩永久说明、提高文字可读性，帮助按需展开。",
+      "screenshots": [
+        "screenshots/10-runtime-monitor.png"
+      ]
+    },
+    {
+      "id": "F19",
+      "title": "最小窗口下将资源详情转为可切换面板",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "窄窗口将监视视图与资源详情放在同一位置切换。",
+      "screenshots": [
+        "screenshots/22-monitor-compact.png",
+        "screenshots/23-monitor-compact-detail.png"
+      ]
+    },
+    {
+      "id": "F20",
+      "title": "根据资源类型显示相应监视内容",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "不同资源类型只展示适用内容与关联关系。",
+      "screenshots": [
+        "screenshots/10-runtime-monitor.png"
+      ]
+    },
+    {
+      "id": "F21",
+      "title": "技术标识采用便于阅读的断行方式",
+      "priority": "P3",
+      "status": "已修改并复核",
+      "change": "资源类型在分隔符处可断行，名称保留完整阅读入口；回放状态词不拆开。",
+      "screenshots": [
+        "screenshots/10-runtime-monitor.png",
+        "screenshots/16-bag-replay.png",
+        "screenshots/23-monitor-compact-detail.png"
+      ]
+    },
+    {
+      "id": "F22",
+      "title": "诊断卡片补齐明确的主状态文字",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "修正主状态字段，通信、服务、里程计与扫描卡片均有文字状态。",
+      "screenshots": [
+        "screenshots/11-diagnostics.png"
+      ]
+    },
+    {
+      "id": "F23",
+      "title": "故障结果先给用户语言再给技术码",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "故障结果使用中文状态，保留原始技术状态供核对。",
+      "screenshots": [
+        "screenshots/31-diagnostic-fault.png"
+      ]
+    },
+    {
+      "id": "F24",
+      "title": "基础运行环境优先于可选视觉环境",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "基础 ROS/导航依赖优先，可选视觉与技术说明后置。",
+      "screenshots": [
+        "screenshots/12-environment.png"
+      ]
+    },
+    {
+      "id": "F25",
+      "title": "统一普通提示、警告与成功反馈样式",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "统一四类轻背景提示、边框、字号、图标及状态词。",
+      "screenshots": [
+        "screenshots/07-cruise-preparation.png",
+        "screenshots/12-environment.png",
+        "screenshots/14-chassis-parameters.png",
+        "screenshots/20-patrol-records.png"
+      ]
+    },
+    {
+      "id": "F26",
+      "title": "标定按当前步骤组织并固定核心操作",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "当前项目与检查压缩，采集和停车前置；轨迹、测量、参数建议分组。",
+      "screenshots": [
+        "screenshots/13-calibration.png",
+        "screenshots/24-calibration-compact.png"
+      ]
+    },
+    {
+      "id": "F27",
+      "title": "高级参数按物理含义分组",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "轮径轮距、编码器、速度控制 PID 三组；当前值、待写入值、单位和范围清楚区分。",
+      "screenshots": [
+        "screenshots/14-chassis-parameters.png"
+      ]
+    },
+    {
+      "id": "F28",
+      "title": "回放时间轴常驻并与地图同屏",
+      "priority": "P1",
+      "status": "已修改并复核",
+      "change": "地图和观察区下方保留时间轴与播放操作，轨道/日志按需展开。",
+      "screenshots": [
+        "screenshots/16-bag-replay.png",
+        "screenshots/25-bag-compact.png"
+      ]
+    },
+    {
+      "id": "F29",
+      "title": "回放空状态按所处阶段表达",
+      "priority": "P2",
+      "status": "已修改并复核",
+      "change": "区分未选择、读取中、无视频和错误；说明画面使用历史回放时间。",
+      "screenshots": [
+        "screenshots/15-bag-empty.png",
+        "screenshots/16-bag-replay.png",
+        "screenshots/25-bag-compact.png"
+      ]
+    },
+    {
+      "id": "F30",
+      "title": "设置页压缩关于信息并统一产品称呼",
+      "priority": "P3",
+      "status": "已修改并复核",
+      "change": "地图备份优先，应用信息折叠为关于应用，统一 Fish OS Desktop 称呼。",
+      "screenshots": [
+        "screenshots/17-settings.png"
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "id": 1,
+      "path": "screenshots/01-overview.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 2,
+      "path": "screenshots/02-control-details.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 3,
+      "path": "screenshots/03-vision-settings.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 4,
+      "path": "screenshots/04-mapping.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 5,
+      "path": "screenshots/05-regions.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 6,
+      "path": "screenshots/06-task-preparation.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 7,
+      "path": "screenshots/07-cruise-preparation.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 8,
+      "path": "screenshots/08-patrol-plans.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 9,
+      "path": "screenshots/09-patrol-editor.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 10,
+      "path": "screenshots/10-runtime-monitor.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 11,
+      "path": "screenshots/11-diagnostics.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 12,
+      "path": "screenshots/12-environment.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 13,
+      "path": "screenshots/13-calibration.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 14,
+      "path": "screenshots/14-chassis-parameters.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 15,
+      "path": "screenshots/15-bag-empty.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 16,
+      "path": "screenshots/16-bag-replay.png",
+      "width": 1280,
+      "height": 720,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 17,
+      "path": "screenshots/17-settings.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 18,
+      "path": "screenshots/18-task-runtime.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 19,
+      "path": "screenshots/19-task-runtime-detail.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 20,
+      "path": "screenshots/20-patrol-records.png",
+      "width": 1280,
+      "height": 720,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 21,
+      "path": "screenshots/21-patrol-photos.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 22,
+      "path": "screenshots/22-monitor-compact.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 23,
+      "path": "screenshots/23-monitor-compact-detail.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 24,
+      "path": "screenshots/24-calibration-compact.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 25,
+      "path": "screenshots/25-bag-compact.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 26,
+      "path": "screenshots/26-control-compact-details.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 27,
+      "path": "screenshots/27-mapping-compact.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 28,
+      "path": "screenshots/28-regions-compact.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 29,
+      "path": "screenshots/29-task-runtime-compact.png",
+      "width": 960,
+      "height": 680,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 30,
+      "path": "screenshots/30-patrol-records-empty.png",
+      "width": 1280,
+      "height": 840,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    },
+    {
+      "id": 31,
+      "path": "screenshots/31-diagnostic-fault.png",
+      "width": 1280,
+      "height": 720,
+      "capture": "人工视觉复核；隔离原始 renderer，合成 DesktopApi，无实车连接"
+    }
+  ]
+}

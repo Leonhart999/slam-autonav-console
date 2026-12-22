@@ -31,6 +31,70 @@ def default_config_path():
     return os.path.join(get_package_share_directory('robot_console'), 'config', 'console.yaml')
 
 
+def default_mower_workspace():
+    """割草机器人仿真工作空间（lawn_mower_ws）：环境变量 MOWER_WS，否则工程内自带目录。
+    源码树：<repo>/lawn_mower_ws；安装包：resources/runtime/lawn_mower_ws。"""
+    env = os.environ.get('MOWER_WS')
+    if env:
+        return os.path.expanduser(env)
+    here = Path(__file__).resolve()
+    candidates = [
+        here.parents[2] / 'lawn_mower_ws',          # <repo>/lawn_mower_ws 或 runtime/lawn_mower_ws
+        here.parents[3] / 'lawn_mower_ws',          # <repo 的上级>/lawn_mower_ws
+        Path.home() / 'lawn_mower_ws',
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return str(candidate)
+    return str(candidates[0])
+
+
+def default_warehouse_workspace():
+    """仓储移动机器人仿真工作空间（warehouse_robot_ws）：环境变量 WAREHOUSE_WS，否则工程内自带目录。
+    源码树：<repo>/warehouse_robot_ws；安装包：resources/runtime/warehouse_robot_ws。"""
+    env = os.environ.get('WAREHOUSE_WS')
+    if env:
+        return os.path.expanduser(env)
+    here = Path(__file__).resolve()
+    candidates = [
+        here.parents[2] / 'warehouse_robot_ws',     # <repo>/warehouse_robot_ws 或 runtime/warehouse_robot_ws
+        here.parents[3] / 'warehouse_robot_ws',     # <repo 的上级>/warehouse_robot_ws
+        Path.home() / 'warehouse_robot_ws',
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return str(candidate)
+    return str(candidates[0])
+
+
+def default_quadruped_workspace():
+    """四足机器狗仿真工作空间（quadruped_robot_ws）：环境变量 QUADRUPED_WS，否则工程内自带目录。
+    源码树：<repo>/quadruped_robot_ws；安装包：resources/runtime/quadruped_robot_ws。"""
+    env = os.environ.get('QUADRUPED_WS')
+    if env:
+        return os.path.expanduser(env)
+    here = Path(__file__).resolve()
+    candidates = [
+        here.parents[2] / 'quadruped_robot_ws',      # <repo>/quadruped_robot_ws 或 runtime/quadruped_robot_ws
+        here.parents[3] / 'quadruped_robot_ws',      # <repo 的上级>/quadruped_robot_ws
+        Path.home() / 'quadruped_robot_ws',
+    ]
+    for candidate in candidates:
+        if candidate.is_dir():
+            return str(candidate)
+    return str(candidates[0])
+
+
+def default_fishos_root():
+    """fishos checkout used when fishos.root is empty: the fishos/ folder of the merged repository
+    (source tree: <repo>/fishos, packaged desktop app: resources/runtime/fishos), else ~/fishos.
+    Keep in sync with fishos.default_fishos_root()."""
+    bundled = Path(__file__).resolve().parents[2] / 'fishos'
+    if bundled.is_dir():
+        return str(bundled)
+    return os.path.expanduser('~/fishos')
+
+
 def user_config_path(explicit=False):
     """Path of the user override file, or None when there is none.
 
@@ -206,7 +270,81 @@ def load(path=None):
         spec['cmd'] = [expand(a) for a in spec['cmd']]
         spec['label'] = bilingual(spec.get('label'), name)
         spec['description'] = bilingual(spec.get('description'))
+        if isinstance(spec.get('env'), dict):
+            spec['env'] = {str(k): expand(str(v)) for k, v in spec['env'].items()}
     cfg['stacks'] = stacks
+
+    # 割草机器人仿真（mower_service.py，界面「割草仿真」分组）：独立 ROS_DOMAIN_ID 和工程内 lawn_mower_ws
+    mower = cfg['mower'] = cfg.get('mower') or {}
+    mower['enabled'] = bool(mower.get('enabled', True))
+    mower['stack'] = str(mower.get('stack') or 'mower_sil')
+    mower['ros_domain_id'] = int(mower.get('ros_domain_id', 93))
+    mower['workspace'] = expand(mower.get('workspace') or default_mower_workspace())
+    mower['scenarios_dir'] = expand(mower.get('scenarios_dir') or os.path.join(mower['workspace'], 'scenarios'))
+    for key, sub in (('results_dir', 'results'), ('runs_dir', 'runs'), ('reports_dir', 'reports')):
+        mower.setdefault(key, '${data_root}/mower/' + sub)
+        mower[key] = expand(mower[key])
+    mower['models'] = list(mower.get('models') or ['generic', 'orion_x7', 'orion_x7_research'])
+    mower['default_model'] = mower.get('default_model') if mower.get('default_model') in mower['models'] else mower['models'][0]
+    backends = list(mower.get('backends') or ['nav2', 'deterministic'])
+    mower['backends'] = backends
+    mower['default_backend'] = (mower.get('default_backend') if mower.get('default_backend') in backends
+                                else backends[0])
+    mower['service_timeout'] = float(mower.get('service_timeout') or 8.0)
+    mower['scenario_timeout'] = float(mower.get('scenario_timeout') or 600.0)
+    lawn = mower.get('map') or {}
+    mower['map'] = {
+        'min_x': float(lawn.get('min_x', -4.0)), 'min_y': float(lawn.get('min_y', -3.0)),
+        'max_x': float(lawn.get('max_x', 4.0)), 'max_y': float(lawn.get('max_y', 3.0)),
+        'dock_x': float(lawn.get('dock_x', -3.5)), 'dock_y': float(lawn.get('dock_y', -2.5)),
+        'exclusions': list(lawn.get('exclusions') or [
+            {'x': 1.2, 'y': 0.8, 'radius': 0.65}, {'x': -1.1, 'y': -0.5, 'radius': 0.40},
+        ]),
+    }
+    # 割草仿真进程使用自己的 ROS_DOMAIN_ID，避免和建图/导航仿真共用 /odom、/map、/cmd_vel
+    if mower['stack'] in stacks:
+        stacks[mower['stack']].setdefault('env', {})['ROS_DOMAIN_ID'] = str(mower['ros_domain_id'])
+
+    # 仓储移动机器人仿真（warehouse_service.py）：独立 ROS_DOMAIN_ID，按需启动桥接避免内存占用
+    wh = cfg['warehouse'] = cfg.get('warehouse') or {}
+    wh['enabled'] = bool(wh.get('enabled', True))
+    wh['stack'] = str(wh.get('stack') or 'warehouse_sil')
+    wh['mvp_stack'] = str(wh.get('mvp_stack') or 'warehouse_mvp')
+    wh['ros_domain_id'] = int(wh.get('ros_domain_id', 94))
+    wh['workspace'] = expand(wh.get('workspace') or default_warehouse_workspace())
+    wh['scenarios_dir'] = expand(wh.get('scenarios_dir') or os.path.join(wh['workspace'], 'scenarios'))
+    for key, sub in (('results_dir', 'results'), ('runs_dir', 'runs'), ('reports_dir', 'reports')):
+        wh.setdefault(key, '${data_root}/warehouse/' + sub)
+        wh[key] = expand(wh[key])
+    wh['backends'] = list(wh.get('backends') or ['nav2', 'mvp'])
+    wh['default_backend'] = wh.get('default_backend') if wh.get('default_backend') in wh['backends'] else wh['backends'][0]
+    wh['default_scenario'] = str(wh.get('default_scenario') or 'mixed_traffic')
+    wh['service_timeout'] = float(wh.get('service_timeout') or 8.0)
+    wh['scenario_timeout'] = float(wh.get('scenario_timeout') or 360.0)
+    for stack_key in (wh['stack'], wh['mvp_stack']):
+        if stack_key in stacks:
+            stacks[stack_key].setdefault('env', {})['ROS_DOMAIN_ID'] = str(wh['ros_domain_id'])
+
+    # 四足机器狗仿真（quadruped_service.py）：独立 ROS_DOMAIN_ID=95，按需启动桥接避免内存占用
+    qp = cfg['quadruped'] = cfg.get('quadruped') or {}
+    qp['enabled'] = bool(qp.get('enabled', True))
+    qp['stack'] = str(qp.get('stack') or 'quadruped_sil')
+    qp['lite_stack'] = str(qp.get('lite_stack') or 'quadruped_lite')
+    qp['ros_domain_id'] = int(qp.get('ros_domain_id', 95))
+    qp['workspace'] = expand(qp.get('workspace') or default_quadruped_workspace())
+    qp['scenarios_dir'] = expand(qp.get('scenarios_dir') or os.path.join(qp['workspace'], 'scenarios'))
+    for key, sub in (('results_dir', 'results'), ('runs_dir', 'runs'), ('reports_dir', 'reports')):
+        qp.setdefault(key, '${data_root}/quadruped/' + sub)
+        qp[key] = expand(qp[key])
+    qp['models'] = list(qp.get('models') or ['unitree_go2', 'unitree_go2_w', 'go2_edu', 'generic_quadruped'])
+    qp['default_model'] = qp.get('default_model') if qp.get('default_model') in qp['models'] else qp['models'][0]
+    qp['backends'] = list(qp.get('backends') or ['full', 'lite'])
+    qp['default_backend'] = qp.get('default_backend') if qp.get('default_backend') in qp['backends'] else 'lite'
+    qp['service_timeout'] = float(qp.get('service_timeout') or 8.0)
+    qp['scenario_timeout'] = float(qp.get('scenario_timeout') or 180.0)
+    for stack_key in (qp['stack'], qp['lite_stack']):
+        if stack_key in stacks:
+            stacks[stack_key].setdefault('env', {})['ROS_DOMAIN_ID'] = str(qp['ros_domain_id'])
 
     cfg.setdefault('topics', [])
     cfg.setdefault('tf_edges', [])
@@ -283,6 +421,16 @@ def load(path=None):
     for key in ('params_file', 'default_map'):
         if nav.get(key):
             nav[key] = expand(nav[key])
+
+    # 实车控制（fishos.py）：复用工程内 fishos/ 的 robot_ws / tools；以下路径均展开为绝对路径，
+    # 环境变量 FISHOS_ROOT / FISHBOT_DESKTOP_WS / FANMAO_MAPS_DIR / FANMAO_DATA_DIR 可覆盖。
+    fishos = cfg['fishos'] = cfg.get('fishos') or {}
+    fishos['enabled'] = bool(fishos.get('enabled', True))
+    for key, default in (('root', default_fishos_root()), ('workspace', '~/fishbot_ws'),
+                         ('maps_dir', '~/fishbot_maps'), ('data_dir', '~/.local/share/fanmao')):
+        fishos[key] = expand(fishos.get(key) or default)
+    fishos['launcher'] = fishos.get('launcher') or 'tools/run-backend.sh'
+    fishos['request_timeout'] = float(fishos.get('request_timeout') or 15)
 
     # Mapping scene presets: bilingual texts, expanded arguments. A preset may list files it needs
     # (`requires`, e.g. a building model that each user generates from a dataset); presets with a missing

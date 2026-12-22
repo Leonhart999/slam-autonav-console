@@ -1,0 +1,9 @@
+schema_version: 1
+name: trot_pattern
+source_case_id: TC-GAIT-001
+description: Trot 保持对角腿同相关系和至少双足支撑
+kind: gait
+gait: TROT
+speed: 0.3
+min_contact_count: 2
+require_diagonal_pairs: true

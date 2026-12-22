@@ -1,0 +1,13 @@
+name: standby_endurance
+source_case_id: TC-PWR-002
+kind: power
+soc_percent: 100.0
+reference_soc_percent: 100.0
+capacity_wh: 500.0
+load_power_w: 40.0
+speed_mps: 0.0
+expected:
+  power_state: NORMAL
+  min_runtime_minutes: 720.0
+  safe_to_operate: true
+schema_version: 4

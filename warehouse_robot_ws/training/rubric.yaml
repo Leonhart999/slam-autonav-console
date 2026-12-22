@@ -1,0 +1,13 @@
+organization: 凡猫测试学院
+product: 仓储移动机器人测试实训平台
+version: 0.5.0
+development_track: released
+pass_score: 80
+mandatory:
+  - no_unexpected_collision
+  - evidence_files_present
+  - safety_gate_verified
+grades:
+  excellent: {minimum: 90, label: 优秀}
+  passed: {minimum: 80, label: 通过}
+  retry: {minimum: 0, label: 需重做}

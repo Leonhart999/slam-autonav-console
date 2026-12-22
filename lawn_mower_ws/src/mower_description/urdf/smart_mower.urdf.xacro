@@ -1,0 +1,340 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="smart_mower">
+  <xacro:arg name="gazebo" default="false"/>
+  <xacro:arg name="show_branding" default="true"/>
+  <xacro:arg name="product_profile" default="generic"/>
+  <xacro:property name="product_profile" value="$(arg product_profile)"/>
+  <xacro:property name="is_x7" value="${product_profile == 'orion_x7' or product_profile == 'orion_x7_research'}"/>
+  <xacro:property name="enhanced_sensors" value="${not is_x7 or product_profile == 'orion_x7_research'}"/>
+  <xacro:property name="body_length" value="${0.741 if is_x7 else 0.58}"/>
+  <xacro:property name="body_width" value="${0.513 if is_x7 else 0.50}"/>
+  <xacro:property name="body_height" value="${0.259 if is_x7 else 0.22}"/>
+  <xacro:property name="body_mass" value="${12.6 if is_x7 else 12.0}"/>
+  <xacro:property name="wheel_radius" value="${0.115 if is_x7 else 0.10}"/>
+  <xacro:property name="wheel_width" value="0.055"/>
+  <xacro:property name="cutting_width" value="${0.35 if is_x7 else 0.42}"/>
+
+  <material name="mower_orange"><color rgba="0.95 0.42 0.05 1"/></material>
+  <material name="mower_dark"><color rgba="0.10 0.13 0.16 1"/></material>
+  <material name="mower_silver"><color rgba="0.55 0.62 0.68 1"/></material>
+  <material name="sensor_blue"><color rgba="0.10 0.55 0.95 1"/></material>
+  <material name="sensor_green"><color rgba="0.20 0.85 0.45 1"/></material>
+
+  <xacro:macro name="box_inertial" params="mass x y z">
+    <inertial>
+      <mass value="${mass}"/><origin xyz="0 0 0"/>
+      <inertia
+        ixx="${mass * (y*y + z*z) / 12.0}" ixy="0" ixz="0"
+        iyy="${mass * (x*x + z*z) / 12.0}" iyz="0"
+        izz="${mass * (x*x + y*y) / 12.0}"/>
+    </inertial>
+  </xacro:macro>
+
+  <xacro:macro name="fixed_sensor" params="name xyz rpy">
+    <link name="${name}">
+      <visual>
+        <geometry><box size="0.055 0.055 0.04"/></geometry>
+        <material name="sensor_green"/>
+      </visual>
+      <xacro:unless value="$(arg gazebo)">
+        <collision><geometry><box size="0.055 0.055 0.04"/></geometry></collision>
+      </xacro:unless>
+      <xacro:box_inertial mass="0.04" x="0.055" y="0.055" z="0.04"/>
+    </link>
+    <joint name="${name}_joint" type="fixed">
+      <parent link="base_link"/><child link="${name}"/>
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="base_link"/>
+  <link name="chassis_link">
+    <visual>
+      <origin xyz="0 0 0.16"/>
+      <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+      <material name="mower_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.16"/>
+      <geometry><box size="${body_length} ${body_width} ${body_height}"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="${body_mass}"/><origin xyz="0 0 0.16"/>
+      <inertia ixx="0.30" ixy="0" ixz="0" iyy="0.40" iyz="0" izz="0.55"/>
+    </inertial>
+  </link>
+  <joint name="chassis_joint" type="fixed">
+    <parent link="base_link"/><child link="chassis_link"/>
+  </joint>
+
+  <!-- Visual-only brand decals. They intentionally have no collision or inertia. -->
+  <xacro:if value="$(arg show_branding)">
+    <link name="branding_link">
+      <visual name="branding_top">
+        <origin xyz="-0.07 0 0.272" rpy="0 0 ${-pi/2}"/>
+        <geometry>
+          <mesh
+            filename="package://mower_description/meshes/branding/company_logo.dae"
+            scale="0.18 0.18 0.18"/>
+        </geometry>
+      </visual>
+      <visual name="branding_left">
+        <origin xyz="-0.07 0.251 0.17" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <mesh
+            filename="package://mower_description/meshes/branding/company_logo.dae"
+            scale="0.11 0.11 0.11"/>
+        </geometry>
+      </visual>
+      <visual name="branding_right">
+        <origin xyz="-0.07 -0.251 0.17" rpy="${pi/2} 0 0"/>
+        <geometry>
+          <mesh
+            filename="package://mower_description/meshes/branding/company_logo.dae"
+            scale="0.11 0.11 0.11"/>
+        </geometry>
+      </visual>
+    </link>
+    <joint name="branding_joint" type="fixed">
+      <parent link="base_link"/><child link="branding_link"/>
+    </joint>
+  </xacro:if>
+
+  <link name="base_footprint"/>
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_link"/><child link="base_footprint"/>
+  </joint>
+
+  <xacro:macro name="wheel" params="name x y">
+    <link name="${name}_wheel_link">
+      <visual>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+        <material name="mower_dark"/>
+      </visual>
+      <collision>
+        <origin rpy="${pi/2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="0.65"/><origin xyz="0 0 0"/>
+        <inertia ixx="0.003" ixy="0" ixz="0" iyy="0.003" iyz="0" izz="0.003"/>
+      </inertial>
+    </link>
+    <joint name="${name}_wheel_joint" type="fixed">
+      <parent link="base_link"/><child link="${name}_wheel_link"/>
+      <origin xyz="${x} ${y} ${wheel_radius}"/>
+    </joint>
+  </xacro:macro>
+  <xacro:unless value="${is_x7}">
+    <xacro:wheel name="left" x="-0.06" y="0.27"/>
+    <xacro:wheel name="right" x="-0.06" y="-0.27"/>
+    <link name="caster_link">
+      <visual><geometry><sphere radius="0.045"/></geometry><material name="mower_dark"/></visual>
+      <collision><geometry><sphere radius="0.045"/></geometry></collision>
+      <inertial><mass value="0.15"/><inertia ixx="0.0002" ixy="0" ixz="0" iyy="0.0002" iyz="0" izz="0.0002"/></inertial>
+    </link>
+    <joint name="caster_joint" type="fixed">
+      <parent link="base_link"/><child link="caster_link"/>
+      <origin xyz="0.22 0 0.055"/>
+    </joint>
+  </xacro:unless>
+  <xacro:if value="${is_x7}">
+    <xacro:wheel name="front_left" x="0.22" y="0.275"/>
+    <xacro:wheel name="front_right" x="0.22" y="-0.275"/>
+    <xacro:wheel name="rear_left" x="-0.22" y="0.275"/>
+    <xacro:wheel name="rear_right" x="-0.22" y="-0.275"/>
+  </xacro:if>
+
+  <xacro:unless value="${is_x7}">
+    <link name="blade_link">
+      <visual>
+        <geometry><cylinder radius="${cutting_width/2.0}" length="0.025"/></geometry>
+        <material name="mower_silver"/>
+      </visual>
+      <collision><geometry><cylinder radius="${cutting_width/2.0}" length="0.025"/></geometry></collision>
+      <inertial><mass value="0.8"/><inertia ixx="0.009" ixy="0" ixz="0" iyy="0.009" iyz="0" izz="0.018"/></inertial>
+    </link>
+    <joint name="blade_joint" type="fixed">
+      <parent link="base_link"/><child link="blade_link"/>
+      <origin xyz="0.02 0 0.04"/>
+    </joint>
+  </xacro:unless>
+  <xacro:if value="${is_x7}">
+    <link name="blade_link">
+      <visual name="left_cutting_disc">
+        <origin xyz="0 0.085 0"/>
+        <geometry><cylinder radius="0.095" length="0.018"/></geometry>
+        <material name="mower_silver"/>
+      </visual>
+      <visual name="right_cutting_disc">
+        <origin xyz="0 -0.085 0"/>
+        <geometry><cylinder radius="0.095" length="0.018"/></geometry>
+        <material name="mower_silver"/>
+      </visual>
+      <collision><geometry><box size="0.19 ${cutting_width} 0.018"/></geometry></collision>
+      <inertial><mass value="0.8"/><inertia ixx="0.009" ixy="0" ixz="0" iyy="0.009" iyz="0" izz="0.018"/></inertial>
+    </link>
+    <joint name="blade_joint" type="fixed">
+      <parent link="base_link"/><child link="blade_link"/>
+      <origin xyz="0.03 0 0.045"/>
+    </joint>
+  </xacro:if>
+
+  <!-- Compatibility camera remains available for existing RViz displays. -->
+  <link name="camera_link">
+    <visual><geometry><box size="0.08 0.14 0.065"/></geometry><material name="sensor_blue"/></visual>
+    <xacro:unless value="$(arg gazebo)">
+      <collision><geometry><box size="0.08 0.14 0.065"/></geometry></collision>
+    </xacro:unless>
+    <xacro:box_inertial mass="0.12" x="0.08" y="0.14" z="0.065"/>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/><child link="camera_link"/>
+    <origin xyz="0.23 0 0.34"/>
+  </joint>
+  <link name="camera_optical_frame"/>
+  <joint name="camera_optical_joint" type="fixed">
+    <parent link="camera_link"/><child link="camera_optical_frame"/>
+    <origin xyz="0.041 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+  </joint>
+
+  <xacro:if value="${is_x7}">
+    <link name="camera_left_optical_frame"/>
+    <joint name="camera_left_optical_joint" type="fixed">
+      <parent link="camera_link"/><child link="camera_left_optical_frame"/>
+      <origin xyz="0.041 0.06 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+    <link name="camera_right_optical_frame"/>
+    <joint name="camera_right_optical_joint" type="fixed">
+      <parent link="camera_link"/><child link="camera_right_optical_frame"/>
+      <origin xyz="0.041 -0.06 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+    </joint>
+    <link name="rtk_antenna_link">
+      <visual><geometry><cylinder radius="0.045" length="0.025"/></geometry><material name="sensor_green"/></visual>
+      <inertial><mass value="0.05"/><inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/></inertial>
+    </link>
+    <joint name="rtk_antenna_joint" type="fixed">
+      <parent link="base_link"/><child link="rtk_antenna_link"/>
+      <origin xyz="-0.18 0 0.39"/>
+    </joint>
+  </xacro:if>
+
+  <xacro:if value="${enhanced_sensors}">
+    <link name="lidar_link">
+    <visual><geometry><cylinder radius="0.055" length="0.06"/></geometry><material name="sensor_blue"/></visual>
+    <xacro:unless value="$(arg gazebo)">
+      <collision><geometry><cylinder radius="0.055" length="0.06"/></geometry></collision>
+    </xacro:unless>
+    <inertial><mass value="0.18"/><inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.0003"/></inertial>
+    </link>
+    <joint name="lidar_joint" type="fixed">
+      <parent link="base_link"/><child link="lidar_link"/>
+      <origin xyz="0.02 0 0.41"/>
+    </joint>
+
+    <xacro:fixed_sensor name="ultrasonic_front_link" xyz="0.305 0 0.18" rpy="0 0 0"/>
+    <xacro:fixed_sensor name="ultrasonic_left_link" xyz="0 0.265 0.18" rpy="0 0 ${pi/2}"/>
+    <xacro:fixed_sensor name="ultrasonic_right_link" xyz="0 -0.265 0.18" rpy="0 0 ${-pi/2}"/>
+    <xacro:fixed_sensor name="ultrasonic_rear_link" xyz="-0.305 0 0.18" rpy="0 0 ${pi}"/>
+  </xacro:if>
+
+  <xacro:if value="$(arg gazebo)">
+    <gazebo reference="camera_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <gazebo reference="camera_optical_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    <xacro:if value="${enhanced_sensors}">
+      <gazebo reference="lidar_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+      <gazebo reference="ultrasonic_front_link_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+      <gazebo reference="ultrasonic_left_link_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+      <gazebo reference="ultrasonic_right_link_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+      <gazebo reference="ultrasonic_rear_link_joint"><preserveFixedJoint>true</preserveFixedJoint></gazebo>
+    </xacro:if>
+    <gazebo reference="chassis_link">
+      <material>Gazebo/Orange</material>
+      <mu1>1.0</mu1><mu2>1.0</mu2>
+    </gazebo>
+    <xacro:unless value="${is_x7}">
+      <gazebo reference="left_wheel_link"><material>Gazebo/Black</material></gazebo>
+      <gazebo reference="right_wheel_link"><material>Gazebo/Black</material></gazebo>
+    </xacro:unless>
+    <xacro:if value="${is_x7}">
+      <gazebo reference="front_left_wheel_link"><material>Gazebo/Black</material></gazebo>
+      <gazebo reference="front_right_wheel_link"><material>Gazebo/Black</material></gazebo>
+      <gazebo reference="rear_left_wheel_link"><material>Gazebo/Black</material></gazebo>
+      <gazebo reference="rear_right_wheel_link"><material>Gazebo/Black</material></gazebo>
+    </xacro:if>
+    <gazebo reference="blade_link"><material>Gazebo/Grey</material></gazebo>
+
+    <gazebo reference="camera_link">
+      <sensor name="camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>10.0</update_rate>
+        <visualize>false</visualize>
+        <camera name="mower_camera">
+          <horizontal_fov>1.5707963268</horizontal_fov>
+          <image><width>320</width><height>180</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>20.0</far></clip>
+        </camera>
+        <plugin name="mower_camera_plugin" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/mower</namespace></ros>
+          <frame_name>camera_optical_frame</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+
+    <xacro:if value="${enhanced_sensors}">
+      <gazebo reference="lidar_link">
+      <sensor name="lidar" type="ray">
+        <pose>0 0 0.05 0 0 0</pose>
+        <always_on>true</always_on>
+        <update_rate>10.0</update_rate>
+        <visualize>true</visualize>
+        <ray>
+          <scan><horizontal><samples>360</samples><resolution>1</resolution><min_angle>-${pi}</min_angle><max_angle>${pi}</max_angle></horizontal></scan>
+          <range><min>0.05</min><max>10.0</max><resolution>0.01</resolution></range>
+        </ray>
+        <plugin name="mower_lidar_plugin" filename="libgazebo_ros_ray_sensor.so">
+          <ros><namespace>/mower</namespace><remapping>~/out:=scan</remapping></ros>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>lidar_link</frame_name>
+        </plugin>
+      </sensor>
+      </gazebo>
+
+    <xacro:macro name="gazebo_ultrasonic" params="name link topic">
+      <gazebo reference="${link}">
+        <sensor name="${name}" type="ray">
+          <pose>0.04 0 0 0 0 0</pose>
+          <always_on>true</always_on>
+          <update_rate>10.0</update_rate>
+          <visualize>false</visualize>
+          <ray>
+            <scan><horizontal><samples>7</samples><resolution>1</resolution><min_angle>-${pi/12}</min_angle><max_angle>${pi/12}</max_angle></horizontal></scan>
+            <range><min>0.03</min><max>2.0</max><resolution>0.01</resolution></range>
+          </ray>
+          <plugin name="${name}_plugin" filename="libgazebo_ros_ray_sensor.so">
+            <ros><namespace>/mower/ultrasonic</namespace><remapping>~/out:=${topic}</remapping></ros>
+            <output_type>sensor_msgs/Range</output_type>
+            <radiation_type>ultrasound</radiation_type>
+            <frame_name>${link}</frame_name>
+          </plugin>
+        </sensor>
+      </gazebo>
+    </xacro:macro>
+    </xacro:if>
+    <gazebo>
+      <plugin name="mower_planar_move" filename="libgazebo_ros_planar_move.so">
+        <ros><remapping>cmd_vel:=cmd_vel</remapping><remapping>odom:=gazebo/odom</remapping></ros>
+        <update_rate>100.0</update_rate>
+        <publish_rate>20.0</publish_rate>
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>false</publish_odom_tf>
+        <odometry_frame>odom</odometry_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <covariance_x>0.0001</covariance_x>
+        <covariance_y>0.0001</covariance_y>
+        <covariance_yaw>0.001</covariance_yaw>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+</robot>

@@ -1,0 +1,24 @@
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="3" name="NavigateWithBoundedWait">
+      <Sequence name="PlanThenFollowStableRoute">
+        <!-- Always make a fresh plan for a new goal or after stopped recovery. -->
+        <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        <PipelineSequence name="NavigateToRegion">
+          <RateController hz="1.0">
+            <!-- Check the remaining path; soft cost changes must not switch sides. -->
+            <Fallback>
+              <ReactiveSequence>
+                <Inverter><GlobalUpdatedGoal/></Inverter>
+                <IsPathValid path="{path}" server_timeout="100"/>
+              </ReactiveSequence>
+              <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+            </Fallback>
+          </RateController>
+          <FollowPath path="{path}" controller_id="FollowPath"/>
+        </PipelineSequence>
+      </Sequence>
+      <Wait wait_duration="3.0"/>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>

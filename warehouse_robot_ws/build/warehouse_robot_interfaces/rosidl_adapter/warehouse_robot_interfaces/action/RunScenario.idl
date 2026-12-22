@@ -1,0 +1,30 @@
+// generated from rosidl_adapter/resource/action.idl.em
+// with input from warehouse_robot_interfaces/action/RunScenario.action
+// generated code does not contain a copyright notice
+
+
+module warehouse_robot_interfaces {
+  module action {
+    struct RunScenario_Goal {
+      string scenario_file;
+
+      string result_dir;
+
+      uint32 repeats;
+    };
+    struct RunScenario_Result {
+      boolean success;
+
+      string report_path;
+
+      string message;
+    };
+    struct RunScenario_Feedback {
+      string stage;
+
+      float progress;
+
+      uint32 iteration;
+    };
+  };
+};

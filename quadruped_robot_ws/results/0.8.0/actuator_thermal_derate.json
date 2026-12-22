@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "software_version": "0.8.0",
+  "scenario": "actuator_thermal_derate",
+  "source_case_id": "TC-EXEC-006/TC-EXEC-007",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "actuator_state": "DERATED",
+    "commanded_torque_nm": 24.0,
+    "actual_torque_nm": 15.36,
+    "torque_error_ratio": 0.36,
+    "motor_temperature_c": 80.0,
+    "motor_current_a": 8.0,
+    "applied_position_rad": 0.0,
+    "soft_limit_active": false,
+    "torque_saturated": false,
+    "torque_derate_ratio": 0.666667,
+    "command_latency_ms": 1.2,
+    "feedback_drop_rate": 5e-05,
+    "safe_to_operate": true
+  }
+}

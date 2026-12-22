@@ -1,0 +1,47 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 250
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    quadruped_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+quadruped_controller:
+  ros__parameters:
+    joints:
+      - front_left_hip_abduction
+      - front_left_hip_flexion
+      - front_left_knee
+      - front_right_hip_abduction
+      - front_right_hip_flexion
+      - front_right_knee
+      - rear_left_hip_abduction
+      - rear_left_hip_flexion
+      - rear_left_knee
+      - rear_right_hip_abduction
+      - rear_right_hip_flexion
+      - rear_right_knee
+    command_interfaces: [effort]
+    state_interfaces: [position, velocity]
+    state_publish_rate: 50.0
+    action_monitor_rate: 20.0
+    allow_partial_joints_goal: false
+    open_loop_control: false
+    gains:
+      front_left_hip_abduction: {p: 30.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      front_left_hip_flexion: {p: 45.0, i: 0.0, d: 2.0, i_clamp: 0.0}
+      front_left_knee: {p: 35.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      front_right_hip_abduction: {p: 30.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      front_right_hip_flexion: {p: 45.0, i: 0.0, d: 2.0, i_clamp: 0.0}
+      front_right_knee: {p: 35.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      rear_left_hip_abduction: {p: 30.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      rear_left_hip_flexion: {p: 45.0, i: 0.0, d: 2.0, i_clamp: 0.0}
+      rear_left_knee: {p: 35.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      rear_right_hip_abduction: {p: 30.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+      rear_right_hip_flexion: {p: 45.0, i: 0.0, d: 2.0, i_clamp: 0.0}
+      rear_right_knee: {p: 35.0, i: 0.0, d: 1.5, i_clamp: 0.0}
+    constraints:
+      stopped_velocity_tolerance: 2.00
+      goal_time: 2.0

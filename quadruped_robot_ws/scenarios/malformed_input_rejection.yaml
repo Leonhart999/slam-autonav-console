@@ -1,0 +1,9 @@
+name: malformed_input_rejection
+source_case_id: TC-COMM-006
+kind: communication
+malformed_input_rejected: true
+expected:
+  communication_state: HEALTHY
+  malformed_input_rejected: true
+  safe_to_operate: true
+schema_version: 4

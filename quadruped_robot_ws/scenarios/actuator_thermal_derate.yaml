@@ -1,0 +1,12 @@
+name: actuator_thermal_derate
+source_case_id: TC-EXEC-006/TC-EXEC-007
+kind: actuator
+initial_temperature_c: 80.0
+ambient_temperature_c: 25.0
+elapsed_seconds: 0.0
+expected:
+  actuator_state: DERATED
+  max_motor_temperature_c: 80.0
+  min_torque_derate_ratio: 0.2
+  safe_to_operate: true
+schema_version: 3

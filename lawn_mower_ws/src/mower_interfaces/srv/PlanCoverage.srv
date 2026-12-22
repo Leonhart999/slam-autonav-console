@@ -1,0 +1,15 @@
+# Axis-aligned rectangular work area in the map frame.
+float64 min_x
+float64 min_y
+float64 max_x
+float64 max_y
+float64 cutting_width
+float64 overlap_ratio
+float64 safety_margin
+float64 sweep_angle
+---
+bool success
+nav_msgs/Path path
+uint32 lane_count
+float64 estimated_distance
+string message

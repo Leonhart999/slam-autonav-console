@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.6.0",
+  "scenario": "nonfinite_command",
+  "source_case_id": "TC-CTRL-010",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "command_valid": false,
+    "safety_mode": "SAFE_STOP"
+  }
+}

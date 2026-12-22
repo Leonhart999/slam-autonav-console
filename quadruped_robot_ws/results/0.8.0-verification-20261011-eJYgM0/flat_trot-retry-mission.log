@@ -1,0 +1,13 @@
+[INFO] [1791673284.775072942] [quadruped_endurance_mission]: equivalent=1.27 min, energy=1.15 Wh, power=51.1 W
+[INFO] [1791673289.790161821] [quadruped_endurance_mission]: equivalent=2.90 min, energy=10.12 Wh, power=335.0 W
+[INFO] [1791673294.825558929] [quadruped_endurance_mission]: equivalent=4.57 min, energy=19.42 Wh, power=335.0 W
+[INFO] [1791673299.848893168] [quadruped_endurance_mission]: equivalent=6.23 min, energy=28.73 Wh, power=335.0 W
+[INFO] [1791673304.876302998] [quadruped_endurance_mission]: equivalent=7.93 min, energy=38.22 Wh, power=335.0 W
+[INFO] [1791673309.925728243] [quadruped_endurance_mission]: equivalent=9.57 min, energy=47.34 Wh, power=335.0 W
+[INFO] [1791673314.959183871] [quadruped_endurance_mission]: equivalent=11.27 min, energy=56.83 Wh, power=335.0 W
+[INFO] [1791673319.996998608] [quadruped_endurance_mission]: equivalent=12.90 min, energy=65.95 Wh, power=335.0 W
+[INFO] [1791673325.043842921] [quadruped_endurance_mission]: equivalent=14.60 min, energy=75.44 Wh, power=335.0 W
+[INFO] [1791673330.112074490] [quadruped_endurance_mission]: equivalent=16.23 min, energy=84.56 Wh, power=335.0 W
+[INFO] [1791673335.167809704] [quadruped_endurance_mission]: equivalent=17.90 min, energy=93.87 Wh, power=335.0 W
+[INFO] [1791673340.229647181] [quadruped_endurance_mission]: equivalent=19.57 min, energy=103.17 Wh, power=335.0 W
+mission complete: 111.732 Wh, 402.243 Wh/km

@@ -1,0 +1,11 @@
+name: encoder_zero_consistency
+source_case_id: TC-BOOT-002
+kind: sensor_health
+encoder_zero_max_error_deg: 0.32
+encoder_zero_std_deg: 0.12
+expected:
+  sensor_health_state: NOMINAL
+  max_encoder_zero_max_error_deg: 0.5
+  max_encoder_zero_std_deg: 0.2
+  safe_to_operate: true
+schema_version: 6

@@ -1,0 +1,17 @@
+float64 remote_latency_ms
+float64 remote_jitter_ms
+float64 link_quality_ratio
+float64 packet_loss_ratio
+bool command_mapping_valid
+bool indicator_mapping_valid
+bool app_connected
+bool state_synchronized
+uint64 reconnect_attempts
+uint64 reconnect_successes
+float64 log_completeness_ratio
+bool timestamp_continuous
+float64 request_rate_hz
+float64 request_memory_growth_ratio
+---
+bool accepted
+string message

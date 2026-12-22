@@ -1,0 +1,962 @@
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ament_cmake: 1.3.14 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+-- Found builtin_interfaces: 1.2.3 (/opt/ros/humble/share/builtin_interfaces/cmake)
+-- Found rosidl_generator_c: 3.1.9 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+-- Found rosidl_adapter: 3.1.9 (/opt/ros/humble/share/rosidl_adapter/cmake)
+-- Found rosidl_generator_cpp: 3.1.9 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found geometry_msgs: 4.9.2 (/opt/ros/humble/share/geometry_msgs/cmake)
+-- Found rosidl_default_generators: 1.2.1 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+-- Found ament_cmake_ros: 0.10.1 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+-- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+-- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+-- Found PythonInterp: /usr/bin/python3 (found suitable version "3.10.12", minimum required is "3.6") 
+-- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+-- Found PythonLibs: /usr/lib/x86_64-linux-gnu/libpython3.10.so (found suitable version "3.10.12", minimum required is "3.5") 
+-- Using PYTHON_EXECUTABLE: /usr/bin/python3
+-- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+-- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+-- Found PythonExtra: .so  
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_interfaces
+[  1%] Generating C code for ROS interfaces
+[  2%] Generating Rust code for ROS interfaces
+[  2%] Generating C++ code for ROS interfaces
+[  2%] Built target ament_cmake_python_copy_warehouse_robot_interfaces
+running egg_info
+creating warehouse_robot_interfaces.egg-info
+writing warehouse_robot_interfaces.egg-info/PKG-INFO
+writing dependency_links to warehouse_robot_interfaces.egg-info/dependency_links.txt
+writing top-level names to warehouse_robot_interfaces.egg-info/top_level.txt
+writing manifest file 'warehouse_robot_interfaces.egg-info/SOURCES.txt'
+reading manifest file 'warehouse_robot_interfaces.egg-info/SOURCES.txt'
+writing manifest file 'warehouse_robot_interfaces.egg-info/SOURCES.txt'
+[  2%] Built target ament_cmake_python_build_warehouse_robot_interfaces_egg
+[  2%] Built target warehouse_robot_interfaces__rs
+[  2%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/action/detail/execute_mission__functions.c.o
+[  3%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/action/detail/run_scenario__functions.c.o
+[  3%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/fault_state__functions.c.o
+[  4%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/hardware_status__functions.c.o
+[  4%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/localization_status__functions.c.o
+[  5%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/configuration_snapshot__functions.c.o
+[  5%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/mission_metrics__functions.c.o
+[  6%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/mission_status__functions.c.o
+[  6%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/recovery_status__functions.c.o
+[  7%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/safety_status__functions.c.o
+[  7%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/system_metrics__functions.c.o
+[  7%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/training_status__functions.c.o
+[  8%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/msg/detail/transport_fault_status__functions.c.o
+[  8%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/apply_transport_fault__functions.c.o
+[  9%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/apply_fault__functions.c.o
+[  9%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/capture_configuration__functions.c.o
+[ 10%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/clear_transport_fault__functions.c.o
+[ 11%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/control_mission__functions.c.o
+[ 11%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/clear_fault__functions.c.o
+[ 11%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/control_training__functions.c.o
+[ 12%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/export_report__functions.c.o
+[ 12%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/reset_hardware__functions.c.o
+[ 13%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/reset_safety__functions.c.o
+[ 13%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_c.dir/rosidl_generator_c/warehouse_robot_interfaces/srv/detail/set_scenario__functions.c.o
+[ 13%] Built target warehouse_robot_interfaces__cpp
+[ 13%] Generating C++ type support for eProsima Fast-RTPS
+[ 13%] Generating C++ type support dispatch for ROS interfaces
+[ 13%] Generating C++ introspection for ROS interfaces
+[ 13%] Linking C shared library libwarehouse_robot_interfaces__rosidl_generator_c.so
+[ 13%] Built target warehouse_robot_interfaces__rosidl_generator_c
+[ 16%] Generating C type support dispatch for ROS interfaces
+[ 16%] Generating C introspection for ROS interfaces
+[ 16%] Generating C type support for eProsima Fast-RTPS
+[ 19%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/action/run_scenario__type_support.cpp.o
+[ 19%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/hardware_status__type_support.cpp.o
+[ 19%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/mission_metrics__type_support.cpp.o
+[ 19%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/action/execute_mission__type_support.cpp.o
+[ 19%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/fault_state__type_support.cpp.o
+[ 19%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/configuration_snapshot__type_support.cpp.o
+[ 20%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/recovery_status__type_support.cpp.o
+[ 20%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/mission_status__type_support.cpp.o
+[ 20%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/safety_status__type_support.cpp.o
+[ 21%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/localization_status__type_support.cpp.o
+[ 22%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/system_metrics__type_support.cpp.o
+[ 22%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/training_status__type_support.cpp.o
+[ 22%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/msg/transport_fault_status__type_support.cpp.o
+[ 23%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/apply_transport_fault__type_support.cpp.o
+[ 23%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/apply_fault__type_support.cpp.o
+[ 24%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/capture_configuration__type_support.cpp.o
+[ 24%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/clear_transport_fault__type_support.cpp.o
+[ 25%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/clear_fault__type_support.cpp.o
+[ 25%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/control_mission__type_support.cpp.o
+[ 26%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/control_training__type_support.cpp.o
+[ 26%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/action/execute_mission__type_support.cpp.o
+[ 27%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/fault_state__type_support.cpp.o
+[ 27%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/action/run_scenario__type_support.cpp.o
+[ 27%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/hardware_status__type_support.cpp.o
+[ 28%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/localization_status__type_support.cpp.o
+[ 28%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/export_report__type_support.cpp.o
+[ 29%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/reset_hardware__type_support.cpp.o
+[ 29%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/reset_safety__type_support.cpp.o
+[ 29%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/configuration_snapshot__type_support.cpp.o
+[ 30%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_cpp.dir/rosidl_typesupport_cpp/warehouse_robot_interfaces/srv/set_scenario__type_support.cpp.o
+[ 31%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/mission_metrics__type_support.cpp.o
+[ 31%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/mission_status__type_support.cpp.o
+[ 32%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/recovery_status__type_support.cpp.o
+[ 32%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/safety_status__type_support.cpp.o
+[ 33%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/system_metrics__type_support.cpp.o
+[ 33%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/training_status__type_support.cpp.o
+[ 34%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/msg/transport_fault_status__type_support.cpp.o
+[ 34%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/apply_transport_fault__type_support.cpp.o
+[ 34%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/clear_transport_fault__type_support.cpp.o
+[ 35%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/capture_configuration__type_support.cpp.o
+[ 35%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/apply_fault__type_support.cpp.o
+[ 36%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/clear_fault__type_support.cpp.o
+[ 37%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/action/detail/execute_mission__type_support.cpp.o
+[ 37%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/action/detail/run_scenario__type_support.cpp.o
+[ 37%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/control_mission__type_support.cpp.o
+[ 38%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/control_training__type_support.cpp.o
+[ 39%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/fault_state__type_support.cpp.o
+[ 39%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/hardware_status__type_support.cpp.o
+[ 40%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/localization_status__type_support.cpp.o
+[ 40%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support.cpp.o
+[ 41%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/reset_hardware__type_support.cpp.o
+[ 41%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/export_report__type_support.cpp.o
+[ 42%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support.cpp.o
+[ 42%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/mission_status__type_support.cpp.o
+[ 42%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/reset_safety__type_support.cpp.o
+[ 43%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c.dir/rosidl_typesupport_c/warehouse_robot_interfaces/srv/set_scenario__type_support.cpp.o
+[ 43%] Linking CXX shared library libwarehouse_robot_interfaces__rosidl_typesupport_c.so
+[ 44%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/recovery_status__type_support.cpp.o
+[ 44%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/safety_status__type_support.cpp.o
+[ 44%] Linking CXX shared library libwarehouse_robot_interfaces__rosidl_typesupport_cpp.so
+[ 45%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/system_metrics__type_support.cpp.o
+[ 45%] Built target warehouse_robot_interfaces__rosidl_typesupport_c
+[ 45%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/training_status__type_support.cpp.o
+[ 45%] Built target warehouse_robot_interfaces__rosidl_typesupport_cpp
+[ 45%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support.cpp.o
+[ 46%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support.cpp.o
+[ 46%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/apply_fault__type_support.cpp.o
+[ 47%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support.cpp.o
+[ 47%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/action/detail/execute_mission__type_support.c.o
+[ 47%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/action/detail/dds_fastrtps/run_scenario__type_support.cpp.o
+[ 48%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/action/detail/dds_fastrtps/execute_mission__type_support.cpp.o
+[ 49%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/fault_state__type_support.cpp.o
+[ 49%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/hardware_status__type_support.cpp.o
+[ 49%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/action/detail/run_scenario__type_support.c.o
+[ 50%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/localization_status__type_support.cpp.o
+[ 50%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/configuration_snapshot__type_support.cpp.o
+[ 51%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/fault_state__type_support.c.o
+[ 51%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/hardware_status__type_support.c.o
+[ 51%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/action/detail/execute_mission__type_support_c.cpp.o
+[ 51%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/action/detail/run_scenario__type_support_c.cpp.o
+[ 51%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support.cpp.o
+[ 52%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/localization_status__type_support.c.o
+[ 53%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/mission_metrics__type_support.cpp.o
+[ 53%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support.c.o
+[ 54%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support.c.o
+[ 55%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/clear_fault__type_support.cpp.o
+[ 55%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/mission_status__type_support.c.o
+[ 56%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/fault_state__type_support_c.cpp.o
+[ 57%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/recovery_status__type_support.c.o
+[ 57%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/control_mission__type_support.cpp.o
+[ 57%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/mission_status__type_support.cpp.o
+[ 57%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/hardware_status__type_support_c.cpp.o
+[ 57%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/safety_status__type_support.c.o
+[ 58%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/system_metrics__type_support.c.o
+[ 59%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/recovery_status__type_support.cpp.o
+[ 59%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/training_status__type_support.c.o
+[ 60%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/control_training__type_support.cpp.o
+[ 61%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support.c.o
+[ 61%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/export_report__type_support.cpp.o
+[ 62%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/localization_status__type_support_c.cpp.o
+[ 63%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support.cpp.o
+[ 63%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support.c.o
+[ 63%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/safety_status__type_support.cpp.o
+[ 63%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/reset_safety__type_support.cpp.o
+[ 63%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support_c.cpp.o
+[ 63%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/apply_fault__type_support.c.o
+[ 64%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support.c.o
+[ 64%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support.c.o
+[ 66%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/system_metrics__type_support.cpp.o
+[ 66%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/clear_fault__type_support.c.o
+[ 67%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.dir/rosidl_typesupport_introspection_cpp/warehouse_robot_interfaces/srv/detail/set_scenario__type_support.cpp.o
+[ 67%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/training_status__type_support.cpp.o
+[ 68%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support_c.cpp.o
+[ 68%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/control_mission__type_support.c.o
+[ 68%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/mission_status__type_support_c.cpp.o
+[ 69%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/control_training__type_support.c.o
+[ 68%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/msg/detail/dds_fastrtps/transport_fault_status__type_support.cpp.o
+[ 70%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/apply_transport_fault__type_support.cpp.o
+[ 70%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/export_report__type_support.c.o
+[ 71%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/recovery_status__type_support_c.cpp.o
+[ 72%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support.c.o
+[ 72%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/safety_status__type_support_c.cpp.o
+[ 72%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/apply_fault__type_support.cpp.o
+[ 72%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/reset_safety__type_support.c.o
+[ 73%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/capture_configuration__type_support.cpp.o
+[ 74%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/system_metrics__type_support_c.cpp.o
+[ 75%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c.dir/rosidl_typesupport_introspection_c/warehouse_robot_interfaces/srv/detail/set_scenario__type_support.c.o
+[ 75%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/clear_transport_fault__type_support.cpp.o
+[ 76%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/clear_fault__type_support.cpp.o
+[ 76%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/control_mission__type_support.cpp.o
+[ 76%] Linking C shared library libwarehouse_robot_interfaces__rosidl_typesupport_introspection_c.so
+[ 77%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/control_training__type_support.cpp.o
+[ 77%] Built target warehouse_robot_interfaces__rosidl_typesupport_introspection_c
+[ 77%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/training_status__type_support_c.cpp.o
+[ 78%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support_c.cpp.o
+[ 78%] Linking CXX shared library libwarehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.so
+[ 78%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/export_report__type_support.cpp.o
+[ 79%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/reset_hardware__type_support.cpp.o
+[ 79%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/reset_safety__type_support.cpp.o
+[ 80%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.dir/rosidl_typesupport_fastrtps_cpp/warehouse_robot_interfaces/srv/detail/dds_fastrtps/set_scenario__type_support.cpp.o
+[ 80%] Built target warehouse_robot_interfaces__rosidl_typesupport_introspection_cpp
+[ 80%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/apply_fault__type_support_c.cpp.o
+[ 80%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support_c.cpp.o
+[ 81%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support_c.cpp.o
+[ 81%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support_c.cpp.o
+[ 82%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/clear_fault__type_support_c.cpp.o
+[ 82%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/control_mission__type_support_c.cpp.o
+[ 83%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/control_training__type_support_c.cpp.o
+[ 83%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/export_report__type_support_c.cpp.o
+[ 84%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support_c.cpp.o
+[ 84%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/reset_safety__type_support_c.cpp.o
+[ 85%] Building CXX object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.dir/rosidl_typesupport_fastrtps_c/warehouse_robot_interfaces/srv/detail/set_scenario__type_support_c.cpp.o
+[ 85%] Linking CXX shared library libwarehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.so
+[ 85%] Built target warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp
+[ 85%] Linking CXX shared library libwarehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.so
+[ 85%] Built target warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c
+[ 85%] Built target warehouse_robot_interfaces
+[ 85%] Generating Python code for ROS interfaces
+[ 85%] Built target warehouse_robot_interfaces__py
+[ 88%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_mission_metrics_s.c.o
+[ 88%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_fault_state_s.c.o
+[ 88%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/action/_run_scenario_s.c.o
+[ 88%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_hardware_status_s.c.o
+[ 88%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/action/_execute_mission_s.c.o
+[ 88%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_configuration_snapshot_s.c.o
+[ 89%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_localization_status_s.c.o
+[ 89%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_mission_status_s.c.o
+[ 89%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_safety_status_s.c.o
+[ 90%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_training_status_s.c.o
+[ 90%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_system_metrics_s.c.o
+[ 91%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_apply_transport_fault_s.c.o
+[ 92%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_recovery_status_s.c.o
+[ 92%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/msg/_transport_fault_status_s.c.o
+[ 92%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_apply_fault_s.c.o
+[ 93%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_capture_configuration_s.c.o
+[ 93%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_clear_transport_fault_s.c.o
+[ 94%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_clear_fault_s.c.o
+[ 94%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_control_mission_s.c.o
+[ 94%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_export_report_s.c.o
+[ 95%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_control_training_s.c.o
+[ 95%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_reset_safety_s.c.o
+[ 96%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_reset_hardware_s.c.o
+[ 97%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_generator_py.dir/rosidl_generator_py/warehouse_robot_interfaces/srv/_set_scenario_s.c.o
+[ 97%] Linking C shared library rosidl_generator_py/warehouse_robot_interfaces/libwarehouse_robot_interfaces__rosidl_generator_py.so
+[ 97%] Built target warehouse_robot_interfaces__rosidl_generator_py
+[ 99%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_c__pyext.dir/rosidl_generator_py/warehouse_robot_interfaces/_warehouse_robot_interfaces_s.ep.rosidl_typesupport_c.c.o
+[ 99%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_introspection_c__pyext.dir/rosidl_generator_py/warehouse_robot_interfaces/_warehouse_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c.o
+[100%] Building C object CMakeFiles/warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c__pyext.dir/rosidl_generator_py/warehouse_robot_interfaces/_warehouse_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c.o
+[100%] Linking C shared library rosidl_generator_py/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[100%] Linking C shared library rosidl_generator_py/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[100%] Linking C shared library rosidl_generator_py/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[100%] Built target warehouse_robot_interfaces__rosidl_typesupport_fastrtps_c__pyext
+[100%] Built target warehouse_robot_interfaces__rosidl_typesupport_c__pyext
+[100%] Built target warehouse_robot_interfaces__rosidl_typesupport_introspection_c__pyext
+-- Install configuration: "Release"
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/ament_index/resource_index/rosidl_interfaces/warehouse_robot_interfaces
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/localization_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/mission_metrics.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/fault_state.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/transport_fault_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/training_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/mission_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/configuration_snapshot.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/recovery_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/safety_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/hardware_status.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/rosidl_generator_c__visibility_control.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/system_metrics.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/set_scenario.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/export_report.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/apply_fault.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/capture_configuration.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/reset_hardware.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/control_mission.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/control_training.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/clear_fault.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/apply_transport_fault.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/reset_safety.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/clear_transport_fault.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/execute_mission.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/run_scenario.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__struct.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__functions.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__type_support.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__functions.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/library_path.sh
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/library_path.dsv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_generator_c.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_generator_c.so" to ""
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__rosidl_typesupport_fastrtps_c.h
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__rosidl_typesupport_fastrtps_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_fastrtps_c.so" to ""
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/transport_fault_status.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/system_metrics.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/fault_state.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/configuration_snapshot.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/mission_metrics.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/rosidl_generator_cpp__visibility_control.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/hardware_status.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/localization_status.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/training_status.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/recovery_status.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/safety_status.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/mission_status.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/export_report.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/control_mission.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/capture_configuration.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/apply_fault.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/apply_transport_fault.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/reset_safety.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/clear_transport_fault.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/clear_fault.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/set_scenario.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/reset_hardware.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/control_training.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/execute_mission.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__type_support.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__struct.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__traits.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__builder.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/run_scenario.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/dds_fastrtps
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__rosidl_typesupport_fastrtps_cpp.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/dds_fastrtps
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__rosidl_typesupport_fastrtps_cpp.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/dds_fastrtps
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__rosidl_typesupport_fastrtps_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_fastrtps_cpp.so" to ""
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/rosidl_typesupport_introspection_c__visibility_control.h
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__rosidl_typesupport_introspection_c.h
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__type_support.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__rosidl_typesupport_introspection_c.h
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_introspection_c.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_introspection_c.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_c.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_c.so" to ""
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/training_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/system_metrics__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/recovery_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/hardware_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/transport_fault_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/mission_metrics__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/safety_status__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/localization_status__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/fault_state__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/msg/detail/configuration_snapshot__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_fault__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_hardware__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/capture_configuration__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/set_scenario__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_fault__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/apply_transport_fault__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/clear_transport_fault__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/export_report__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_training__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/reset_safety__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/srv/detail/control_mission__rosidl_typesupport_introspection_cpp.hpp
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action
+-- Up-to-date: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__type_support.cpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/run_scenario__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/include/warehouse_robot_interfaces/warehouse_robot_interfaces/action/detail/execute_mission__rosidl_typesupport_introspection_cpp.hpp
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_introspection_cpp.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_cpp.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_typesupport_cpp.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/pythonpath.sh
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/pythonpath.dsv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces-0.5.0-py3.10.egg-info
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces-0.5.0-py3.10.egg-info/dependency_links.txt
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces-0.5.0-py3.10.egg-info/SOURCES.txt
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces-0.5.0-py3.10.egg-info/PKG-INFO
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces-0.5.0-py3.10.egg-info/top_level.txt
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/_warehouse_robot_interfaces_s.ep.rosidl_typesupport_fastrtps_c.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/_warehouse_robot_interfaces_s.ep.rosidl_typesupport_introspection_c.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/_warehouse_robot_interfaces_s.ep.rosidl_typesupport_c.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/libwarehouse_robot_interfaces__rosidl_generator_py.so
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_configuration_snapshot.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_fault_state.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_transport_fault_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_system_metrics_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_localization_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_safety_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_mission_metrics.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_mission_metrics_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_safety_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_training_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_hardware_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_fault_state_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_transport_fault_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_system_metrics.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_mission_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_mission_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/__init__.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_training_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_configuration_snapshot_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_recovery_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_hardware_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_localization_status_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_recovery_status.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_capture_configuration_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_reset_hardware.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_reset_safety_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_clear_transport_fault.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_reset_safety.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_clear_fault_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_apply_fault_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_reset_hardware_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_control_training_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_clear_fault.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_capture_configuration.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_export_report.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_apply_transport_fault.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_control_mission_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/__init__.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_apply_transport_fault_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_clear_transport_fault_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_export_report_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_set_scenario_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_control_training.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_apply_fault.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_control_mission.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_set_scenario.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/__init__.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/_run_scenario_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/_execute_mission_s.c
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/_execute_mission.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/_run_scenario.py
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/__init__.py
+Listing '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/__init__.py'...
+Listing '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/__init__.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/_execute_mission.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/action/_run_scenario.py'...
+Listing '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/__init__.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_configuration_snapshot.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_fault_state.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_hardware_status.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_localization_status.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_mission_metrics.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_mission_status.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_recovery_status.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_safety_status.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_system_metrics.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_training_status.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/msg/_transport_fault_status.py'...
+Listing '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/__init__.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_apply_fault.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_apply_transport_fault.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_capture_configuration.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_clear_fault.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_clear_transport_fault.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_control_mission.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_control_training.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_export_report.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_reset_hardware.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_reset_safety.py'...
+Compiling '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/srv/_set_scenario.py'...
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/local/lib/python3.10/dist-packages/warehouse_robot_interfaces/warehouse_robot_interfaces_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_generator_py.so
+-- Set runtime path of "/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/lib/libwarehouse_robot_interfaces__rosidl_generator_py.so" to ""
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/Cargo.toml
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/build.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/srv.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/lib.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/action.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/msg/rmw.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/srv/rmw.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/msg.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/action
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/rust/src/action/rmw.rs
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/action/ExecuteMission.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/action/RunScenario.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/FaultState.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/HardwareStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/LocalizationStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/ConfigurationSnapshot.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/MissionMetrics.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/MissionStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/RecoveryStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/SafetyStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/SystemMetrics.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/TrainingStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/TransportFaultStatus.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyTransportFault.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyFault.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/CaptureConfiguration.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearTransportFault.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearFault.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlMission.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlTraining.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ExportReport.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetHardware.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetSafety.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/SetScenario.idl
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/action/ExecuteMission.action
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/action/RunScenario.action
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/FaultState.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/HardwareStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/LocalizationStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/ConfigurationSnapshot.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/MissionMetrics.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/MissionStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/RecoveryStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/SafetyStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/SystemMetrics.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/TrainingStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/msg/TransportFaultStatus.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyTransportFault.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyTransportFault_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyTransportFault_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyFault.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyFault_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ApplyFault_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/CaptureConfiguration.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/CaptureConfiguration_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/CaptureConfiguration_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearTransportFault.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearTransportFault_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearTransportFault_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearFault.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearFault_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ClearFault_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlMission.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlMission_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlMission_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlTraining.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlTraining_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ControlTraining_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ExportReport.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ExportReport_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ExportReport_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetHardware.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetHardware_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetHardware_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetSafety.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetSafety_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/ResetSafety_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/SetScenario.srv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/SetScenario_Request.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/srv/SetScenario_Response.msg
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/ament_index/resource_index/package_run_dependencies/warehouse_robot_interfaces
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/ament_index/resource_index/parent_prefix_path/warehouse_robot_interfaces
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/ament_prefix_path.sh
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/ament_prefix_path.dsv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/path.sh
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/environment/path.dsv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/local_setup.bash
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/local_setup.sh
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/local_setup.zsh
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/local_setup.dsv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/package.dsv
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/ament_index/resource_index/packages/warehouse_robot_interfaces
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_generator_cExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_generator_cExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_generator_cppExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cppExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_typesupport_fastrtps_cppExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_introspection_cExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_introspection_cExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_cExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_cExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_introspection_cppExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_introspection_cppExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_cppExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfaces__rosidl_typesupport_cppExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_generator_pyExport.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/export_warehouse_robot_interfaces__rosidl_generator_pyExport-release.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/rosidl_cmake-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/ament_cmake_export_dependencies-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/ament_cmake_export_include_directories-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/ament_cmake_export_libraries-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/ament_cmake_export_targets-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/rosidl_cmake_aggregate_target-extras.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfacesConfig.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/cmake/warehouse_robot_interfacesConfig-version.cmake
+-- Installing: /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_interfaces/share/warehouse_robot_interfaces/package.xml

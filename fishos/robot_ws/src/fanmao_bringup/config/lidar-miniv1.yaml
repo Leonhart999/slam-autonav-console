@@ -1,0 +1,19 @@
+ydlidar_node:
+  ros__parameters:
+    frame_id: laser_frame
+    ignore_array: ""
+    baudrate: 115200
+    samp_rate: 4
+    resolution_fixed: true
+    singleChannel: true
+    auto_reconnect: true
+    # This robot's lidar zero direction is rearward. A +5 cm odometry step
+    # measured -4.7 cm in the uncorrected scan frame; rotation signs agree.
+    # Rotate scans 180 degrees to align laser +X with base/commanded forward.
+    reversion: true
+    isToFLidar: false
+    angle_max: 180.0
+    angle_min: -180.0
+    max_range: 8.0
+    min_range: 0.10
+    frequency: 10.0

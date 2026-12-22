@@ -1,0 +1,11 @@
+name: estimator_static_drift
+source_case_id: TC-SENS-014
+kind: sensor_health
+position_drift_m: 0.08
+velocity_bias_mps: 0.015
+expected:
+  sensor_health_state: NOMINAL
+  max_position_drift_m: 0.10
+  max_velocity_bias_mps: 0.02
+  safe_to_operate: true
+schema_version: 6

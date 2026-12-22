@@ -1,0 +1,15 @@
+✔ install is serialized, orders dependencies, restores results and limits log output (19.3606ms)
+✔ unsupported, satisfied and busy robot plans never launch a terminal (0.348982ms)
+✔ readonly checker reports real host and missing separate Agent without creating workspace (1313.086312ms)
+✔ installer dry run preserves Agent parameters and never executes installation (28.894104ms)
+✔ environment UI reviews plan, tracks progress and refreshes after completion (4863.724342ms)
+✔ vision shares owners, ignores stopped-process results and clears stale frames (2497.940553ms)
+✔ task observation views, exact-frame boxes, filtering, selection and stale clearing (1904.265669ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6701.923425

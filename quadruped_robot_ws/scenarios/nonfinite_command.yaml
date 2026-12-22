@@ -1,0 +1,6 @@
+schema_version: 1
+name: nonfinite_command
+source_case_id: TC-CTRL-010
+description: NaN 关节命令必须失败关闭
+kind: safety
+check: nan_command

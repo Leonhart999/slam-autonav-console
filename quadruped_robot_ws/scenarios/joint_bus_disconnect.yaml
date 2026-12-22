@@ -1,0 +1,8 @@
+name: joint_bus_disconnect
+source_case_id: FI-019
+kind: actuator
+bus_connected: false
+expected:
+  actuator_state: PROTECTED
+  safe_to_operate: false
+schema_version: 3

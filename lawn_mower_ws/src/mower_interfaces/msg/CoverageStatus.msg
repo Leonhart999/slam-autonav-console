@@ -1,0 +1,11 @@
+builtin_interfaces/Time stamp
+string frame_id
+float32 coverage_ratio
+float32 missed_ratio
+float32 repeated_coverage_ratio
+float32 total_mowable_area
+float32 covered_area
+uint32 total_mowable_cells
+uint32 covered_cells
+uint32 repeated_cells
+uint32 excluded_cells

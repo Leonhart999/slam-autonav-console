@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.2.0",
+  "scenario": "startup_self_test",
+  "source_case_id": "TC-BOOT-001",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "joint_count": 12,
+    "unique_joint_count": 12
+  }
+}

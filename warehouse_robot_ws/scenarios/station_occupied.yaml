@@ -1,0 +1,13 @@
+name: shipping_station_occupied
+description: The shipping goal is occupied and must be rejected before dispatch.
+warehouse_scenario: station_occupied
+static_obstacle:
+  x: 4.8
+  y: 3.1
+  width: 0.80
+  height: 0.80
+mission:
+  preset: cross_zone
+expected:
+  mission_goal: rejected
+  reason: dropoff_not_traversable

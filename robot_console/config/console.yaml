@@ -256,6 +256,83 @@ plugins:
     timeout: 30                              # s per request
     max_size_mb: 64                          # largest plugin zip accepted
 
+# 割草机器人仿真（/api/mower/*，界面左侧「割草仿真」分组）：
+# 使用独立 ROS_DOMAIN_ID 和工程内的 lawn_mower_ws（ros2 launch mower_bringup mower_sil.launch.py）。
+mower:
+  enabled: true
+  stack: mower_sil                 # stacks.yaml 里的启动项；模型/后端等参数由割草页面追加
+  ros_domain_id: 93                # 与建图/导航仿真(0)隔离，避免 /odom、/map、/cmd_vel 冲突
+  workspace: ''                    # 留空 = 自动查找工程内 lawn_mower_ws（环境变量 MOWER_WS 可覆盖）
+  scenarios_dir: ''                # 留空 = <workspace>/scenarios（含 abnormal/ 异常场景）
+  results_dir: ${data_root}/mower/results   # 场景/异常/性能测试证据（JSON、Markdown、JUnit）
+  runs_dir: ${data_root}/mower/runs         # 测试任务记录（可靠性/压力/性能/场景历史）
+  reports_dir: ${data_root}/mower/reports   # 自定义异常场景 YAML
+  models: [generic, orion_x7, orion_x7_research]
+  default_model: generic
+  backends: [nav2, deterministic]
+  default_backend: nav2
+  service_timeout: 8               # 单次 ROS 服务/Action 调用超时（s）
+  scenario_timeout: 600            # 单个场景进程最长等待（s，兜底）
+  map:                             # 草坪几何（与 mower_sil.yaml 保持一致，用于界面预览）
+    min_x: -4.0
+    min_y: -3.0
+    max_x: 4.0
+    max_y: 3.0
+    dock_x: -3.5
+    dock_y: -2.5
+    exclusions:
+      - {x: 1.2, y: 0.8, radius: 0.65}
+      - {x: -1.1, y: -0.5, radius: 0.40}
+
+# 仓储移动机器人仿真（/api/warehouse/*，界面左侧「仓储仿真」分组）：
+# 使用独立 ROS_DOMAIN_ID=94 和工程内 warehouse_robot_ws，按需启动桥接，停止仿真立即释放话题订阅避免 OOM。
+warehouse:
+  enabled: true
+  stack: warehouse_sil             # 完整 Nav2 + AMCL + 碰撞监控 + 传输故障代理
+  mvp_stack: warehouse_mvp         # 超轻量低内存模式（不启动 Nav2）
+  ros_domain_id: 94                # 与建图/导航仿真(0)和割草仿真(93)完全隔离
+  workspace: ''                    # 留空 = 自动查找工程内 warehouse_robot_ws（环境变量 WAREHOUSE_WS 可覆盖）
+  scenarios_dir: ''                # 留空 = <workspace>/scenarios（含 abnormal/ 异常场景）
+  results_dir: ${data_root}/warehouse/results
+  runs_dir: ${data_root}/warehouse/runs
+  reports_dir: ${data_root}/warehouse/reports
+  backends: [nav2, mvp]
+  default_backend: nav2
+  default_scenario: mixed_traffic
+  service_timeout: 8
+  scenario_timeout: 360
+
+# 四足机器狗仿真（/api/quadruped/*，界面左侧「四足仿真」分组）：
+# 使用独立 ROS_DOMAIN_ID=95 和工程内 quadruped_robot_ws，按需启动桥接，停止仿真立即释放话题订阅避免 OOM。
+quadruped:
+  enabled: true
+  stack: quadruped_sil             # 完整无头 SIL（运动/安全/感知/动态续航/传感器健康/控制/执行器/通信/HMI/可靠性）
+  lite_stack: quadruped_lite       # 超轻量低内存 SIL（仅启动核心运动/安全/感知/续航/传感器健康/故障注入）
+  ros_domain_id: 95                # 与建图/导航(0)、割草(93)、仓储(94)完全隔离
+  workspace: ''                    # 留空 = 自动查找工程内 quadruped_robot_ws（环境变量 QUADRUPED_WS 可覆盖）
+  scenarios_dir: ''                # 留空 = <workspace>/scenarios（127 个确定性场景）
+  results_dir: ${data_root}/quadruped/results
+  runs_dir: ${data_root}/quadruped/runs
+  reports_dir: ${data_root}/quadruped/reports
+  models: [unitree_go2, unitree_go2_w, go2_edu, generic_quadruped]
+  default_model: unitree_go2
+  backends: [full, lite]
+  default_backend: lite
+  service_timeout: 8
+  scenario_timeout: 180
+
+# 实车控制（/api/robot/*，界面左侧「实车控制」分组）：
+# 复用工程内 fishos/ 的 robot_ws（fanmao_*）与 tools，控制小车、看门狗、区域校验和导航状态机都在 fishos 中。
+# 环境变量 FISHOS_ROOT / FISHBOT_DESKTOP_WS / FANMAO_MAPS_DIR / FANMAO_DATA_DIR 可覆盖下面的路径。
+fishos:
+  enabled: true
+  root: ''                       # 留空 = 自动使用工程内 fishos/（源码 <repo>/fishos，安装包 resources/runtime/fishos），否则 ~/fishos
+  workspace: ~/fishbot_ws        # 底盘 Agent 工作空间（其下应有 bin/env.sh）
+  maps_dir: ~/fishbot_maps       # 实车地图目录（保存地图、区域管理和导航任务都用这里）
+  data_dir: ~/.local/share/fanmao # fishos 客户端数据目录（环境安装任务记录）
+  launcher: tools/run-backend.sh # 设备桥接启动脚本（相对 root）
+  request_timeout: 15            # 单次设备请求默认超时（s）
+
 estop:
   cmd_vel_topic: /cmd_vel
   zero_duration: 1.0           # 急停后连续发零速度的时长（s）

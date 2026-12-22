@@ -1,0 +1,17 @@
+name: long_running_stability
+source_case_id: TC-DUR-004
+kind: reliability
+uptime_hours: 8.0
+memory_initial_mb: 100.0
+memory_current_mb: 103.0
+cpu_average_ratio: 0.55
+cpu_peak_ratio: 0.85
+reset_count: 0
+expected:
+  reliability_state: NORMAL
+  min_uptime_hours: 8.0
+  max_memory_growth_ratio: 0.05
+  max_reset_count: 0
+  safe_to_operate: true
+  release_ready: true
+schema_version: 5

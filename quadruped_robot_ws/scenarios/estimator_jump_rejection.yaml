@@ -1,0 +1,14 @@
+name: estimator_jump_rejection
+source_case_id: FI-009
+kind: sensor_health
+fault_type: estimator_jump
+fault_value: 1.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: DEGRADED
+  min_rejected_outlier_count: 1
+  safe_to_operate: true
+  reset_required: false
+  active_fault: estimator_jump
+  safety_mode: READY
+schema_version: 6

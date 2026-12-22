@@ -1,0 +1,13 @@
+name: contact_accuracy_hard
+source_case_id: TC-SENS-010
+kind: sensor_health
+contact_false_positive_ratio: 0.02
+contact_false_negative_ratio: 0.025
+contact_delay_ms: 15.0
+expected:
+  sensor_health_state: NOMINAL
+  max_contact_false_positive_ratio: 0.03
+  max_contact_false_negative_ratio: 0.03
+  max_contact_delay_ms: 20.0
+  safe_to_operate: true
+schema_version: 6

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>quadruped_actuator</name>
+  <version>0.8.0</version>
+  <description>Deterministic actuator health, thermal, and protection model.</description>
+  <maintainer email="course@example.com">凡猫测试学院</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <exec_depend>quadruped_control</exec_depend>
+  <exec_depend>quadruped_interfaces</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

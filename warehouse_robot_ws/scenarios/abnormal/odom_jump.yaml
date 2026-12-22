@@ -1,0 +1,13 @@
+name: abnormal_odom_jump
+description: 里程计瞬时跳变异常：注入 0.8 m 位置跳变，验证定位监控与导航恢复策略。
+warehouse_scenario: normal_operation
+mission:
+  preset: cross_zone
+fault:
+  fault_type: odom_jump
+  value: 0.8
+  duration_sec: 8.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

@@ -1,0 +1,9 @@
+name: battery_overcurrent_protection
+source_case_id: TC-SAFE-016
+kind: power
+current_a: 65.0
+expected:
+  power_state: PROTECTED
+  return_home_required: true
+  safe_to_operate: false
+schema_version: 4

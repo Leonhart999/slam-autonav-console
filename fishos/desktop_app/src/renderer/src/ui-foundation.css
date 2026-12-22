@@ -1,0 +1,242 @@
+/* Desktop 0.8: shared reading hierarchy and feedback, after the existing styles. */
+:root {
+  --ui-text: #26364c;
+  --ui-muted: #526277;
+  --ui-info-bg: #edf6fe;
+  --ui-info-border: #bcd9ee;
+  --ui-success-bg: #effaf4;
+  --ui-success-border: #a7d6bd;
+}
+
+.primary-button,
+.secondary-button,
+.stop-button {
+  min-height: 36px;
+  font-size: 14px;
+}
+
+.icon-button {
+  width: 34px;
+  min-height: 34px;
+}
+
+.text-button,
+.muted-text,
+.panel-heading > span {
+  font-size: 13px;
+}
+
+.panel-heading h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.inline-message {
+  border-color: var(--ui-info-border);
+  background: var(--ui-info-bg);
+  color: #236084;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.inline-message::before {
+  content: 'ⓘ 提示 ·';
+  display: inline-block;
+  margin-right: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.inline-message.success::before {
+  content: '✓ 成功 ·';
+}
+
+.inline-message.warning::before {
+  content: '⚠ 注意 ·';
+}
+
+.inline-message.error::before {
+  content: '✕ 错误 ·';
+}
+
+.lidar-live,
+.lidar-stale,
+.lidar-range,
+.lidar-footer,
+.task-current-details,
+.task-current-details p,
+.route-stop-label small,
+.route-stop-edit small {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.inline-message.success,
+.status-summary.success {
+  background: var(--ui-success-bg);
+  border-color: var(--ui-success-border);
+  color: #16633c;
+}
+
+.inline-message.info {
+  background: var(--ui-info-bg);
+  border-color: var(--ui-info-border);
+  color: #236084;
+}
+
+.inline-message.warning {
+  background: #fff8e6;
+  border-color: #ead49a;
+  color: #815710;
+}
+
+.inline-message.error {
+  background: #fff0f0;
+  border-color: #f0bebe;
+  color: #a3222a;
+}
+
+.desktop-brand span,
+.sidebar-version {
+  font-size: 12px;
+  color: #b5c3d1;
+}
+
+.desktop-statusbar,
+.desktop-statusbar > span {
+  font-size: 12px;
+}
+
+.overview-workspace {
+  height: auto;
+  min-height: 100%;
+}
+
+.overview-next-step {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  max-width: 360px;
+}
+
+.overview-next-step > span,
+.overview-next-step p {
+  color: var(--ui-muted);
+  font-size: 13px;
+  text-align: right;
+  line-height: 1.5;
+}
+
+.overview-status-grid .overview-metric p,
+.overview-modules p,
+.event-list {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.overview-events.is-empty {
+  min-height: 0;
+  flex: 0 0 auto;
+}
+
+.settings-workspace {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.settings-backup-panel .map-backup {
+  margin: 0;
+  border-top: 0;
+  padding: 16px;
+}
+
+.settings-about > summary {
+  padding: 14px 16px;
+  font-weight: 600;
+}
+
+.settings-about > summary > span:last-child {
+  float: right;
+  font-size: 13px;
+  color: var(--ui-muted);
+  font-weight: 400;
+}
+
+.settings-about dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+  padding-bottom: 12px;
+}
+
+.settings-about dl > div {
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.settings-about .inline-message {
+  margin: 0 16px 16px;
+}
+
+.backup-heading h2 {
+  font-size: 16px;
+}
+
+.backup-pane-heading h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.backup-pane-heading > span,
+.backup-selection-summary,
+.backup-map-type,
+.backup-restore-note,
+.backup-scope-note,
+.backup-format {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ui-muted);
+}
+
+.backup-map-actions {
+  gap: 8px;
+}
+
+.backup-map-name {
+  font-size: 14px;
+}
+
+.backup-import-description > strong {
+  font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+  .backup-workspace {
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 1fr);
+  }
+
+  .overview-connection {
+    gap: 16px;
+  }
+
+  .overview-next-step {
+    max-width: 280px;
+  }
+}
+
+@media (max-width: 900px) {
+  .backup-workspace,
+  .settings-about dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .overview-next-step {
+    justify-items: start;
+  }
+
+  .overview-next-step p {
+    text-align: left;
+  }
+}

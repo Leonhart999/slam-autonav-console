@@ -1,0 +1,6 @@
+schema_version: 1
+name: explicit_estop_recovery
+source_case_id: TC-SAFE-004
+description: 急停锁存后必须显式恢复到 STAND 并重新下发运动命令
+kind: release_contract
+check: explicit_estop_recovery

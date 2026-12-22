@@ -128,3 +128,53 @@ navigation:
     zh: 地图服务器 + AMCL + Nav2 + 点云转激光。地图由导航页选择，在这里直接启动时用 ~/maps/office_fastlio.yaml
     en: Map server + AMCL + Nav2 + cloud-to-scan. The navigation page picks the map; started here it uses ~/maps/office_fastlio.yaml
   cmd: [ros2, launch, lidar_nav, nav.launch.py]
+
+# 割草机器人 SIL（界面左侧「割草仿真」分组；独立 ROS_DOMAIN_ID 由 console.yaml 的 mower 配置注入）
+mower_sil:
+  label: {zh: 割草仿真, en: Mower simulation}
+  description:
+    zh: 智能割草机二维 SIL：覆盖规划、Nav2/确定性导航、安全联锁、语音与指标（无 RViz/面板窗口）
+    en: Smart mower 2D SIL - coverage planning, Nav2/deterministic navigation, safety interlocks, voice and metrics (headless)
+  cmd: [ros2, launch, mower_bringup, mower_sil.launch.py,
+        mower_model:=generic, navigation_backend:=nav2,
+        rviz:=false, panel:=false, voice_backend:=log]
+  env: {ROS_DOMAIN_ID: '93'}
+
+# 仓储移动机器人仿真（界面左侧「仓储仿真」分组；独立 ROS_DOMAIN_ID=94，按需启动避免 OOM）
+warehouse_sil:
+  label: {zh: 仓储仿真 (Nav2), en: Warehouse simulation (Nav2)}
+  description:
+    zh: 仓储移动机器人 SIL（Nav2 + AMCL + 碰撞监控 + 故障注入 + 通信故障代理，无 RViz/Qt 窗口）
+    en: Warehouse AMR SIL (Nav2 + AMCL + collision monitor + fault injection + transport proxy, headless)
+  cmd: [ros2, launch, warehouse_robot_bringup, warehouse_robot.launch.py,
+        mode:=sil, rviz:=false, panel:=false, scenario:=mixed_traffic,
+        dynamic_obstacle:=true, transport_faults:=true, enable_training:=false]
+  env: {ROS_DOMAIN_ID: '94'}
+
+warehouse_mvp:
+  label: {zh: 仓储仿真 (轻量模式), en: Warehouse simulation (Lightweight)}
+  description:
+    zh: 超低内存仓储 SIL：差速仿真 + 故障注入 + 通信故障代理 + 安全监督 + 路径点搬运（不启动 Nav2，显著降低内存占用）
+    en: Low-memory warehouse SIL without Nav2 (simulation + fault injection + transport faults + safety + waypoint mission)
+  cmd: [ros2, launch, warehouse_robot_bringup, warehouse_mvp.launch.py,
+        scenario:=mixed_traffic, dynamic_obstacle:=true, transport_faults:=true]
+  env: {ROS_DOMAIN_ID: '94'}
+
+# 四足机器狗仿真（界面左侧「四足仿真」分组；独立 ROS_DOMAIN_ID=95，无头低内存按需启动）
+quadruped_sil:
+  label: {zh: 四足机器狗仿真 (完整 SIL), en: Quadruped SIL (Full)}
+  description:
+    zh: 四足机器狗完整无头 SIL（12 关节步态、安全联锁、地形感知、0.8.0 动态续航、传感器健康与全套诊断节点）
+    en: Full headless quadruped SIL (12-DOF gait, safety interlock, terrain perception, 0.8.0 dynamic endurance and diagnostics)
+  cmd: [ros2, launch, quadruped_bringup, quadruped_console.launch.py,
+        dynamic_power:=true, time_scale:=20.0]
+  env: {ROS_DOMAIN_ID: '95'}
+
+quadruped_lite:
+  label: {zh: 四足机器狗仿真 (轻量低内存), en: Quadruped SIL (Lite)}
+  description:
+    zh: 超低内存四足 SIL：仅启动核心运动控制、状态估计、地形感知、动态续航、传感器健康、安全与故障注入（避免 OOM）
+    en: Low-memory quadruped SIL with core motion, estimation, perception, endurance, sensor health, safety and fault injection
+  cmd: [ros2, launch, quadruped_bringup, quadruped_lite.launch.py,
+        dynamic_power:=true, time_scale:=20.0]
+  env: {ROS_DOMAIN_ID: '95'}

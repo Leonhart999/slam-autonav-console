@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "battery_overcurrent_protection",
+  "source_case_id": "TC-SAFE-016",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "power_state": "PROTECTED",
+    "soc_percent": 100.0,
+    "soc_error_percent": 2.0,
+    "voltage_v": 48.0,
+    "current_a": 65.0,
+    "temperature_c": 30.0,
+    "power_w": 200.0,
+    "estimated_runtime_minutes": 150.0,
+    "estimated_range_km": 4.5,
+    "speed_limit_ratio": 0.0,
+    "return_home_required": true,
+    "charging": false,
+    "safe_to_operate": false
+  }
+}

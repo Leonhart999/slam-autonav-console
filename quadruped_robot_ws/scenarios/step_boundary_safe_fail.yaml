@@ -1,0 +1,14 @@
+schema_version: 2
+name: step_boundary_safe_fail
+source_case_id: TC-TERR-007
+description: 18 厘米超限台阶必须产生明确安全失败
+kind: terrain
+terrain: step
+gait: WALK
+speed_mps: 0.12
+step_height_m: 0.18
+friction: 0.9
+seed: 208
+expected:
+  success: false
+  failure_mode: insufficient_clearance

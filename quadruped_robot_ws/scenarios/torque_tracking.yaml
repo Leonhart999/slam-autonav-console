@@ -1,0 +1,9 @@
+name: torque_tracking
+source_case_id: TC-CTRL-007
+kind: control_performance
+torque_tracking_error_ratio: 0.08
+expected:
+  control_state: NOMINAL
+  max_torque_tracking_error_ratio: 0.10
+  safe_to_execute: true
+schema_version: 3

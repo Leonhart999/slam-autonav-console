@@ -1,0 +1,9 @@
+name: multisource_time_sync
+source_case_id: TC-COMM-008
+kind: communication
+sync_error_ms: 8.0
+expected:
+  communication_state: HEALTHY
+  max_sync_error_ms: 10.0
+  safe_to_operate: true
+schema_version: 4

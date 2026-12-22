@@ -1,0 +1,22 @@
+scenario:
+  id: estop_during_mowing
+  description: 作业中触发急停输入并锁存，任务安全中止。
+  initial_battery: 1.0
+  timeout_sec: 40.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.98
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    enable_recharge: false
+  events:
+    - at_sec: 3.0
+      type: set_estop
+      value: true
+  expected:
+    final_state: ABORTED
+    minimum_coverage_ratio: 0.0
+    required_voice_events:
+      - mission_started
+      - emergency_stop

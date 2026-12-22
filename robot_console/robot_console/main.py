@@ -216,8 +216,17 @@ def main():
         steps.append(('plugins', plugins.shutdown))
         if tasks is not None:
             steps.append(('tasks', lambda: tasks.close(wait=True, terminate=True)))
+        robot_control = getattr(app.state, 'robot_control', None)
+        robot_steps = [('fishos control', robot_control.shutdown)] if robot_control is not None else []
+        mower = getattr(app.state, 'mower', None)
+        mower_steps = [('mower', mower.shutdown)] if mower is not None else []
+        warehouse = getattr(app.state, 'warehouse', None)
+        warehouse_steps = [('warehouse', warehouse.shutdown)] if warehouse is not None else []
+        quadruped = getattr(app.state, 'quadruped', None)
+        quadruped_steps = [('quadruped', quadruped.shutdown)] if quadruped is not None else []
         # 回调停止后，排空轨迹写盘队列并结束当前运行记录。
-        _cleanup([*steps, ('stacks', procs.stop_all), ('executor', executor.shutdown),
+        _cleanup([*steps, *robot_steps, *mower_steps, *warehouse_steps, *quadruped_steps,
+                  ('stacks', procs.stop_all), ('executor', executor.shutdown),
                   ('ROS thread', lambda: ros_thread.join(timeout=5)), ('mapping', mapping.close),
                   ('node', node.destroy_node), ('ROS', rclpy.try_shutdown)])
 

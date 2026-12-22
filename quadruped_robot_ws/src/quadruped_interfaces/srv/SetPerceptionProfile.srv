@@ -1,0 +1,10 @@
+string terrain_profile
+float64 step_height_m
+float64 obstacle_x_m
+float64 light_lux
+float64 reflectivity
+float64 occlusion_ratio
+float64 sync_error_ms
+---
+bool accepted
+string message

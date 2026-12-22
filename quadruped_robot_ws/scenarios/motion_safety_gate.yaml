@@ -1,0 +1,6 @@
+schema_version: 1
+name: motion_safety_gate
+source_case_id: TC-SAFE-002/TC-BOOT-005
+description: 安全门未 READY 时拒绝主动运动，但允许进入非运动姿态
+kind: release_contract
+check: motion_safety_gate

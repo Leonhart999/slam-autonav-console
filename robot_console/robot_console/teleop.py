@@ -28,8 +28,11 @@ class Teleop:
         rec = cfg.get('recommended_v') or [0.5, min(3.0, self.max_v)]
         self.recommended_v = [float(rec[0]), min(float(rec[1]), self.max_v)]
         self.timeout = float(cfg.get('timeout', 0.5))
+        self.node = node
         self._busy = busy
-        self._pub = node.create_publisher(Twist, self.topic, 10)
+        # 懒创建：只在真正发速度时才注册 /cmd_vel 发布者；停止超过一段时间后销毁，
+        # 这样闲置的控制台不会与 fishos 实车桥接的 /cmd_vel 冲突检测互相阻挡。
+        self._pub = None
         self._lock = threading.Lock()
         self._active = False        # 正在发非零速度
         self._last = 0.0            # 最近一条指令的本机时刻
@@ -40,6 +43,8 @@ class Teleop:
         node.create_timer(0.1, self._watchdog)
 
     def _publish(self, v, w):
+        if self._pub is None:
+            self._pub = self.node.create_publisher(Twist, self.topic, 10)
         msg = Twist()
         msg.linear.x = v
         msg.angular.z = w
@@ -97,11 +102,21 @@ class Teleop:
 
     def _watchdog(self):
         with self._lock:
-            expired = self._active and time.monotonic() - self._last > self.timeout
+            now = time.monotonic()
+            expired = self._active and now - self._last > self.timeout
             if expired:
                 self._active = False
                 self._cmd = (0.0, 0.0)
                 self._publish(0.0, 0.0)
+                self._last = now
+            elif not self._active and self._pub is not None and now - self._last > 0.5:
+                pub, self._pub = self._pub, None
+                destroy = getattr(self.node, 'destroy_publisher', None)
+                if callable(destroy):
+                    try:
+                        destroy(pub)
+                    except Exception:
+                        pass
 
     def status(self):
         with self._lock:

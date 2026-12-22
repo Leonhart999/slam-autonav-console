@@ -1,0 +1,23 @@
+scenario:
+  id: localization_yaw_drift
+  description: 作业中注入航向角漂移，路径跟踪方向逐步偏离并导致覆盖任务异常结束。
+  initial_battery: 1.0
+  timeout_sec: 90.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.20
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 1.0
+      type: set_localization_fault
+      mode: drift
+      drift_x: 0.0
+      drift_y: 0.0
+      drift_yaw: 0.20
+  expected:
+    final_state: ABORTED
+    minimum_coverage_ratio: 0.0

@@ -1,0 +1,58 @@
+running egg_info
+creating ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info
+writing ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/PKG-INFO
+writing dependency_links to ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/dependency_links.txt
+writing entry points to ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/entry_points.txt
+writing requirements to ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/requires.txt
+writing top-level names to ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/top_level.txt
+writing manifest file '../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/SOURCES.txt'
+reading manifest file '../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/SOURCES.txt'
+writing manifest file '../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+copying warehouse_robot_metrics/training_model.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+copying warehouse_robot_metrics/metrics_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+copying warehouse_robot_metrics/training_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+copying warehouse_robot_metrics/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+copying warehouse_robot_metrics/accumulator.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+copying warehouse_robot_metrics/training_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics
+running install
+running install_lib
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics/training_model.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics/metrics_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics/training_cli.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics/__init__.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics/accumulator.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+copying /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/build/lib/warehouse_robot_metrics/training_node.py -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics/training_model.py to training_model.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics/metrics_node.py to metrics_node.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics/training_cli.py to training_cli.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics/__init__.py to __init__.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics/accumulator.py to accumulator.cpython-310.pyc
+byte-compiling /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics/training_node.py to training_node.cpython-310.pyc
+running install_data
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/ament_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/ament_index/resource_index
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/ament_index/resource_index/packages
+copying resource/warehouse_robot_metrics -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/ament_index/resource_index/packages
+copying package.xml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training
+creating /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/experiments/04_hardware_profile.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/experiments/02_mission_control.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/experiments/05_transport_faults.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/experiments/06_navigation_recovery.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/experiments/01_localization_health.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/experiments/03_safety_faults.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training/experiments
+copying ../../training/rubric.yaml -> /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/share/warehouse_robot_metrics/training
+running install_egg_info
+Copying ../../build/warehouse_robot_metrics/warehouse_robot_metrics.egg-info to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/python3.10/site-packages/warehouse_robot_metrics-0.5.0-py3.10.egg-info
+running install_scripts
+Installing metrics_node script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/warehouse_robot_metrics
+Installing training_control script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/warehouse_robot_metrics
+Installing training_node script to /home/houyi/2222/slam-autonav-console/warehouse_robot_ws/install/warehouse_robot_metrics/lib/warehouse_robot_metrics
+writing list of installed files to '/home/houyi/2222/slam-autonav-console/warehouse_robot_ws/build/warehouse_robot_metrics/install.log'

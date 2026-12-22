@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.0",
+  "scenario": "actuator_soft_limit",
+  "source_case_id": "TC-EXEC-005",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "actuator_state": "NORMAL",
+    "commanded_torque_nm": 24.0,
+    "actual_torque_nm": 23.04,
+    "torque_error_ratio": 0.04,
+    "motor_temperature_c": 28.172212,
+    "motor_current_a": 8.0,
+    "applied_position_rad": 1.5,
+    "soft_limit_active": true,
+    "torque_saturated": false,
+    "torque_derate_ratio": 1.0,
+    "command_latency_ms": 1.2,
+    "feedback_drop_rate": 5e-05,
+    "safe_to_operate": true
+  }
+}

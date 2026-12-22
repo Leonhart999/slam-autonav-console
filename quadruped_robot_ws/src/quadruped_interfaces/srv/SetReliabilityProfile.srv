@@ -1,0 +1,19 @@
+float64 uptime_hours
+float64 memory_initial_mb
+float64 memory_current_mb
+float64 cpu_average_ratio
+float64 cpu_peak_ratio
+uint64 fd_initial_count
+uint64 fd_current_count
+uint64 reset_count
+uint64 watchdog_false_trigger_count
+float64 disk_usage_ratio
+bool logging_enabled
+bool main_process_alive
+float64 api_request_rate_hz
+float64 api_error_ratio
+float64 regression_pass_ratio
+float64 max_metric_degradation_ratio
+---
+bool accepted
+string message

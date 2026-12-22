@@ -1,0 +1,11 @@
+geometry_msgs/Pose2D pickup
+geometry_msgs/Pose2D dropoff
+geometry_msgs/Pose2D charger
+---
+bool success
+string final_state
+string message
+---
+string stage
+float32 progress
+geometry_msgs/Pose2D current_pose

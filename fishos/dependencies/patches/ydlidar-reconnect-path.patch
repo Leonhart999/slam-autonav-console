@@ -1,0 +1,15 @@
+diff --git a/sdk/src/ydlidar_driver.cpp b/sdk/src/ydlidar_driver.cpp
+--- a/sdk/src/ydlidar_driver.cpp
++++ b/sdk/src/ydlidar_driver.cpp
+@@ -128,7 +128,10 @@ result_t YDlidarDriver::connect(const char *port_path, uint32_t baudrate) {
+   serial_port = string(port_path);
+ 
+   if (!_serial) {
+-    _serial = new serial::Serial(port_path, m_baudrate,
++    // Reconnect passes serial_port.c_str(). The assignment above can free
++    // that buffer, so port_path may now dangle. Use the owned string instead.
++    // Otherwise the SDK retries opening a corrupted path indefinitely.
++    _serial = new serial::Serial(serial_port, m_baudrate,
+                                  serial::Timeout::simpleTimeout(DEFAULT_TIMEOUT));
+   }
+ 

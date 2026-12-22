@@ -1,0 +1,32 @@
+scenario:
+  id: phantom_obstacle
+  description: 感知误检幻影障碍物，机器人在前方无障碍处停车，幻影清除后恢复并完成任务。
+  initial_battery: 1.0
+  timeout_sec: 90.0
+  goal:
+    lawn_id: simple_lawn_v1
+    target_coverage_ratio: 0.05
+    cutting_width: 0.42
+    overlap_ratio: 0.10
+    sweep_angle: 0.0
+    include_edge_pass: false
+    enable_recharge: false
+  events:
+    - at_sec: 3.0
+      type: set_perception_fault
+      mode: phantom
+      phantom_ahead: 0.20
+      phantom_radius: 0.25
+    - at_sec: 5.5
+      type: set_perception_fault
+      mode: none
+  expected:
+    final_state: COMPLETED
+    minimum_coverage_ratio: 0.05
+    minimum_obstacle_stop_count: 1
+    required_mission_states:
+      - MOWING
+      - BLOCKED
+    required_voice_events:
+      - obstacle_stop
+      - mission_completed

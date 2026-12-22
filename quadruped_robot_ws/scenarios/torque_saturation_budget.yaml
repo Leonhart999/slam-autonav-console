@@ -1,0 +1,10 @@
+name: torque_saturation_budget
+source_case_id: TC-CTRL-008
+kind: control_performance
+saturation_ratio: 0.08
+continuous_saturation_ms: 160.0
+expected:
+  control_state: NOMINAL
+  max_saturation_ratio: 0.10
+  max_continuous_saturation_ms: 200.0
+schema_version: 3

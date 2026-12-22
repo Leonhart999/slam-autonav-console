@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "explicit_estop_recovery",
+  "source_case_id": "TC-SAFE-004",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "direct_motion_rejected": true,
+    "recovered_to_stand": true,
+    "new_motion_accepted": true
+  }
+}

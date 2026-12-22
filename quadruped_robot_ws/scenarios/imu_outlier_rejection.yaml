@@ -1,0 +1,14 @@
+name: imu_outlier_rejection
+source_case_id: FI-002
+kind: sensor_health
+fault_type: imu_outlier
+fault_value: 1.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: DEGRADED
+  min_rejected_outlier_count: 1
+  safe_to_operate: true
+  reset_required: false
+  active_fault: imu_outlier
+  safety_mode: READY
+schema_version: 6

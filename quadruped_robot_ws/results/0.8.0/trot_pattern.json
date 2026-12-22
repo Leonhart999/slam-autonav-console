@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "software_version": "0.8.0",
+  "scenario": "trot_pattern",
+  "source_case_id": "TC-GAIT-001",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "min_contact_count": 2,
+    "max_contact_count": 4,
+    "diagonal_pair_consistent": true
+  }
+}

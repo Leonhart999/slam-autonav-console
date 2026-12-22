@@ -1,0 +1,14 @@
+name: resource_leak_detection
+source_case_id: TC-DUR-005
+kind: reliability
+memory_initial_mb: 100.0
+memory_current_mb: 110.0
+fd_initial_count: 100
+fd_current_count: 120
+expected:
+  reliability_state: DEGRADED
+  min_memory_growth_ratio: 0.05
+  min_file_descriptor_growth: 1
+  safe_to_operate: true
+  release_ready: false
+schema_version: 5

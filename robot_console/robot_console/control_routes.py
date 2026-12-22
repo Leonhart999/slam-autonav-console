@@ -36,7 +36,7 @@ def playback_admission(control):
         raise http_error(exc) from exc
 
 
-def register_control_routes(app, control, status, stacks, maps, teleop, plugins):
+def register_control_routes(app, control, status, stacks, maps, teleop, plugins, robot=None, extra_estop=None):
     @app.get('/api/mapping/presets')
     def get_presets():
         return maps.list_presets()
@@ -64,12 +64,27 @@ def register_control_routes(app, control, status, stacks, maps, teleop, plugins)
     def stack_log(name: str, lines: int = 200):
         return call(stacks.log, name, lines)
 
+    def halt_robot():
+        # 控制台急停/中断同时锁定实车：fishos 桥接的 stop + navigation.cancel 是幂等的
+        if robot is not None:
+            try:
+                robot.bridge.halt()
+            except Exception:
+                pass
+
     @app.post('/api/estop')
     def estop():
+        halt_robot()
+        if extra_estop is not None:
+            try:
+                extra_estop()
+            except Exception:
+                pass
         return call(control.estop)
 
     @app.post('/api/interrupt')
     def interrupt_all():
+        halt_robot()
         tasks = getattr(app.state, 'console_tasks', None)
         return call(control.interrupt, getattr(tasks, 'interrupt_all', None), getattr(plugins, 'cancel_jobs', None))
 

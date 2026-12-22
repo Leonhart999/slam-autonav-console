@@ -345,12 +345,12 @@ class SettingsTests(unittest.TestCase):
         def release(tag):
             return io.BytesIO(json.dumps(dict(tag_name=tag, html_url='https://example/release',
                                               published_at='2026-11-01T00:00:00Z')).encode())
-        with mock.patch.object(settings, 'urlopen', side_effect=[release('v0.10.0'), release(f'v{settings.VERSION}'),
+        with mock.patch.object(settings, 'urlopen', side_effect=[release('v9.9.9'), release(f'v{settings.VERSION}'),
                                                                  urllib.error.URLError('offline')]) as fetch, \
                 mock.patch.object(settings, 'time', wraps=settings.time) as timer:
             timer.monotonic.return_value = 100
             first = self.success(self.client.get(API + '/update'))
-            self.assertEqual((first['current'], first['latest'], first['newer']), (settings.VERSION, '0.10.0', True))
+            self.assertEqual((first['current'], first['latest'], first['newer']), (settings.VERSION, '9.9.9', True))
             self.assertIsNone(first['error'])
             self.assertEqual(first, self.success(self.client.get(API + '/update?force=true')))
             timer.monotonic.return_value = 131

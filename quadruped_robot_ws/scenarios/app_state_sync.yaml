@@ -1,0 +1,11 @@
+name: app_state_sync
+source_case_id: TC-HMI-006
+kind: hmi
+app_connected: true
+state_synchronized: true
+expected:
+  hmi_state: NORMAL
+  app_connected: true
+  state_synchronized: true
+  safe_to_operate: true
+schema_version: 5

@@ -1,0 +1,15 @@
+schema_version: 2
+name: slope_down_15
+source_case_id: TC-TERR-003
+description: 15 度下坡 Walk
+kind: terrain
+terrain: slope
+gait: WALK
+speed_mps: 0.2
+slope_deg: -15.0
+friction: 0.9
+seed: 204
+expected:
+  success: true
+  max_slip_ratio: 0.10
+  min_stability_margin: 0.20

@@ -1,0 +1,20 @@
+schema_version: 5
+name: endurance_dynamic_aged_battery
+source_case_id: TC-PWR-001
+description: 80% SOH 电池的有效容量和剩余里程
+kind: endurance
+capacity_wh: 500.0
+state_of_health: 0.80
+internal_resistance_ohm: 0.12
+power_w: 200.0
+speed_mps: 0.50
+time_scale: 20.0
+duration_seconds: 60.0
+expected:
+  power_state: NORMAL
+  soc_monotonic: true
+  min_usable_capacity_wh: 400.0
+  max_usable_capacity_wh: 400.0
+  min_soc_percent: 83.2
+  max_soc_percent: 83.4
+  max_projected_range_km: 3.1

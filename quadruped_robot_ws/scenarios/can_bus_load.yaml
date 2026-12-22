@@ -1,0 +1,11 @@
+name: can_bus_load
+source_case_id: TC-COMM-001
+kind: communication
+can_load_ratio: 0.65
+can_peak_load_ratio: 0.78
+expected:
+  communication_state: HEALTHY
+  max_can_load_ratio: 0.70
+  max_can_peak_load_ratio: 0.80
+  safe_to_operate: true
+schema_version: 4

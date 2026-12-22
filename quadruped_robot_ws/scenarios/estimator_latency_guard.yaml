@@ -1,0 +1,14 @@
+name: estimator_latency_guard
+source_case_id: FI-010
+kind: sensor_health
+fault_type: estimator_delay
+fault_value: 120.0
+fault_duration: 1.0
+expected:
+  sensor_health_state: UNSAFE
+  max_estimator_latency_ms: 120.0
+  safe_to_operate: false
+  reset_required: false
+  active_fault: estimator_delay
+  safety_mode: SAFE_STOP
+schema_version: 6

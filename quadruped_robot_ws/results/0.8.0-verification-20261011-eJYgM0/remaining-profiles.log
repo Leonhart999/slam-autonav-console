@@ -1,0 +1,12 @@
+Starting fresh profile: flat_trot
+{"profile": "flat_trot-retry", "mission_pass": true, "exit_code": 0, "wall_seconds": 63.75104438699782}
+Starting fresh profile: standby
+{"profile": "standby", "mission_pass": true, "exit_code": 0, "wall_seconds": 122.99578286000178}
+Starting fresh profile: high_load_trot
+{"profile": "high_load_trot", "mission_pass": false, "exit_code": 1, "wall_seconds": 14.17734850600391}
+Starting fresh profile: slope_walk
+{"profile": "slope_walk", "mission_pass": false, "exit_code": 1, "wall_seconds": 31.744134667002072}
+Starting fresh profile: cold_battery
+{"profile": "cold_battery", "mission_pass": true, "exit_code": 0, "wall_seconds": 62.75280664100137}
+Starting fresh profile: aged_battery
+{"profile": "aged_battery", "mission_pass": true, "exit_code": 0, "wall_seconds": 63.85244686700025}

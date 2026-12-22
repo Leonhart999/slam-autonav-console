@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.3",
+  "scenario": "walk_support_duty",
+  "source_case_id": "TC-GAIT-002",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "three_leg_support_ratio": 1.0,
+    "front_left_duty_factor": 0.8,
+    "front_right_duty_factor": 0.8,
+    "rear_left_duty_factor": 0.8,
+    "rear_right_duty_factor": 0.8
+  }
+}

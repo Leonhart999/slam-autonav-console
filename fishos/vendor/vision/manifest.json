@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 2,
+  "library": "ultralytics==8.4.174",
+  "license": "AGPL-3.0",
+  "export": {
+    "imgsz": 640,
+    "batch": 1,
+    "opset": 17,
+    "dynamic": false,
+    "half": false,
+    "simplify": false,
+    "nms": false,
+    "end2end": true
+  },
+  "models": {
+    "gpu": {
+      "name": "YOLO26s",
+      "file": "yolo26s.onnx",
+      "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26s.pt",
+      "weightsSha256": "646f8bc3fe0a656803d95c294f7852321748cb29d13466a1af8862e2db384a1b",
+      "sha256": "d004f5a8022fda7f110b4f5d61ceaa08f3e808f4cfc324109c2b0a6796aa8158",
+      "inputSize": 640,
+      "outputFormat": "xyxy_score_class"
+    },
+    "cpu": {
+      "name": "YOLO26n",
+      "file": "yolo26n.onnx",
+      "source": "https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt",
+      "weightsSha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef",
+      "sha256": "28fba60650ea85009b47148ef2fa222861131ee56087b55a96382cd2d4574ad7",
+      "inputSize": 640,
+      "outputFormat": "xyxy_score_class"
+    }
+  }
+}

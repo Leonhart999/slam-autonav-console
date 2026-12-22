@@ -1,0 +1,13 @@
+schema_version: 2
+name: low_friction_safe_fail
+source_case_id: TC-TERR-015
+description: 低摩擦 Trot 超出边界时明确降级失败
+kind: terrain
+terrain: low_friction
+gait: TROT
+speed_mps: 0.3
+friction: 0.18
+seed: 210
+expected:
+  success: false
+  failure_mode: excessive_slip

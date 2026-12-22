@@ -1,0 +1,13 @@
+name: abnormal_imu_drift
+description: IMU 陀螺仪漂移异常：注入 0.35 rad/s 角速度漂移，验证定位稳定性与轨迹跟踪。
+warehouse_scenario: pedestrian_crossing
+mission:
+  preset: receiving_to_buffer
+fault:
+  fault_type: imu_drift
+  value: 0.35
+  duration_sec: 10.0
+expected:
+  result: COMPLETED
+  safety_latch: false
+  collision_count: 0

@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fanmao_quadruped">
+  <xacro:arg name="sim_gazebo" default="false"/>
+  <xacro:arg name="controllers_file" default=""/>
+  <material name="fanmao_blue"><color rgba="0.08 0.38 0.72 1"/></material>
+  <material name="fanmao_dark"><color rgba="0.10 0.13 0.17 1"/></material>
+  <material name="fanmao_light"><color rgba="0.80 0.86 0.92 1"/></material>
+  <material name="warning_orange"><color rgba="0.95 0.42 0.08 1"/></material>
+
+  <xacro:macro name="box_link" params="name size mass material origin:='0 0 0'">
+    <link name="${name}">
+      <inertial><origin xyz="${origin}"/><mass value="${mass}"/>
+        <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.01"/>
+      </inertial>
+      <visual><origin xyz="${origin}"/><geometry><box size="${size}"/></geometry><material name="${material}"/></visual>
+      <collision name="${name}_collision"><origin xyz="${origin}"/><geometry><box size="${size}"/></geometry></collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="cylinder_link" params="name radius length mass material">
+    <link name="${name}">
+      <inertial><mass value="${mass}"/><inertia ixx="0.002" ixy="0" ixz="0" iyy="0.002" iyz="0" izz="0.002"/></inertial>
+      <visual><geometry><cylinder radius="${radius}" length="${length}"/></geometry><material name="${material}"/></visual>
+      <collision><geometry><cylinder radius="${radius}" length="${length}"/></geometry></collision>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="revolute_joint" params="name parent child xyz axis lower upper effort:=55 velocity:=6.0">
+    <joint name="${name}" type="revolute">
+      <parent link="${parent}"/><child link="${child}"/><origin xyz="${xyz}"/>
+      <axis xyz="${axis}"/><limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+      <dynamics damping="0.4" friction="0.04"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="base_footprint"/>
+  <xacro:box_link name="base_link" size="0.62 0.30 0.18" mass="12.0" material="fanmao_dark"/>
+  <joint name="base_footprint_to_base" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/><origin xyz="0 0 0.43"/>
+  </joint>
+  <xacro:box_link name="sensor_head" size="0.16 0.22 0.12" mass="0.8" material="fanmao_blue"/>
+  <joint name="sensor_head_fixed" type="fixed">
+    <parent link="base_link"/><child link="sensor_head"/><origin xyz="0.31 0 0.07"/>
+  </joint>
+  <link name="front_depth_camera_optical_frame"/>
+  <joint name="front_depth_camera_optical_joint" type="fixed">
+    <parent link="sensor_head"/><child link="front_depth_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.57079632679 0 -1.57079632679"/>
+  </joint>
+
+  <xacro:macro name="leg" params="prefix x y side_sign">
+    <xacro:cylinder_link name="${prefix}_hip_abduction_link" radius="0.045" length="0.09" mass="0.4" material="warning_orange"/>
+    <xacro:revolute_joint name="${prefix}_hip_abduction" parent="base_link" child="${prefix}_hip_abduction_link"
+      xyz="${x} ${y} -0.03" axis="1 0 0" lower="-0.75" upper="0.75"/>
+    <xacro:box_link name="${prefix}_upper_leg" size="0.08 0.08 0.25" mass="1.2" material="fanmao_light" origin="0 ${side_sign * 0.02} -0.125"/>
+    <xacro:revolute_joint name="${prefix}_hip_flexion" parent="${prefix}_hip_abduction_link" child="${prefix}_upper_leg"
+      xyz="0 ${side_sign * 0.06} 0" axis="0 1 0" lower="-1.20" upper="1.20"/>
+    <xacro:box_link name="${prefix}_lower_leg" size="0.065 0.065 0.25" mass="0.9" material="fanmao_blue" origin="0 0 -0.125"/>
+    <xacro:revolute_joint name="${prefix}_knee" parent="${prefix}_upper_leg" child="${prefix}_lower_leg"
+      xyz="0 0 -0.25" axis="0 1 0" lower="-2.60" upper="0.0"/>
+    <xacro:box_link name="${prefix}_foot" size="0.12 0.08 0.035" mass="0.25" material="fanmao_dark" origin="0.025 0 -0.018"/>
+    <joint name="${prefix}_foot_fixed" type="fixed">
+      <parent link="${prefix}_lower_leg"/><child link="${prefix}_foot"/><origin xyz="0 0 -0.25"/>
+    </joint>
+    <xacro:if value="$(arg sim_gazebo)">
+      <gazebo reference="${prefix}_foot_fixed">
+        <preserveFixedJoint>true</preserveFixedJoint>
+      </gazebo>
+      <gazebo reference="${prefix}_foot">
+        <mu1>1.0</mu1><mu2>1.0</mu2>
+        <sensor name="${prefix}_contact_sensor" type="contact">
+          <always_on>true</always_on><update_rate>100</update_rate>
+          <!-- sdformat appends _collision to named URDF collisions. -->
+          <contact><collision>${prefix}_foot_collision_collision</collision></contact>
+          <plugin name="${prefix}_contact_plugin" filename="libgazebo_ros_bumper.so">
+            <ros><remapping>bumper_states:=/quadruped/gazebo/${prefix}/contacts</remapping></ros>
+            <frame_name>${prefix}_foot</frame_name>
+          </plugin>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+
+  <xacro:leg prefix="front_left" x="0.24" y="0.15" side_sign="1"/>
+  <xacro:leg prefix="front_right" x="0.24" y="-0.15" side_sign="-1"/>
+  <xacro:leg prefix="rear_left" x="-0.24" y="0.15" side_sign="1"/>
+  <xacro:leg prefix="rear_right" x="-0.24" y="-0.15" side_sign="-1"/>
+
+  <xacro:if value="$(arg sim_gazebo)">
+    <ros2_control name="QuadrupedGazeboSystem" type="system">
+      <hardware><plugin>gazebo_ros2_control/GazeboSystem</plugin></hardware>
+      <xacro:macro name="controlled_joint" params="name initial">
+        <joint name="${name}">
+          <command_interface name="effort"/>
+          <state_interface name="position"><param name="initial_value">${initial}</param></state_interface>
+          <state_interface name="velocity"/>
+        </joint>
+      </xacro:macro>
+      <xacro:controlled_joint name="front_left_hip_abduction" initial="0.0"/>
+      <xacro:controlled_joint name="front_left_hip_flexion" initial="0.65"/>
+      <xacro:controlled_joint name="front_left_knee" initial="-1.30"/>
+      <xacro:controlled_joint name="front_right_hip_abduction" initial="0.0"/>
+      <xacro:controlled_joint name="front_right_hip_flexion" initial="0.65"/>
+      <xacro:controlled_joint name="front_right_knee" initial="-1.30"/>
+      <xacro:controlled_joint name="rear_left_hip_abduction" initial="0.0"/>
+      <xacro:controlled_joint name="rear_left_hip_flexion" initial="0.65"/>
+      <xacro:controlled_joint name="rear_left_knee" initial="-1.30"/>
+      <xacro:controlled_joint name="rear_right_hip_abduction" initial="0.0"/>
+      <xacro:controlled_joint name="rear_right_hip_flexion" initial="0.65"/>
+      <xacro:controlled_joint name="rear_right_knee" initial="-1.30"/>
+    </ros2_control>
+    <gazebo>
+      <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+        <parameters>$(arg controllers_file)</parameters>
+        <robot_param_node>quadruped_robot_state_publisher</robot_param_node>
+      </plugin>
+      <plugin name="quadruped_ground_truth" filename="libgazebo_ros_p3d.so">
+        <ros><remapping>odom:=/quadruped/odom</remapping></ros>
+        <body_name>base_footprint</body_name><frame_name>world</frame_name><update_rate>50</update_rate>
+        <gaussian_noise>0.0</gaussian_noise>
+      </plugin>
+    </gazebo>
+    <gazebo reference="base_link">
+      <sensor name="base_imu" type="imu">
+        <always_on>true</always_on><update_rate>100</update_rate>
+        <plugin name="base_imu_plugin" filename="libgazebo_ros_imu_sensor.so">
+          <ros><remapping>~/out:=/quadruped/imu/data</remapping></ros>
+          <initial_orientation_as_reference>false</initial_orientation_as_reference>
+        </plugin>
+      </sensor>
+    </gazebo>
+    <gazebo reference="sensor_head">
+      <sensor name="front_depth_camera" type="depth">
+        <always_on>true</always_on><update_rate>20</update_rate>
+        <camera>
+          <horizontal_fov>1.0472</horizontal_fov>
+          <image><width>320</width><height>240</height><format>R8G8B8</format></image>
+          <clip><near>0.10</near><far>6.0</far></clip>
+        </camera>
+        <plugin name="front_depth_camera_plugin" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/quadruped</namespace></ros>
+          <camera_name>front_depth_camera</camera_name>
+          <frame_name>front_depth_camera_optical_frame</frame_name>
+        </plugin>
+      </sensor>
+    </gazebo>
+  </xacro:if>
+</robot>

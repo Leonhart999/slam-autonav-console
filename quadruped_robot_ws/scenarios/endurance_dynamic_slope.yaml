@@ -1,0 +1,15 @@
+schema_version: 5
+name: endurance_dynamic_slope
+source_case_id: TC-PWR-003/TC-TERR-002
+description: 15 度坡道低速高功率工况的单位里程能耗
+kind: endurance
+power_w: 400.0
+speed_mps: 0.08
+time_scale: 20.0
+duration_seconds: 60.0
+expected:
+  power_state: NORMAL
+  soc_monotonic: true
+  min_energy_per_km_wh: 1388.0
+  max_energy_per_km_wh: 1390.0
+  max_projected_range_km: 1.0

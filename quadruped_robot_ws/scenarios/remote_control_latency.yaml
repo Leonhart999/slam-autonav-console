@@ -1,0 +1,11 @@
+name: remote_control_latency
+source_case_id: TC-HMI-002
+kind: hmi
+remote_latency_ms: 180.0
+remote_jitter_ms: 40.0
+expected:
+  hmi_state: NORMAL
+  max_remote_latency_ms: 200.0
+  max_remote_jitter_ms: 50.0
+  safe_to_operate: true
+schema_version: 5

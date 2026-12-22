@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "software_version": "0.7.2",
+  "scenario": "resource_leak_detection",
+  "source_case_id": "TC-DUR-005",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "reliability_state": "DEGRADED",
+    "uptime_hours": 8.0,
+    "memory_growth_ratio": 0.1,
+    "cpu_average_ratio": 0.4,
+    "cpu_peak_ratio": 0.8,
+    "file_descriptor_growth": 20,
+    "reset_count": 0,
+    "watchdog_false_trigger_count": 0,
+    "disk_usage_ratio": 0.7,
+    "logging_enabled": true,
+    "main_process_alive": true,
+    "regression_pass_ratio": 1.0,
+    "max_metric_degradation_ratio": 0.03,
+    "safe_to_operate": true,
+    "release_ready": false
+  }
+}

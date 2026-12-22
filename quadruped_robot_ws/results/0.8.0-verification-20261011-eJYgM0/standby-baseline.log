@@ -1,0 +1,26 @@
+[92mjoint_state_broadcaster[0m joint_state_broadcaster/JointStateBroadcaster          [92mactive[0m
+[92mquadruped_controller   [0m joint_trajectory_controller/JointTrajectoryController  [92mactive[0m
+Boolean value is: True
+Double value is: 50.0
+header:
+  stamp:
+    sec: 63
+    nanosec: 100000000
+  frame_id: ''
+dynamic_mode: true
+estimation_source: joint_velocity_proxy
+instantaneous_power_w: 46.411712629088385
+average_power_w: 48.776951689619324
+peak_power_w: 61.777686054442704
+consumed_energy_wh: 39.631273247815436
+usable_capacity_wh: 500.0
+equivalent_runtime_minutes: 48.74999999999968
+actual_runtime_minutes: 0.975
+equivalent_distance_m: 174.1003087620429
+actual_distance_m: 1.8075484513998643
+energy_per_km_wh: 227.63470972347744
+projected_runtime_minutes: 566.2945848050933
+projected_range_km: 2.0224012731249292
+state_of_health: 1.0
+time_scale: 50.0
+---

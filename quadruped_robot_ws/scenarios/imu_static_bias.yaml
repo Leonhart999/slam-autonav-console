@@ -1,0 +1,11 @@
+name: imu_static_bias
+source_case_id: TC-SENS-001
+kind: sensor_health
+imu_gyro_bias_dps: 0.15
+imu_drift_deg: 0.40
+expected:
+  sensor_health_state: NOMINAL
+  max_imu_gyro_bias_dps: 0.5
+  max_imu_drift_deg: 0.5
+  safe_to_operate: true
+schema_version: 6

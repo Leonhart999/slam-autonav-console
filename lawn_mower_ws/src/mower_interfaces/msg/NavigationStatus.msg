@@ -1,0 +1,10 @@
+builtin_interfaces/Time stamp
+string backend
+string state
+string message
+uint32 replan_count
+uint32 recovery_count
+uint32 obstacle_stop_count
+float32 blocked_duration
+uint32 dynamic_obstacle_count
+string active_obstacle_id

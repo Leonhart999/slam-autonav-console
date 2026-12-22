@@ -1,0 +1,12 @@
+std_msgs/Header header
+uint8 STABLE=0
+uint8 WARNING=1
+uint8 UNSTABLE=2
+uint8 FALLEN=3
+uint8 STALE=4
+uint8 state
+string state_name
+float64 roll_deg
+float64 pitch_deg
+uint8 contact_count
+string reason

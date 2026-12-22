@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "software_version": "0.1.0",
+  "scenario": "emergency_stop",
+  "source_case_id": "TC-MOT-013",
+  "passed": true,
+  "failures": [],
+  "metrics": {
+    "final_state": "SAFE_STOP",
+    "command_active": false
+  }
+}

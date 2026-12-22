@@ -1,0 +1,26 @@
+float64 imu_gyro_bias_dps
+float64 imu_drift_deg
+float64 imu_temperature_drift_deg
+uint32 imu_saturation_frames
+float64 imu_jitter_ratio
+float64 imu_max_interval_ratio
+float64 imu_resonance_peak_ratio
+float64 encoder_zero_max_error_deg
+float64 encoder_zero_std_deg
+float64 encoder_repeatability_std_deg
+uint8 stuck_encoder_count
+float64 contact_false_positive_ratio
+float64 contact_false_negative_ratio
+float64 contact_delay_ms
+uint8 contact_chatter_count
+float64 position_drift_m
+float64 velocity_bias_mps
+float64 estimator_residual
+float64 estimator_covariance
+float64 estimator_latency_ms
+uint32 rejected_outlier_count
+bool imu_stream_fresh
+bool finite_estimate
+---
+bool accepted
+string message
