@@ -20,11 +20,15 @@ go build -trimpath -ldflags "-H windowsgui -s -w" -o ..\dist\SLAM-AutoNav-Consol
 & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" /DMyAppVersion=0.7.0 /DLauncherExe=..\dist\SLAM-AutoNav-Console.exe ..\setup\slam-autonav-console.iss
 ```
 
+Local Inno Setup 6 builds require `Languages\ChineseSimplified.isl` in the Inno Setup installation directory (not bundled with the default Inno Setup 6 installer; CI fetches it from `jrsoftware/issrc`).
+
 ## Automated Build (GitHub Actions)
 
-`.github/workflows/windows-installer.yml` builds the launcher and installer on `windows-latest` on every `v*` tag push (or manual `workflow_dispatch`) and uploads:
+`.github/workflows/windows-installer.yml` builds the launcher and installer on `windows-latest` on every `v*` tag push or manual `workflow_dispatch`, producing:
 
 - `SLAM-AutoNav-Console-Setup-<version>-x64.exe`
 - `SLAM-AutoNav-Console-Setup-x64.exe` (stable latest filename)
 - `SLAM-AutoNav-Console.exe` (standalone launcher)
 - `SHA256SUMS.txt`
+
+Assets are always uploaded as workflow artifacts. They are attached to a GitHub Release on `v*` tag pushes, or on `workflow_dispatch` only when `release_tag` is provided.

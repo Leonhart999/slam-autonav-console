@@ -1,7 +1,8 @@
 # Docker
 
-Runs the whole system (web console, Gazebo simulation, FAST-LIO2 / GLIM, Nav2) in one container. The image is built
-by the normal `robot_console/install/install.sh`, so it matches a native install.
+Runs the system (web console, Gazebo simulation, FAST-LIO2, Nav2) in one container. The image is built
+by the normal `robot_console/install/install.sh`, so it matches a native install (optional GLIM is not
+preinstalled in the container).
 
 ## Requirements
 
@@ -59,8 +60,8 @@ folder through the `prefetch` build context: `docker/prefetch/` by default, or t
   fuel/<owner>/<kind>/<name>/<version>/<name>.zip      (same layout as the Fuel server)
 ```
 
-The SHAs and the version are in `robot_console/install/versions.env`; the URLs of the five GitHub files are in the
-main README, section "Without GitHub access". The Fuel zip files are the ones listed in
+The SHAs and the version are in `robot_console/install/versions.env`; the URLs of the five GitHub files are in
+`robot_console/README.md`, section "Without GitHub access". The Fuel zip files are the ones listed in
 `sim_robot/tools/fetch_fuel_models.sh`, for example
 `fuel/OpenRobotics/models/Warehouse/1/Warehouse.zip` and `fuel/OpenRobotics/worlds/Tugbot in Warehouse/1/Tugbot in Warehouse.zip`
 (the folder name keeps the space). Each Fuel zip is checked against the SHA-256 in that script.

@@ -80,4 +80,7 @@ All notable changes to this project are documented here.
 - The planar loop back-end assumes an approximately horizontal single-floor environment and must not be used as a cross-floor optimizer.
 - Gazebo Fuel warehouse models and optional SLABIM building assets are downloaded locally because their licenses or distribution terms do not allow shipping them in this repository.
 
+[0.7.0]: https://github.com/Leonhart999/slam-autonav-console/releases/tag/v0.7.0
+[0.6.4]: https://github.com/Leonhart999/slam-autonav-console/releases/tag/v0.6.4
+[0.6.3]: https://github.com/Leonhart999/slam-autonav-console/releases/tag/v0.6.3
 [0.6.2]: https://github.com/Leonhart999/slam-autonav-console/releases/tag/v0.6.2

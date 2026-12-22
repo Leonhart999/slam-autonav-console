@@ -375,12 +375,20 @@ these routes through `ctx.api`.
 3. Attach the zip to a release of that repository (tag `console-<id>-v<version>`).
 4. In slam-console-plugins run `python3 tools/add_entry.py <entry.json> --check-url` and push `index.json`.
 
-Plugins in the market now:
+Plugins in the market now (see the live catalog at [Leonhart999/slam-console-plugins](https://github.com/Leonhart999/slam-console-plugins), 10 plugins):
 
-| Plugin | Fork (upstream) | What it does |
+| Plugin | Source / Upstream | What it does |
 |---|---|---|
-| `map_eval` Map quality evaluation | [Leonhart999/small_gicp](https://github.com/Leonhart999/small_gicp) (koide3/small_gicp, MIT) | registers a map onto a reference cloud (another map or an uploaded PCD/PLY) and computes accuracy, completeness, precision, F-score and Chamfer distance |
-| `loop_closures` Loop closure check | [Leonhart999/MapClosures](https://github.com/Leonhart999/MapClosures) (PRBonn/MapClosures, MIT) | finds the places a mapping run revisited (needs a map with raw scans) and measures the odometry drift at each loop |
+| `ai_assistant` AI assistant | Main repo (also bundled) | Header chat drawer, model service profiles, read/action tools for maps, runs and batches |
+| `bag_convert` Bag converter | Main repo (`rosbags`, Apache-2.0) | Converts ROS 1 `.bag` files (including Livox `CustomMsg`) to ROS 2 sqlite3 or MCAP |
+| `dynamic_removal` Dynamic object removal | Main repo (`dufomap`, BSD-3) | Removes moving-object traces from maps with raw scans and saves a cleaned map version |
+| `eye_care_ui` Eye-care anti-blue-light UI | Main repo (MIT) | Registers a warm-amber `eye_care` theme with a header quick-toggle and filter controls |
+| `ground_seg` Ground segmentation | Main repo (`pypatchworkpp`, BSD-2) | Segments ground/non-ground with Patchwork++ and rebuilds the 2D occupancy grid |
+| `loop_closures` Loop closure check | [Leonhart999/MapClosures](https://github.com/Leonhart999/MapClosures) (`PRBonn/MapClosures`, MIT) | Finds revisited places in maps with raw scans and measures odometry drift at each loop |
+| `map_eval` Map quality evaluation | [Leonhart999/small_gicp](https://github.com/Leonhart999/small_gicp) (`koide3/small_gicp`, MIT) | Registers a map onto a reference cloud and computes accuracy, completeness, precision, F-score and Chamfer distance |
+| `map_merge` Map merging | [Leonhart999/KISS-Matcher](https://github.com/Leonhart999/KISS-Matcher) (`MIT-SPARK/KISS-Matcher`, BSD-3) | Global registration and fine ICP alignment to merge two 3D maps into a combined map |
+| `multi_floor_nav` Multi-floor navigation | [Leonhart999/slam-console-plugins](https://github.com/Leonhart999/slam-console-plugins) | Multi-floor building map planning and elevator-assisted navigation workflow |
+| `remote_control` Remote control | [Leonhart999/remote-control-ios](https://github.com/Leonhart999/remote-control-ios) (`Peteroooooooo/remote-control`) | Installs and manages the Windows remote-control host, lobby settings and pairing |
 
 ## REST routes of the plugin system
 

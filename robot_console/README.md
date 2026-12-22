@@ -38,9 +38,12 @@ packages anywhere below `src/`, so one cloned repository or three separate folde
 The installer downloads FAST_LIO and livox_ros_driver2 at the pinned commits in
 [`install/versions.env`](install/versions.env) if they are not there.
 
-The FAST-LIO patch makes one code change. The point cloud subscription uses `QoS(20).reliable()` instead of
-`SensorDataQoS`. With best-effort delivery, about 30 % of the simulated 16-line clouds (0.7 MB each) were
-dropped. The patch also adds the config `m3dgr_mid360.yaml` for the M3DGR dataset.
+`fast_lio-thesis.patch` applies the following changes to upstream FAST-LIO:
+- Point cloud subscription uses `QoS(20).reliable()` instead of `SensorDataQoS` (best-effort dropped about 30 % of the simulated 16-line clouds, 0.7 MB each), and the IMU subscription queue depth is increased to `QoS(2000)`.
+- LiDAR-only mode (`common.imu_en: false`) and `mapping.nn_every_iter`.
+- Ground-vehicle constraint (`ground_constraint.*`) with a `ground_constraint` launch argument in `mapping.launch.py`.
+- Ring bounds check in `velodyne_handler` (`src/preprocess.cpp`) and safe `/map_save` handling (empty-map check and write-failure `try/catch`).
+- Config `config/m3dgr_mid360.yaml` for the M3DGR dataset.
 
 ## Install
 
@@ -71,11 +74,12 @@ failure you can fix the cause and run it again.
    `sim_robot/tools/make_hkust_models.sh SLABIM`, or run the installer with `SLABIM_DIR` set. Until then the
    Mapping page does not list that scene.
 4. FAST-LIO cannot expand `~`, so the configs need an absolute path. The script rewrites `map_file_path` in
-   `sim_robot/config/fastlio_sim_vlp16.yaml` to your home directory.
+   `sim_robot/config/fastlio_*.yaml` and `FAST_LIO/config/m3dgr_mid360.yaml` to your home directory.
 5. A `colcon build` of the workspace.
-6. Two Python virtual environments:
+6. Three Python virtual environments:
    - `~/venvs/console` has FastAPI, uvicorn and the bundled `pcd2grid` wheel.
    - `~/venvs/evo` has evo for trajectory evaluation. It is separate because it needs NumPy 2.
+   - `~/venvs/loop` installs `install/requirements-loop.txt` (GTSAM and `small_gicp`) for the offline planar loop-closure backend on a best-effort basis; if installation fails, the installer continues with a warning and the loop-optimization button on the Maps page is disabled.
 7. The web frontend. Node.js is downloaded to `~/opt/node` and only used for this build.
 8. The data folders: `~/results` (FAST-LIO writes its map there) and the console's folders under
    `paths.data_root`, `~/robot_console_data` by default (see Configuration).
@@ -85,9 +89,10 @@ Options:
 
 | Option | Effect |
 |---|---|
-| `--cn` | TUNA mirror for Ubuntu and pip, USTC mirror for ROS, npmmirror for Node and npm |
+| `--cn` | TUNA mirror for Ubuntu and pip, USTC mirror for ROS, npmmirror for Node and npm, plus GitHub archive mirror fallback (`ghfast.top` / `gh-proxy.com`, or custom `GITHUB_MIRROR`, falling back to direct GitHub) |
 | `--jobs N` | parallel compile jobs (default `min(nproc, 4)`); use 2 with 8 GB RAM |
 | `--skip-apt` | do not touch apt (all system packages already installed) |
+| `--skip-fuel` | skip downloading the optional Gazebo Fuel warehouse models (`office` scene and bag playback still work) |
 | `--cache DIR` | archive cache, default `~/.cache/robot_console_install` |
 | `--rebuild-web` | force a frontend rebuild; the installer otherwise rebuilds when the inputs changed |
 
@@ -109,8 +114,8 @@ The SHAs are in [`install/versions.env`](install/versions.env). The installer al
 ## Check and start
 
 ```bash
-bash ~/ros2_ws/src/robot_console/install/check.sh          # packages, venvs, and a short console start on port 8099
-bash ~/ros2_ws/src/robot_console/install/start_console.sh  # start the console and open http://localhost:8000
+bash ~/ros2_ws/src/slam-autonav-console/robot_console/install/check.sh          # packages, venvs, and a short console start on port 8099
+bash ~/ros2_ws/src/slam-autonav-console/robot_console/install/start_console.sh  # start the console and open http://localhost:8000
 ```
 
 On WSL the UI opens in Edge app mode, or in the default Windows browser if Edge is missing. On native Ubuntu
@@ -242,9 +247,11 @@ Measured on this machine (12 cores):
 | GLIM (LiDAR only), HEU61 120 s (two 96-line lidars) | 1125 frames, 55.6 m | 1052 frames, 55.1 m | 854 frames (24 % dropped), 54.7 m; up to 37 s behind, caught up 7 s after the bag |
 
 8× suits sparse clouds such as the simulation bags; for dense real-robot clouds use 1× or 2× when every
-scan matters. For a bag from another robot, the SLAM configs
-(extrinsics, lidar type, blind distance) are still the simulated robot's; only GLIM (LiDAR only) has no
-robot-specific extrinsic.
+scan matters. For a bag from another robot, select a built-in profile from `config/sensor_profiles.yaml`
+or create one in the browser **Sensor setup** wizard (saved to `playback.user_sensor_profiles_file`):
+`sensor_adapter.py` adapts point-cloud and IMU topics, per-point timestamps, IMU units, and extrinsics into
+a common frame for FAST-LIO2 and GLIM with IMU, while **GLIM (LiDAR only)** reads the point cloud directly
+without the sensor adapter.
 
 `tools/pcd_frames_to_bag.py` converts a dataset exported as per-frame PCD files (`frames.csv` +
 `calibration_results.yaml`, two lidars) into such a bag: NaN points dropped, both lidars merged into
@@ -275,14 +282,19 @@ The console ships two plugins (all disabled until you enable them):
   See [docs/plugins.md](docs/plugins.md#the-ai-assistant-plugin).
 - **Hello plugin** (`hello_console`): a minimal backend route, page and settings example.
 
-Install optional tools from the plugin market:
+Install optional plugins from the plugin market ([`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins), 10 plugins in total), including:
 
 - **Bag converter** (`bag_convert`): converts ROS 1 `.bag` files to ROS 2 bags (sqlite3 or MCAP) via
   `rosbags`, including optional Livox `CustomMsg` to `PointCloud2` conversion.
 - **Dynamic object removal** (`dynamic_removal`): removes traces of moving objects from maps saved with raw
   scans using DUFOMap, and saves a cleaned map version.
+- **Eye-care anti-blue-light UI** (`eye_care_ui`): registers a warm-amber `eye_care` theme in the sidebar
+  appearance switcher with a header quick-toggle and warmth/blue-light filter controls.
 - **Ground segmentation** (`ground_seg`): splits map point clouds into ground / non-ground with Patchwork++
   and rebuilds the 2D occupancy grid from height above local ground.
+
+Additional extensions (`map_eval`, `loop_closures`, `map_merge`, `multi_floor_nav`, `remote_control`, and
+`ai_assistant` updates) are listed in [`Leonhart999/slam-console-plugins`](https://github.com/Leonhart999/slam-console-plugins).
 
 ## Notes on the simulation
 
@@ -335,7 +347,7 @@ Running-state UI check (manual, ~3 min): `bash tools/ui_states.sh <map>` starts 
 The console and its environments live in your home directory:
 
 ```bash
-rm -rf ~/venvs/console ~/venvs/evo ~/opt/node ~/opt/node-v*-linux-x64 ~/.cache/robot_console_install
+rm -rf ~/venvs/console ~/venvs/evo ~/venvs/loop ~/opt/node ~/opt/node-v*-linux-x64 ~/.cache/robot_console_install
 rm -rf ~/ros2_ws/build ~/ros2_ws/install ~/ros2_ws/log
 ```
 

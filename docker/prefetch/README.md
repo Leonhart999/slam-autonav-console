@@ -5,7 +5,7 @@ download the files below on another machine (or through a proxy) and put them he
 `docker/README.md` for the details.
 
 - The five files that `robot_console/install/install.sh` fetches from GitHub, under the names the installer expects
-  (the SHAs are in `robot_console/install/versions.env`; the file list and URLs are in the main README, section
+  (the SHAs are in `robot_console/install/versions.env`; the file list and URLs are in `robot_console/README.md`, section
   "Without GitHub access"). The build copies every `*.tar.gz` and `*.deb` file in this folder into the installer's
   download cache, so `install.sh` finds them there and downloads nothing.
 - The Gazebo Fuel zip files listed in `sim_robot/tools/fetch_fuel_models.sh`, in a `fuel/` subfolder with the layout
